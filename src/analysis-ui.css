@@ -1,0 +1,54 @@
+/* The inspector shows the cause, perception and model input together. */
+#bodyAnalysis{margin-top:-12px;display:flex}
+.textStatus{width:100%;color:#5c47be;background:#f5f3ff;font-size:12px;min-height:32px;padding:5px 9px}
+.textStatus:hover{background:#ece7ff}
+.textStatus small{font-size:11px}
+.analysisSwitch{display:flex;gap:5px;padding:3px;background:#f5f6fa;border-radius:9px;margin-bottom:-6px}
+.analysisSwitch button{flex:1;white-space:nowrap;font-size:12.5px;min-height:30px;padding:4px 6px;color:#72768b}
+.analysisSwitch .activeSource{background:white;color:#6448ca;font-weight:600;box-shadow:0 1px 4px #2523571a}
+.automatic{gap:7px}
+.worldBox,.personalBox{overflow-wrap:anywhere;padding:8px 11px;font-size:12.5px;line-height:1.65;border-radius:9px}
+.worldBox{color:#265d59;background:#eff9f6}
+.worldBox small{color:#587974}
+.worldBox .attention{color:#93520b}
+.worldBox .accent,.personalBox .accent,.analysisDialog .accent{padding:1px 2px;font-size:12px;min-height:24px;white-space:nowrap}
+.worldBox .accent{color:#1a726a}
+.worldBox .row b,.personalBox .row b{font-size:13px}
+.indirectHead{margin-top:4px;font-size:11px;color:#6c6a81}
+.reportLine{color:#464763}
+.personalBox{color:#514777;background:#f5f2ff}
+.personalBox .row button{flex-shrink:0}
+.automatic .participantTitle{padding-top:0;border-top:0}
+.axisHeading{margin:4px 0}
+.axisRow{display:grid;grid-template-columns:8.25em minmax(36px,1fr) 40px 19px;font-size:12px;align-items:center;gap:5px;min-height:29px}
+.axisRow label{cursor:pointer;white-space:nowrap}
+.axisTrack{height:6px;background:#e9edf2;border-radius:6px;overflow:hidden}
+.axisTrack i{display:block;height:100%;border-radius:6px;background:#2e948a}
+.axisRow input{padding:2px;text-align:center;font-size:13px;appearance:textfield;font-variant-numeric:tabular-nums}
+.axisRow input::-webkit-inner-spin-button,.axisRow input::-webkit-outer-spin-button{appearance:none}
+.axisRow.fixed input{border-color:#a98bef;color:#6240b8;font-weight:600}
+.axisRow.fixed i{background:#7a58d0}
+.axisRow button{color:#7355cf;padding:0;min-height:24px;visibility:hidden}
+.axisRow.fixed button{visibility:visible}
+.axisHelp{display:block;font-size:11px;line-height:1.55;margin:5px 0}
+.analysisDialog{width:min(1000px,95vw)}
+.analysisDialog .dialogBody{gap:11px}
+.analysisCaption{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.inputTable th,.inputTable td{padding:7px 5px;min-width:58px}
+.inputTable th{white-space:normal}
+.inputTable .pinned{color:#6d47d3;background-color:#f3eeff}
+.inputTable th small{display:block;margin-top:2px;font-size:11px}
+.originalText{white-space:pre-wrap;line-height:1.7;color:#424560;max-height:16vh;overflow:auto}
+.personExplanation{padding:4px 0 9px;border-bottom:1px solid #e5e7f3}
+.personExplanation .portrait,.personExplanation .actorInitial{height:24px;width:24px}
+.personExplanation .row{gap:8px}
+.evidence{margin:6px 0 2px 30px;font-size:13px;color:#565b71}
+.evidence div{font-size:12px;line-height:1.8;color:#65728b}
+@media(max-width:650px){
+ #bodyAnalysis{margin-top:-9px}
+ .analysisDialog .evidence{margin-left:2px}
+ .axisRow{min-height:34px}
+ .axisRow button{min-height:30px}
+ .inputTable th:first-child{min-width:76px}
+ .inputTable thead th{font-size:11px}
+}

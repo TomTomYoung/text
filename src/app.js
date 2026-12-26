@@ -25,7 +25,7 @@ let undoStack=[], redoStack=[], batch=null, lastEdit=0;
 const chapter=()=>s.p.chapters[s.ci];
 const selected=()=>chapter().nodes.find(n=>n.id===s.id);
 const note=()=>s.p.notes[s.mi];
-const check=()=>Plot.inspect(chapter());
+const check=()=>Plot.inspect(chapter(),profiles());
 try {
   lastStored=localStorage.getItem(key);
   if(lastStored){
@@ -154,7 +154,7 @@ function scriptStatus(){
   if(!status)return;
   try {
     const nodes=Plot.parse($('#source').value);
-    const issues=Plot.inspect({nodes});
+    const issues=Plot.inspect({nodes},profiles());
     status.className=issues.length?'warning':'';
     status.textContent=nodes.length+' ノード　'+(issues.length?'要確認 '+issues.length+' 件':s.draft===null?'反映済み':'切替時に反映');
   }catch(e){status.className='warning';status.textContent=e.message;}
@@ -218,7 +218,8 @@ function updateField(el){
     if(k.startsWith('exit-')) n.exits[+el.dataset.i][k.slice(5)]=v;
     else n[k]=v;
     if(k==='kind'||k==='exit-to') renderPanel();
-    if(k==='cast') faces();
+    if(k==='cast'||k==='body'&&!n.cast.trim()) faces();
+    if((k==='cast'||k==='body')&&$('#bodyAnalysis'))$('#bodyAnalysis').innerHTML=textStatus(n);
     if(k==='title') {
       for(const opt of $$('select[data-field=exit-to] option')) if(opt.value===n.id)
         opt.textContent=num(chapter().nodes.indexOf(n))+'　'+shortTitle(n);

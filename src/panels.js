@@ -1,5 +1,5 @@
 'use strict';
-const names=Affect.cast;
+const names=n=>n.analysis?.enabled&&!n.cast.trim()?Affect.analyze(n,profiles()).people.map(p=>p.name):Affect.cast(n);
 function faces(){
   const el=$('#faces');
   if(el)el.innerHTML=names(selected()).slice(0,5).map(name=>face(name)).join('');
@@ -25,10 +25,10 @@ function renderPanel(){
       '</select>'+icon('down',13)+'</div></label><label class="field"><span>場所</span><div class="place">'+icon('map',15)+
       '<input data-field="place" value="'+esc(n.place)+'" placeholder="場所を入力"></div></label></div>'+
       field('title','タイトル',n.title,'場面のタイトル')+
-      '<label class="field"><span>登場人物</span><div class="cast"><div id="faces"></div><input data-field="cast" placeholder="名前を読点で区切る" value="'+esc(n.cast)+'"></div></label>'+
-      field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"');
+      '<label class="field"><span>登場人物</span><div class="cast"><div id="faces"></div><input data-field="cast" placeholder="'+(n.analysis?.enabled?'空欄なら本文から推定':'名前を読点で区切る')+'" value="'+esc(n.cast)+'"></div></label>'+
+      field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"')+'<div id="bodyAnalysis">'+textStatus(n)+'</div>';
   }else if(tab==='feeling'){
-    html+=incidentEditor(n);
+    html+=analysisSwitch(n)+incidentEditor(n);
   }else if(logic){
     html+='<div class="row logic">'+icon('sliders')+'<strong>'+esc(shortTitle(n))+'</strong></div>'+
       '<p class="hint">'+info[n.kind]+'</p>'+field('effects','この場面に入ったとき',n.effects,'例　鍵 = 1\n　　信頼 += 1',true,'class="code"')+
@@ -84,10 +84,10 @@ function confirmBox(title,text,ok,callback,warning=false){
   dialog(title,'<p>'+esc(text)+'</p><div class="row end">'+btn('close','','キャンセル')+
     btn('confirm','',ok,ok,warning?'dangerBtn':'primary')+'</div>');
 }
-function ask(title,label,initial,callback,multi=false){
+function ask(title,label,initial,callback,multi=false,allowEmpty=false){
   onConfirm=()=>{
     const v=$('#answer').value;
-    if(!multi&&!v.trim()){ $('#formError').textContent='名前を入力してください';return; }
+    if(!multi&&!allowEmpty&&!v.trim()){ $('#formError').textContent='名前を入力してください';return; }
     try {callback(multi?v:v.trim());close();} catch(e){$('#formError').textContent=e.message;}
   };
   dialog(title,field('',label,initial,'',multi,'id="answer"')+
@@ -99,6 +99,7 @@ function fileMenu(){
     ['export','download','プロジェクトを保存（JSON）'],['import','upload','プロジェクトを開く（JSON）'],
     ['renameProject','edit','プロジェクト名を変更'],['init','sliders','変数の初期値'],
     ['exportScript','file','この手順を保存（TXT）'],['importScript','upload','手順を新しいシナリオに読込'],
+    ['perceptionExample','pulse','本文解析の作例「すれ違い」を１話追加'],
     ['newProject','plus','新しいプロジェクト'],['sample','book','湯けむり団地の例を開く']
   ]);
 }
@@ -144,6 +145,12 @@ function syntax(){
 
 :: n3 結末 対岸
 石段が見える。</pre>
+<h3>本文の自動解析</h3>
+<pre>@人物 澪、管理人、史郎
+@解析 自動
+@認識 史郎 | 別の内容を認識 | 管理人が澪を殴った
+管理人が澪を助けた。</pre>
+<p>新しい場面は自動で解析します。「感情」タブで訂正すると @事実 と @認識 を記録します。@認識 の指定は「本文から推定」「事実を知る」「別の内容を認識」「知らない」です。補正欄の * は自動値です。@解析 手動 で以前の手入力に戻せます。</p>
 <h3>人物ごとの感情</h3><pre>@人物 澪、管理人
 @事象 右腕が澪を狙う | 20,100,55,0,0,0,0,0,80
 @視点 澪 | 知らない
@@ -168,7 +175,9 @@ function help(){
 <h3>つなぐ</h3><p>カードを選んで内容を編集します。下の丸から次のカードへドラッグして接続。丸をクリックすると続きの場面ができます。「接続を追加」で一覧からも選べます。ノード編集の … から開始点を変更できます。</p>
 <p>空白をドラッグして移動、ホイールで拡大縮小。左下の枠は全体表示、四角４つは自動整列です。</p>
 <h3>手順を書く・試す</h3><p>「手順」で直接書いた変更は、反映または表示切替で図に戻ります。条件・処理タブで変数を設定し、「試し読み」で結果を確認します。「経路生成」で選択と抽選を自動で進めた１本の原稿を出力できます。作者メモは試し読みや生成原稿には出ません。</p>
-<h3>人物の感情を動かす</h3><p>上の「登場人物」で性格と感情の初期値を登録します。カードの「感情」で登場人物を指定し、事象を選びます。共通の数値を使うか、人物別に数値を変えるか、まだ知らない人を指定できます。事象がない場面では感情を保持します。</p>
+<h3>本文から事象を計算する</h3><p>登場人物を登録して、本文に「管理人が澪をかばった」と入力します。本文の下から「感情」を開くと、事実の候補と、各人物に見えたことを分けて確認できます。名前を選び、誤解や見落としを直してください。数値は項目ごとに固定できます。</p>
+<p>日本語の語句・助詞・役割を使った推定です。主語を省略した長文では誤る場合があります。「全員を比較」で根拠を確認できます。作例は「ファイル → 本文解析の作例」で追加できます。</p>
+<h3>人物の感情を動かす</h3><p>上の「登場人物」で性格と感情の初期値を登録します。カードの「感情 → 手入力」で登場人物を指定し、事象を選びます。共通の数値を使うか、人物別に数値を変えるか、まだ知らない人を指定できます。事象がない場面では感情を保持します。</p>
 <p>「経路別の感情」で今の話の先頭からの推移を比較できます。試し読みでは実際に選んだ道だけが「感情の履歴」に残ります。条件には 感情_澪_恐怖 &gt;= 60 のように書けます。値は創作用の目安です。</p>
 <h3>保存と復元</h3><p>自動保存先はこのブラウザの１プロジェクト分です。別の端末に移すとき、プロジェクトを替えるときは「ファイル」から JSON を保存してください。Ctrl + S で JSON 保存、Ctrl + K で全文検索。</p>
 <p class="hint">収録例は『湯けむり団地』澪編のゲーム版を再構成したものです。橋の抽選、数値条件、巨人が同行しない場合の台詞は編集用の例です。</p>`+

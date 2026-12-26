@@ -37,7 +37,7 @@ function drawNodes(){
     return '<div class="card '+kindClass(n.kind)+(n.id===s.id?' selected':'')+'" data-node="'+n.id+
       '" style="left:'+n.x+'px;top:'+n.y+'px" tabindex="0" role="button" aria-label="'+num(i)+' '+esc(shortTitle(n))+'">'+
       '<div class="meta"><b>'+icon(kindIcon(n.kind),15)+esc(n.kind)+'</b>'+(i===0?'<span class="start">'+icon('play',10)+'開始</span>':'')+
-      (n.incident?'<span class="eventMark" title="'+esc(n.incident.title||'事象あり')+'">'+icon('pulse',16)+'</span>':'')+'<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
+      (n.incident||n.analysis?.enabled&&n.body.trim()?'<span class="eventMark" title="'+esc(n.analysis?.enabled?'本文から自動解析':n.incident.title||'事象あり')+'">'+icon('pulse',16)+'</span>':'')+'<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
       '<p>'+esc(body)+'</p></div>'+actor+'</div>'+
       (i?'<i class="port in"></i>':'')+
       (n.kind==='結末'?'':'<button class="port out" data-connect="'+n.id+'" title="他のノードへドラッグして接続、クリックで続きのノードを追加" aria-label="続きのノードを追加"></button>')+'</div>';

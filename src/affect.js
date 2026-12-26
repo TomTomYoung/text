@@ -2,6 +2,7 @@
 // One immutable snapshot per visit, including visits to the same node in a loop.
 const Affect = (() => {
   const model = typeof module==='undefined' ? EmotionAI : require('./emotion.js');
+  const reader = typeof module==='undefined' ? Perception : require('./perception.js');
   const {traits,events,feelings} = model;
   const zeros = () => Array(feelings.length).fill(0);
   const person = name => ({name,traits:Array(traits.length).fill(50),initial:zeros()});
@@ -28,11 +29,30 @@ const Affect = (() => {
     return out;
   }
 
+  const cache=new WeakMap();
+  function analyze(node,people=[]){
+    const known=people.map(p=>p.name);
+    const key=JSON.stringify([node.body,node.cast,node.analysis,known]);
+    const previous=cache.get(node);
+    if(previous?.key===key)return previous.data;
+    const data=reader.analyze(node.body,cast(node),node.analysis,known);
+    cache.set(node,{key,data});
+    return data;
+  }
   function visit(node,people=[],before=initial(people)){
     const moods=Object.assign(Object.create(null),before);
     const e=node.incident;
     const changes=[];
-    if(e) for(const name of cast(node)){
+    const reading=node.analysis?.enabled?analyze(node,people):null;
+    if(reading)for(const v of reading.people){
+      const {name,aware,values,reason,hidden}=v;
+      const p=identity(people,name);
+      const prev=moods[name]||p.initial;
+      const next=aware?model.step(p.traits,values,prev):prev;
+      moods[name]=next;
+      changes.push({name,prev,next,aware,personal:true,automatic:true,reason,values,hidden});
+    }
+    else if(e) for(const name of cast(node)){
       const p=identity(people,name);
       const view=e.views.find(v=>v.name===name);
       const prev=moods[name] || p.initial;
@@ -41,7 +61,7 @@ const Affect = (() => {
       moods[name]=next;
       changes.push({name,prev,next,aware,personal:!!view?.values});
     }
-    return {moods,changes};
+    return {moods,changes,reading};
   }
 
   // Store rounded values for the existing integer expression language only.
@@ -78,7 +98,7 @@ const Affect = (() => {
       node.incident.views.push(v);
     }
   }
-  return {traits,events,feelings,cast,person,roster,identity,validName,validPeople,validEvent,variable,
+  return {analyze,reader,traits,events,feelings,cast,person,roster,identity,validName,validPeople,validEvent,variable,
     initial,visit,expose,read,write,zeros};
 })();
 if(typeof module!=='undefined')module.exports=Affect;
