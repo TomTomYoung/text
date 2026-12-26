@@ -1,6 +1,7 @@
 'use strict';
 // The same chapter object drives the text editor, graph and reader. No script is evaluated.
 const Plot = (() => {
+  const emotion = typeof module==='undefined' ? Affect : require('./affect.js');
   const kinds = ['会話', '行動', '選択', '条件', '抽選', '結末'];
   const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
   const variable = '[\\p{L}_][\\p{L}\\p{N}_]*';
@@ -46,22 +47,26 @@ const Plot = (() => {
     return 'n'+i;
   }
 
-  // An explicit step makes loops safe. History only needs the previous state and seed.
-  function enter(chapter, id, state, seed) {
+  // Keep per-visit state outside the node, including on branches that merge.
+  function enter(chapter, id, state, seed, {people=[],before,enumerate=false}={}) {
     const current = chapter.nodes.find(n=>n.id===id);
     if (!current) throw Error('接続先 ' + id + ' が見つかりません');
     const vars = apply(current.effects, state);
+    const {moods,changes}=emotion.visit(current,people,before);
+    emotion.expose(vars,moods);
     let options = current.exits.filter(e=>allowed(e.when, vars));
     if (current.kind === '結末') options = [];
     else if (current.kind === '条件') options = options.slice(0,1);
     else if (current.kind === '抽選' && options.length) {
       const total = options.reduce((sum,e)=>sum+integer(e.weight),0);
       if (options.some(e=>e.weight<=0) || !Number.isSafeInteger(total)) throw Error('抽選の重みを確認してください');
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      let cursor = seed / 4294967296 * total;
-      options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
+      if(!enumerate){
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        let cursor = seed / 4294967296 * total;
+        options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
+      }
     }
-    return {current, vars, seed, options};
+    return {current, vars, seed, options, moods, changes};
   }
 
   function interpolate(text,vars) {
@@ -71,12 +76,14 @@ const Plot = (() => {
 
   // Generate one reproducible path. Reader decisions are drawn uniformly.
   // Chance nodes have their own weights. Stop infinite loops without freezing the editor.
-  function generate(chapter,init,seed,limit=200) {
+  function generate(chapter,init,seed,limit=200,people=[]) {
+    let before;
     let id=chapter.nodes[0].id, vars=apply(init);
     const frames=[];
     let choiceSeed=seed;
     for(let i=0;i<limit;i++){
-      const frame=enter(chapter,id,vars,seed);
+      const frame=enter(chapter,id,vars,seed,{people,before});
+      before=frame.moods;
       frames.push(frame);
       vars=frame.vars;seed=frame.seed;
       if(frame.current.kind==='結末')return {frames,error:''};
@@ -92,12 +99,51 @@ const Plot = (() => {
     return {frames,error:limit+' 場面に達したため停止しました。繰り返しの条件を確認してください'};
   }
 
+  // Compare paths within a chapter. A preview may explore each eligible lottery exit,
+  // but conditions must still pick their first match. Do not merge visits by node ID.
+  function pathsTo(chapter,id,init='',people=[]){
+    const routes=[], errors=new Set();
+    const incoming=new Map(chapter.nodes.map(n=>[n.id,[]]));
+    for(const n of chapter.nodes)for(const exit of n.exits)incoming.get(exit.to)?.push(n.id);
+    const leadsHere=new Set([id]);
+    for(const dest of leadsHere)for(const from of incoming.get(dest)||[])leadsHere.add(from);
+    const pending=[{id:chapter.nodes[0].id,state:apply(init),prev:null}];
+    let truncated=false, steps=0;
+    while(pending.length && steps++<600 && routes.length<8) {
+      const at=pending.pop();
+      let visits=0;
+      for(let p=at.prev;p;p=p.prev)if(p.frame.current.id===at.id)visits++;
+      if(visits>=3){truncated=true;continue;}
+      let frame;
+      try { frame=enter(chapter,at.id,at.state,0,{people,before:at.prev?.frame.moods,enumerate:true}); }
+      catch(e){ errors.add(e.message); continue; }
+      const link={frame,prev:at.prev};
+      if(at.id===id){
+        const path=[];
+        for(let p=link;p;p=p.prev)path.push(p.frame);
+        routes.push(path.reverse());
+      }
+      for(let i=frame.options.length-1;i>=0;i--){
+        if(!leadsHere.has(frame.options[i].to))continue;
+        if(pending.length>=600){truncated=true;break;}
+        pending.push({id:frame.options[i].to,state:frame.vars,prev:link});
+      }
+    }
+    return {routes,truncated:truncated||!!pending.length,errors:[...errors]};
+  }
+
   function inspect(chapter) {
     const issues = [];
     const index = new Map(chapter.nodes.map(n=>[n.id,n]));
-    const complain = (n,text,warning=false) => issues.push({id:n.id,text,warning});
+    const complain = (n,text,warning=false,tab='logic') => issues.push({id:n.id,text,warning,tab});
     for (const n of chapter.nodes) {
       if (!n.title.trim()) complain(n,'タイトルが空です',true);
+      if(n.incident){
+        const active=emotion.cast(n);
+        if(!active.length)complain(n,'事象を経験する登場人物が未設定です',true,'feeling');
+        for(const v of n.incident.views)if(!active.includes(v.name))
+          complain(n,v.name+' の視点は登場人物から外れているため反映されません',true,'feeling');
+      }
       try { apply(n.effects); } catch(e) { complain(n,e.message); }
       if (n.kind==='結末' && n.exits.length) complain(n,'結末に接続があります。進める場合は種類を変更してください');
       if (n.kind!=='結末' && !n.exits.length) complain(n,'接続先がありません。ここで終える場合は「結末」に変更できます',true);
@@ -183,6 +229,7 @@ const Plot = (() => {
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
       if (n.cast) out.push('@人物 '+n.cast);
+      out.push(...emotion.write(n.incident,escapeField));
       if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
       if (n.effects) out.push(...lines(n.effects).map(l=>'! '+l));
       for (const e of n.exits) {
@@ -228,8 +275,9 @@ const Plot = (() => {
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
       else if (l.startsWith('@場所 ')) n.place=l.slice(4);
       else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
+      else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@事象・@視点・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -250,6 +298,7 @@ const Plot = (() => {
     const single = s=>string(s) && !/[\r\n]/.test(s);
     if (!p || p.format!=='PlotNote/1' || !single(p.name) || !string(p.init) || !Array.isArray(p.chapters) ||
         !p.chapters.length || !Array.isArray(p.notes)) reject();
+    if(p.characters!==undefined && !emotion.validPeople(p.characters))reject();
     for (const ch of p.chapters) {
       if (!ch || !single(ch.title) || !Array.isArray(ch.nodes) || !ch.nodes.length) reject();
       const ids=new Set();
@@ -257,6 +306,7 @@ const Plot = (() => {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(n.incident!==undefined && !emotion.validEvent(n.incident))reject();
         ids.add(n.id);
         for (const e of n.exits) if (!e || ![e.to,e.label,e.when,e.weight].every(single) ||
           (e.to && !idPattern.test(e.to))) reject();
@@ -266,6 +316,6 @@ const Plot = (() => {
     return p;
   }
 
-  return {kinds, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
+  return {kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
 })();
 if (typeof module!=='undefined') module.exports=Plot;

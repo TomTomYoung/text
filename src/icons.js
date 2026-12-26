@@ -1,5 +1,6 @@
 'use strict';
 const paths = {
+  pulse:'M2 12h5l3-8 4 16 3-8h5',
   graph:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4',
   list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
   note:'M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M15 21v-6h6M7 8h9M7 12h5',

@@ -17,7 +17,7 @@ function renderGraph(){
     '<div class="controls"><div class="island">'+btn('zoomOut','minus','','縮小')+
     '<button data-do="resetZoom" id="zoom" title="100% に戻す"></button>'+btn('zoomIn','plus','','拡大')+
     '<i></i>'+btn('fit','target','','全体を表示')+btn('layout','layout','','自動整列')+'</div>'+
-    '<div class="spacer"></div><button id="issues" class="island" data-do="diagnose"></button></div>';
+    '<div class="spacer"></div>'+btn('compareMoods','pulse','経路別の感情','選択ノードに至る経路別の感情','island compareBtn')+'<button id="issues" class="island" data-do="diagnose"></button></div>';
   drawNodes();drawLinks();issueCount();
   if(!camera)fit(true);
   else paint();
@@ -37,7 +37,7 @@ function drawNodes(){
     return '<div class="card '+kindClass(n.kind)+(n.id===s.id?' selected':'')+'" data-node="'+n.id+
       '" style="left:'+n.x+'px;top:'+n.y+'px" tabindex="0" role="button" aria-label="'+num(i)+' '+esc(shortTitle(n))+'">'+
       '<div class="meta"><b>'+icon(kindIcon(n.kind),15)+esc(n.kind)+'</b>'+(i===0?'<span class="start">'+icon('play',10)+'開始</span>':'')+
-      '<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
+      (n.incident?'<span class="eventMark" title="'+esc(n.incident.title||'事象あり')+'">'+icon('pulse',16)+'</span>':'')+'<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
       '<p>'+esc(body)+'</p></div>'+actor+'</div>'+
       (i?'<i class="port in"></i>':'')+
       (n.kind==='結末'?'':'<button class="port out" data-connect="'+n.id+'" title="他のノードへドラッグして接続、クリックで続きのノードを追加" aria-label="続きのノードを追加"></button>')+'</div>';
@@ -120,7 +120,7 @@ function zoom(value,px=view.clientWidth/2,py=(view.clientHeight-55)/2) {
   camera.z=z;paint();
 }
 function selectNode(id,open=true){
-  if(s.id!==id)tab='content';
+  if(s.id!==id&&tab!=='feeling')tab='content';
   s.id=id; batch=null;
   if(open)showPanel=true;
   renderPanel();drawNodes();drawLinks();persist();reveal(selected());
@@ -211,6 +211,6 @@ view.addEventListener('wheel',e=>{
 },{passive:false});
 view.addEventListener('keydown',e=>{
   if(e.target.dataset.node&&['Enter',' '].includes(e.key)){
-    e.preventDefault();selectNode(e.target.dataset.node);$('[data-field=title]').focus();
+    e.preventDefault();selectNode(e.target.dataset.node);$('[data-field=title]')?.focus();
   }
 });
