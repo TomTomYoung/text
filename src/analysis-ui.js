@@ -11,7 +11,7 @@ function textStatus(n){
   if(auto){
     const result=Affect.analyze(n,profiles());
     label+='　'+(!n.body.trim()?'本文を入力':!result.people.length?'人物を指定':
-      result.people.some(p=>p.aware)?result.people.filter(p=>p.aware).length+'人に反映':'感情を維持');
+      result.people.some(p=>p.aware)?result.people.filter(p=>p.aware).length+(n.reaction?'人分の候補':'人に反映'):'感情を維持');
   }
   return '<button data-do="useText" class="textStatus" title="人物ごとの事象と認識を確認。手入力データは残ります">'+icon('pulse',15)+
     '<b>'+label+'</b><div class="spacer"></div>'+(!auto?'<small>手入力を保持</small>':'')+icon('right',14)+'</button>';
@@ -33,7 +33,7 @@ function objective(result,n){
 }
 function perceptionText(person){
   if(person.hidden)return 'この場面では直前の感情を保ちます。';
-  if(person.seen.length)return person.seen.map(factLabel).join(' ／ ');
+  if(person.seen.length)return person.seen.map(factLabel).join(' ／ ')+(person.duty?'　担当「'+person.duty+'」で'+person.adjustment:'');
   return person.fixed?'補正値で計算します。':'認識できる事象がないため、感情を保ちます。';
 }
 function axisList(n,person){
@@ -53,6 +53,7 @@ function analysisPanel(n){
   const p=result.people.find(p=>p.name===watched);
   const person=p?Perception.view(a,p.name):null;
   let html='<div class="incidentBox automatic">'+objective(result,n)+participantControls(n);
+  if(n.reaction)html+='<small>「'+esc(n.reaction)+'」の記憶に応じて適用します。実際の変化は「記憶を比較」で確認できます。</small>';
   if(!n.cast.trim()&&p)html+='<small>登録済みの人物を本文から推定中。「内容」の登場人物欄で変更できます。</small>';
   if(p){
     html+='<div class="row personMode"><select data-recognition aria-label="本人が認識した事象">'+
@@ -79,6 +80,7 @@ function analysisTable(){
     Affect.events.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
   const detail=people.map(p=>'<div class="personExplanation"><div class="row">'+moodName(p.name)+'<strong>'+esc(p.name)+'</strong>'+
     '<small>'+esc(p.reason)+'</small><div class="spacer"></div>'+btn('reviewPerson','edit','調整',p.name+' を調整','accent','data-name="'+esc(p.name)+'"')+'</div>'+
+    (p.duty?'<small>担当「'+esc(p.duty)+'」で'+esc(p.adjustment)+'</small>':'')+
     (p.evidence.length?p.evidence.map(({event:e,role,contribution})=>'<div class="evidence"><b>'+esc(factLabel(e))+'</b>　'+role+
       '<div>'+contribution.map((x,i)=>x?Affect.events[i]+' '+x:'').filter(Boolean).join('　')+'</div></div>').join(''):
       '<small>'+esc(perceptionText(p))+'</small>')+'</div>').join('');

@@ -2,6 +2,9 @@
 // The same chapter object drives the text editor, graph and reader. No script is evaluated.
 const Plot = (() => {
   const emotion = typeof module==='undefined' ? Affect : require('./affect.js');
+  const knowledge=emotion.knowledge;
+  // Keep provenance off the public integer map while carrying it across enter() calls.
+  const memoryKey=Symbol('memory');
   const kinds = ['会話', '行動', '選択', '条件', '抽選', '結末'];
   const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
   const variable = '[\\p{L}_][\\p{L}\\p{N}_]*';
@@ -48,11 +51,15 @@ const Plot = (() => {
   }
 
   // Keep per-visit state outside the node, including on branches that merge.
-  function enter(chapter, id, state, seed, {people=[],before,enumerate=false}={}) {
+  function enter(chapter, id, state, seed, {people=[],before,memory:previous=state?.[memoryKey],enumerate=false}={}) {
     const current = chapter.nodes.find(n=>n.id===id);
     if (!current) throw Error('接続先 ' + id + ' が見つかりません');
     const vars = apply(current.effects, state);
-    const {moods,changes,reading}=emotion.visit(current,people,before);
+    const reading=current.analysis?.enabled?emotion.analyze(current,people):null;
+    const memory=knowledge.visit(current,people,previous,reading);
+    knowledge.expose(vars,memory,previous);
+    Object.defineProperty(vars,memoryKey,{value:memory});
+    const {moods,changes}=emotion.visit(current,people,before,memory);
     emotion.expose(vars,moods);
     let options = current.exits.filter(e=>allowed(e.when, vars));
     if (current.kind === '結末') options = [];
@@ -66,7 +73,7 @@ const Plot = (() => {
         options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
       }
     }
-    return {current, vars, seed, options, moods, changes, reading};
+    return {current, vars, seed, options, moods, changes, reading, memory};
   }
 
   function interpolate(text,vars) {
@@ -153,6 +160,14 @@ const Plot = (() => {
         for(const v of n.incident.views)if(!active.includes(v.name))
           complain(n,v.name+' の視点は登場人物から外れているため反映されません',true,'feeling');
       }
+      if(n.reaction&&n.memory&&!n.memory.some(op=>op.key===n.reaction&&!['世界','忘却'].includes(op.kind)))
+        complain(n,'「'+n.reaction+'」を知る人がいないため感情が変化しません',true,'memory');
+      for(const op of n.memory||[]){
+        if(!op.who||op.kind==='忘却')continue;
+        const hidden=n.analysis?.enabled?emotion.reader.view(n.analysis,op.who)?.mode==='off':
+          n.incident?.views.some(v=>v.name===op.who&&!v.aware);
+        if(hidden)complain(n,op.who+' は「知らない」設定ですが「'+op.key+'」の記録があります。記憶は処理し、感情は保ちます',true,'memory');
+      }
       try { apply(n.effects); } catch(e) { complain(n,e.message); }
       if (n.kind==='結末' && n.exits.length) complain(n,'結末に接続があります。進める場合は種類を変更してください');
       if (n.kind!=='結末' && !n.exits.length) complain(n,'接続先がありません。ここで終える場合は「結末」に変更できます',true);
@@ -238,7 +253,7 @@ const Plot = (() => {
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
       if (n.cast) out.push('@人物 '+n.cast);
-      out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField));
+      out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField),...knowledge.write(n,escapeField));
       if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
       if (n.effects) out.push(...lines(n.effects).map(l=>'! '+l));
       for (const e of n.exits) {
@@ -286,10 +301,11 @@ const Plot = (() => {
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
       else if (l.startsWith('@場所 ')) n.place=l.slice(4);
       else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
+      else if (/^@(記憶|反応) /.test(l))knowledge.read(n,l,fields,fail);
       else if (/^@(解析|事実|認識) /.test(l))emotion.reader.read(n,l,fields,fail,emotion.validName);
       else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@解析・@事実・@認識・@事象・@視点・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -318,6 +334,7 @@ const Plot = (() => {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(!knowledge.validNode(n))reject();
         if(n.analysis!==undefined&&!emotion.reader.valid(n.analysis,emotion.validName))reject();
         if(n.incident!==undefined && !emotion.validEvent(n.incident))reject();
         ids.add(n.id);
@@ -329,6 +346,6 @@ const Plot = (() => {
     return p;
   }
 
-  return {kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
+  return {knowledge,kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
 })();
 if (typeof module!=='undefined') module.exports=Plot;

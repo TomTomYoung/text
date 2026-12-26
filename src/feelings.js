@@ -36,9 +36,11 @@ function examplesMenu(type,label,list){
 
 let profileDraft, profileEdits, watched='', personalActor='', comparedActor='', inspectedVisit=0;
 function openProfiles(name,add=false){
+  const keepBackground=modal.open&&modal.classList.contains('profileDialog')&&!$('#backgroundForm').hidden;
   const roster=Affect.roster(s.p), n=selected();
   if(!modal.open || !modal.classList.contains('profileDialog'))profileEdits=new Map();
   else if(profileDraft.name){
+    if(!captureBackground()){$('[data-mood-menu=profile]').value=profileDraft.name;return;}
     const data=profileDraft, join=!!$('#addHere')?.checked;
     if(join||JSON.stringify(data)!==JSON.stringify(Affect.identity(profiles(),data.name)))
       profileEdits.set(data.name,{data,join});
@@ -56,12 +58,13 @@ function openProfiles(name,add=false){
   dialog(add?'登場人物を追加':'登場人物の設定',
     '<div class="row actorPick">'+(add?'':moodName(name))+picker+
     (add&&roster.length?btn('profiles','left','追加をやめる'):add?'':btn('newActor','plus','新規','新しい人物を追加','outline'))+'</div>'+
-    assign+'<div class="profileForm"><section><h3>性格</h3>'+examplesMenu('traitPreset','性格の例から選ぶ',personalityExamples)+
+    assign+backgroundEditor(p)+'<div class="profileForm"><section><h3>性格</h3>'+examplesMenu('traitPreset','性格の例から選ぶ',personalityExamples)+
     '<div id="traitList">'+sliderRows('traits',Affect.traits,p.traits)+'</div></section>'+
     '<section><h3>感情の初期値</h3>'+sliderRows('initial',Affect.feelings,p.initial)+'</section></div>'+
     '<div id="actorError" class="warning" role="alert"></div><div class="actorFooter row"><small>'+
     (profileEdits.size?'編集中の設定をまとめて保存します。<br>'+esc([...profileEdits.keys()].join('、')):'同じ名前の人物には全話で共通の設定が使われます。')+'</small>'+
     btn('saveProfile','check',profileEdits.size?'まとめて保存':add?'登録する':'設定を保存','人物の設定を保存','primary')+'</div>','profileDialog');
+  if(keepBackground)backgroundTab(true);
   if(add)$('#newActor').focus();
 }
 function saveProfile(){
@@ -72,6 +75,7 @@ function saveProfile(){
   if($('#newActor')&&Affect.roster(s.p).includes(name)){
     $('#actorError').textContent='同名の人物がいます。一覧から選んでください。';return;
   }
+  if(!captureBackground())return;
   record();
   profileDraft.name=name;
   profileEdits.set(name,{data:profileDraft,join:!!$('#addHere')?.checked});
@@ -300,7 +304,7 @@ function showTimeline(){
       '<div><i style="width:'+now+'%"></i><em style="left:'+old+'%"></em></div><small>'+old+' → <b>'+now+'</b></small></div>';
   }).join('');
   const perceived=frame.reading?.people.find(p=>p.name===name);
-  const cue=perceived?'本文解析・'+perceived.reason:!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
+  const cue=c?.reason==='新しい情報なし'?'新しい情報なし・感情を維持':perceived?'本文解析・'+perceived.reason:!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
   dialog('感情の履歴',
     '<div class="row">'+btn('leaveTimeline','left',timelineOrigin==='run'?'経路生成に戻る':'試し読みに戻る','直前の画面に戻る','outline')+
     '<div class="spacer"></div>'+(name?actorMenu('timeline',all,name):'')+'</div>'+

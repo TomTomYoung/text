@@ -120,7 +120,7 @@ function zoom(value,px=view.clientWidth/2,py=(view.clientHeight-55)/2) {
   camera.z=z;paint();
 }
 function selectNode(id,open=true){
-  if(s.id!==id&&tab!=='feeling')tab='content';
+  if(s.id!==id&&tab!=='feeling'&&tab!=='memory')tab='content';
   s.id=id; batch=null;
   if(open)showPanel=true;
   renderPanel();drawNodes();drawLinks();persist();reveal(selected());

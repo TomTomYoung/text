@@ -1,0 +1,75 @@
+/* Keep the controls in the same place while inspecting different visits. */
+.profileDialog{height:min(690px,88dvh)}
+.profileDialog .dialogBody,.memoryEdit .dialogBody,.memoryDisplay .dialogBody{flex:1}
+.profileDialog .dialogBody{gap:10px}
+.backgroundTabs{background:#f2f3f8;border-radius:8px;padding:3px}
+.backgroundTabs button{flex:1;font-size:13px}
+.backgroundTabs button.accent{background:white;box-shadow:0 1px 4px #20244518;font-weight:600}
+#backgroundForm,#memoryFields,.memoryPanel,.reactionBox{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#backgroundForm small,.reactionBox small,.memoryPanel small{line-height:1.65}
+#actorPrior{font-size:13px;line-height:1.65}
+.profileDialog .actorFooter{margin-top:auto}
+.memoryPanel{font-size:13px;gap:10px;overflow-wrap:anywhere}
+.memoryPanel>.row:first-child{justify-content:space-between;margin-bottom:6px}
+.memoryPanel>.row:first-child button{padding-inline:9px}
+.memoryOp{gap:1px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.memoryOp button:first-child{flex:1;justify-content:flex-start;text-align:left;padding:4px 6px;white-space:pre-line;line-height:1.6}
+.memoryOp button:first-child span{width:100%}
+.memoryOp button:first-child span::first-line{font-size:12px;color:#6551b7}
+.memoryOp button:not(:first-child){width:32px;flex-shrink:0;padding:5px}
+.reactionBox{padding:13px;background:#f6f5fc;border-radius:10px;gap:8px;margin:5px 0}
+.reactionBox button{justify-content:flex-start}
+.memoryPanel code{user-select:all;font-size:12px}
+.memoryEdit{height:min(533px,88dvh)}
+.memoryEdit .end{margin-top:auto}
+.memoryEdit .hint{min-height:48px}
+.readState{display:flex;align-items:stretch;gap:4px}
+.readState .moodBadge{flex:1}
+.readState .accent{font-size:13px;background:#f6f5fb;flex-shrink:0}
+.memoryDisplay{width:min(835px,96vw);height:min(715px,90dvh)}
+.memoryDisplay .dialogBody{gap:10px;padding:14px 20px}
+.memoryTools{display:grid;gap:7px}
+.memoryTools button{flex-shrink:0;width:42px;height:39px}
+.memoryTools select{font-weight:600;flex:1;height:39px}
+.memoryContent{flex:1 1 0;min-height:0;overflow:auto;padding-right:5px;scrollbar-width:thin;line-height:1.6}
+.memoryContent small{display:block}
+.memBody{white-space:pre-line;padding:0 4px 10px;font-size:13px}
+.mReactions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.mReactions>div{color:#2e5361;background:#edf6f6;padding:8px 13px;border-radius:8px;flex:1 1 140px;font-size:14px}
+.mReactions small{color:#466876}
+.memoryScroll{overflow:auto;max-height:40dvh;border:1px solid var(--line);border-radius:9px;margin-bottom:6px}
+.memoryTable{width:100%;border-spacing:0;text-align:center;font-size:13px;color:#43445a}
+.memoryTable th,.memoryTable td{min-width:104px;padding:6px;border-bottom:1px solid #ecebf2;max-width:260px}
+.memoryTable th{background:#f7f8fb}
+.memoryTable thead th{position:sticky;top:0;z-index:2}
+.memoryTable th:first-child{text-align:left;padding-left:12px;position:sticky;left:0;min-width:130px}
+.memoryTable thead th:first-child{z-index:3}
+.memoryTable tr:last-child td,.memoryTable tbody tr:last-child th{border-bottom:0}
+.memoryTable .unknown{color:#828899}
+.memoryTable .fresh{background:#f2edff;color:#6442b7;font-weight:600}
+.memoryTable .conflict{background:#fff1df;color:#924c1b}
+.memoryTable small{color:inherit;font-size:11px;font-weight:400}
+.mRecord{display:grid;grid-template-columns:minmax(100px,27%) 1fr;gap:12px;font-size:13px;border-bottom:1px solid var(--line);padding:7px 0}
+.mRecord b{font-weight:500;color:#5c4b96}
+.mHistory{padding-top:12px;font-size:13px}
+.mHistory summary{cursor:pointer;padding:5px 0;color:var(--violet)}
+.mHistory details{padding-left:13px}
+.mHistory ol{padding-left:18px;line-height:1.8}
+@media(max-width:650px){
+ .memoryDisplay .dialogBody{padding:10px;gap:9px}
+ .memoryContent{padding:0}
+ .memoryTable{font-size:12px}
+ .memoryTable th,.memoryTable td{min-width:64px;padding:6px 2px}
+ .memoryTable th:first-child{min-width:91px;padding-left:5px}
+ .mReactions>div{padding:7px 6px;font-size:12px}
+ .mReactions small{font-size:11px}
+ .mRecord{font-size:12px}
+ .readState .accent{padding:5px 7px}
+ .readState .moodBadge{white-space:normal}
+ .readState .moodBadge .badgeName{max-width:28%;overflow:hidden}
+ .readState .moodBadge>.icon:last-child{display:none}
+ .readState .moodBadge .peak{white-space:nowrap}
+}
+@media(max-width:410px){
+ .readState .moodBadge .badgeName .portrait,.readState .accent .icon{display:none}
+}
