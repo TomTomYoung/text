@@ -1,0 +1,1943 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlotNote — シナリオエディタ</title>
+<style>*{box-sizing:border-box}
+:root{
+  font-family:Inter,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans CJK JP",Meiryo,sans-serif;
+  color:#26283a;background:#fff;font-size:14px;
+  --ink:#25283a;--violet:#7051da;--hover:#f0edfc;--tint:#f4f1ff;--muted:#727789;--line:#e5e6ee;
+  --side:clamp(213px,16.9vw,262px);--inspect:clamp(315px,24.4vw,390px);
+  -webkit-font-smoothing:antialiased;font-synthesis:none
+}
+html,body{height:100%;margin:0;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;cursor:pointer;border-radius:7px;min-width:0;min-height:32px;padding:6px 9px;transition:background .13s,color .13s,border-color .13s}
+button:hover{background:#f1f2f7;color:var(--ink)}
+button:active{background:#e7e7f0}
+button:disabled{cursor:default;opacity:.38;background:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid #9576ef;outline-offset:1px}
+input,textarea,select{width:100%;min-width:0;border:1px solid #dcdfe8;background:white;padding:9px 11px;border-radius:7px;outline:none}
+input:focus,textarea:focus,select:focus,.place:focus-within,.cast:focus-within{border-color:#8971e5;box-shadow:0 0 0 3px #7754df13}
+textarea{resize:vertical;line-height:1.85;min-height:98px}
+input::placeholder,textarea::placeholder{color:#989daa}
+h2,h3,p{margin:0}
+h2{font-size:18px;letter-spacing:.01em}
+h3{font-size:15px;margin-top:10px}
+small{font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+.spacer{flex:1}
+.icon{flex-shrink:0;vertical-align:middle}
+.row{display:flex;align-items:center;gap:6px}
+.end{justify-content:flex-end;margin-top:12px}
+.primary,.dangerBtn{background:var(--violet);color:white;font-weight:600;padding:9px 15px;box-shadow:0 1px 2px #3c236b16}
+.primary:hover{background:#5f41c9;color:white}
+.outline{border:1px solid #dedee9;background:white;box-shadow:0 1px 2px #30345408;font-weight:500}
+.accent,.accent:hover{color:var(--violet)}
+.accent:hover{background:var(--hover)}
+.danger{color:#ba474e}
+.warning{color:#b56720!important}
+.dangerBtn,.dangerBtn:hover{background:#c73f52;color:white}
+.ok{color:#128163}
+#app,main,#center,#inspector,#sidebar,#space,#view,#nav,.paper,.writing,.script{min-height:0;min-width:0}
+#app{display:flex;height:100%;height:100dvh}
+main,#center,#inspector,#sidebar,.paper,.script,.writing{display:flex;flex-direction:column}
+main,#center,#view,.script,.paper,.writing{flex:1}
+#sidebar{background:#202035;color:#d4d4e5;width:var(--side);flex-shrink:0;position:relative;overflow:hidden}
+#sidebar button:hover{background:#ffffff12;color:#fff}
+.brand{display:flex;align-items:center;color:white;gap:9px;font:bold 22px/1.1 "Segoe UI",Arial,sans-serif;letter-spacing:-.75px;padding:0 15px 0 20px;min-height:68px}
+.brand button{margin-left:auto;color:#a9aabd;padding:5px}
+.search{justify-content:flex-start;margin:7px 15px 4px;padding:9px 11px;background:#ffffff0b;color:#bcbdd1;border:1px solid #ffffff12;font-size:13px;gap:10px}
+kbd{font:11px Arial;color:#bebed3;border:1px solid #ffffff24;border-radius:4px;padding:2px 5px;margin-left:auto}
+#nav{position:relative;z-index:1;padding:0 12px 14px;overflow:auto;scrollbar-width:thin;scrollbar-color:#49475d transparent}
+.sectionTitle{display:flex;align-items:center;padding:0 4px 0 10px;margin:21px 0 5px;font-size:12px;font-weight:600;color:#a6a6be;letter-spacing:.06em}
+.sectionTitle small{font:11px Arial;padding:2px 6px;color:#c0bfd3;background:#ffffff0e;margin-left:7px;border-radius:5px}
+.sectionTitle button{margin-left:auto;min-height:26px;padding:5px}
+.navItem{display:flex;justify-content:flex-start;text-align:left;width:100%;min-height:39px;padding:8px 11px;gap:12px;margin:2px 0;font-size:13.5px}
+.navItem small{font:500 12px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:#9496b2;min-width:15px}
+.navItem span,header button span,.card strong,.card p,.logic strong,.result p,.result b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.navItem .icon{color:#aaabc2}
+#nav .chosen{background:#44396b;color:#fff;font-weight:600;box-shadow:inset 0 0 0 1px #b695fc19}
+#nav .chosen small,#nav .chosen .icon{color:#c9b4ff}
+#dusk{display:block;width:100%;height:auto;max-height:30vh;min-height:0;margin-top:auto;object-fit:cover;object-position:bottom;image-rendering:pixelated;mask-image:linear-gradient(to bottom,transparent,#000 24%)}
+#sidebar.plain footer{margin-top:auto}
+footer{display:flex;padding:9px 10px 12px;gap:4px;border-top:1px solid #ffffff11;justify-content:center}
+footer button{font-size:12px;flex:1;color:#bcbdd3;white-space:nowrap}
+#showNav,.noNav #sidebar,#scrim{display:none}
+.noNav #showNav{display:flex}
+header{min-height:65px;display:flex;align-items:center;padding:0 24px;gap:9px;border-bottom:1px solid var(--line)}
+header button{padding:6px;color:#666c80}
+#project{font-size:14px;gap:9px;color:#696e81}
+#project .icon{color:var(--violet)}
+.separator{color:#b0b3c1}
+#heading{font-size:17px;font-weight:700;letter-spacing:.015em;gap:10px;color:var(--ink)}
+#heading .icon{color:#868a99}
+#save,#history{display:flex;align-items:center;gap:6px;font-size:12px;color:#767b8a;white-space:nowrap}
+#save .icon{color:#419d83}
+#history{border-left:1px solid var(--line);height:23px;padding-left:13px;margin:0 9px}
+#play{gap:7px;font-size:14px;white-space:nowrap;min-height:37px;flex-shrink:0}
+#play .icon{width:15px}
+#space{flex:1;display:flex;position:relative}
+#toolbar,.panelTop{display:flex;align-items:center;height:55px;flex-shrink:0;padding:0 20px;gap:8px}
+#toolbar{border-bottom:1px solid var(--line);padding-left:22px;gap:16px}
+#toolbar button{border-radius:0;align-self:stretch;position:relative;color:#73778b;white-space:nowrap;gap:8px;font-size:13.5px;font-weight:500;padding:0 7px;flex-shrink:0}
+#toolbar .active{color:var(--violet);font-weight:700}
+#toolbar .active:after{content:"";height:3px;position:absolute;bottom:-1px;left:2px;right:2px;background:var(--violet);border-radius:2px 2px 0 0}
+#toolbar button:hover{color:var(--violet);background:transparent}
+#toolbar .add{align-self:center;border-radius:7px;padding:7px 12px;font-size:13px;color:#484c60}
+#toolbar .add .icon{color:var(--violet)}
+#toolbar .add:hover{background:var(--tint);border-color:#bbb1eb}
+#view{display:flex;position:relative;overflow:hidden}
+#canvas{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;cursor:grab;background-color:#f6f7fb;background-image:radial-gradient(circle,#d9dce8 1px,transparent 1.2px)}
+#canvas:active{cursor:grabbing}
+#world,#wires,#labels,#cards{position:absolute;top:0;left:0;transform-origin:0 0}
+#wires{pointer-events:none}
+.card{position:absolute;width:264px;height:104px;border-radius:12px;border:1px solid #d9dce7;background:#fff;cursor:pointer;padding:12px 15px;box-shadow:0 3px 7px #2835630b,0 1px 2px #20265406}
+.card:hover{border-color:#a193d8;box-shadow:0 4px 12px #3339681c}
+.card.selected,.card.drop{border-color:#7955e8;box-shadow:0 0 0 1px #7955e8,0 0 0 5px #8565f01a,0 4px 12px #2d235117}
+.card.drop{background:#f4efff}
+.k0{--color:#6c50ce;--bg:#f0ecff}
+.k1{--color:#087e72;--bg:#e1f6f1}
+.k2{--color:#b36510;--bg:#fff1d8}
+.k3{--color:#316fc8;--bg:#e6efff}
+.k4{--color:#b24d93;--bg:#ffebfb}
+.k5{--color:#c64e6c;--bg:#ffebf0}
+.meta,.meta b,.start,.line,.kind,.place,.cast,#faces,.exitHead{display:flex;align-items:center}
+.meta{gap:8px;height:21px}
+.meta b,.start{font-size:11.5px;line-height:16px;gap:4px}
+.meta b{font-weight:700;color:var(--color);background:var(--bg);padding:3px 7px;border-radius:5px}
+.start{font-size:11px;color:#7e7d92}
+.meta small,.panelTop small{margin-left:auto;font:12px "Segoe UI",Arial,sans-serif;letter-spacing:.035em;color:#8b8fa3;font-variant-numeric:tabular-nums}
+.line{margin-top:8px;gap:6px}
+.line>div{min-width:0;flex:1}
+.card strong{font-size:16px;line-height:24px;letter-spacing:.01em}
+.card p{font-size:12.5px;color:#707588;line-height:20px;margin-top:3px}
+.portrait{width:34px;height:34px;flex-shrink:0;image-rendering:pixelated}
+.port{position:absolute;display:block;width:10px;height:10px;border-radius:50%;left:calc(50% - 5px);border:2px solid #adb3c5;background:white;min-height:0;padding:0;z-index:2}
+.in{top:-6px;pointer-events:none}
+.out{bottom:-6px;cursor:crosshair}
+.out:after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.selected .port,.card:hover .out{border-color:#8364e8}
+.card .out:hover{background:var(--violet);box-shadow:0 0 0 6px #9278f237}
+.edgeLabel{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;display:block;max-width:128px;overflow:hidden;text-overflow:ellipsis;padding:3px 10px;min-height:23px;font-size:12px;color:#555b71;border-radius:6px;background:white;border:1px solid #dce0eb;box-shadow:0 1px 3px #17284906}
+.edgeLabel:hover{color:var(--violet);background:#fff;border-color:var(--violet)}
+.controls{position:absolute;bottom:17px;left:18px;right:18px;display:flex;pointer-events:none;align-items:center}
+.island{pointer-events:auto;display:flex;align-items:center;background:white;border-radius:9px;border:1px solid #dfe1eb;box-shadow:0 2px 6px #2129420a;padding:3px;gap:2px;color:#575e73;font-size:13px}
+.island button{padding:6px 8px;min-height:30px}
+.island i{width:1px;height:18px;background:#e1e3ec;margin:0 4px}
+#zoom{min-width:48px;font:600 13px "Segoe UI",Arial,sans-serif}
+#issues{gap:7px;padding:8px 12px;font-size:12px}
+#issues .icon{color:#359276}
+#issues.warning .icon{color:inherit}
+#inspector{width:var(--inspect);border-left:1px solid var(--line);background:white}
+.panelTop{padding:0 15px 0 21px;gap:6px}
+.panelTop button{padding:5px;color:#777b8e}
+.panelTop strong{font-size:15px}
+.panelTop small{margin-left:4px}
+.tabs{display:flex;gap:2px;margin:2px 19px 6px;padding:3px;background:#f1f2f7;border-radius:8px}
+.tabs button{color:#797d8e;flex:1;font-size:12.5px;padding:5px 2px;min-height:30px;white-space:nowrap}
+.tabs .on{color:var(--violet);background:white;font-weight:600;border-radius:6px;box-shadow:0 1px 4px #20244518}
+.panelBody{padding:14px 20px 24px;overflow:auto;display:flex;flex-direction:column;gap:17px;scrollbar-width:thin}
+.panelBody>*{flex-shrink:0}
+.field{font-size:13.5px;display:block;min-width:0;position:relative}
+.field>span,.exitHead strong{display:block;font-weight:600;font-size:12.5px;color:#52566a;margin-bottom:7px}
+.field input,.field select{height:39px;padding:8px 10px}
+.topFields{gap:12px}
+.topFields .field:first-child{width:99px;flex-shrink:0}
+.topFields .field:last-child{flex:1}
+.kind,.place,.cast{position:relative}
+.kind{color:var(--color)}
+.kind .icon{position:absolute;left:10px;pointer-events:none}
+.kind .icon:last-child{left:auto;right:9px}
+.kind select{padding-left:31px;cursor:pointer;background:var(--bg);border-color:transparent;appearance:none;font-weight:600}
+.kind option{background:white;color:var(--ink)}
+.place,.cast{border:1px solid #dcdfe8;border-radius:7px;padding-left:9px}
+.place input,.cast input,.place input:focus,.cast input:focus{border:0;box-shadow:none;height:37px;padding-left:6px}
+.place .icon{color:#8a8da3}
+#faces{gap:4px}
+#faces:empty{display:none}
+.cast .portrait{height:20px;width:20px}
+.bodyText{min-height:152px;height:clamp(158px,21vh,234px);line-height:1.85;font-size:14px}
+.memoText{min-height:300px}
+.code{font-family:Consolas,monospace}
+.exitHead{padding-top:11px;border-top:1px solid var(--line);margin-bottom:-9px}
+.exitHead strong{margin-bottom:0}
+.exitHead button{font-size:12px;padding:3px}
+.exit{padding:8px;display:flex;flex-direction:column;gap:7px;background:#f7f7fb;border:1px solid #ebebf3;border-radius:8px}
+.exit .row{gap:2px}
+.exit .row>.icon{color:var(--violet);margin:0 4px 0 1px}
+.exit select,.exit .row button{border:0;background:transparent;font-size:13px;padding:5px 2px}
+.exit .row button{color:#777d93}
+.exit .row button:hover{background:#e7e7ef;color:#34354b}
+.exit input{font-size:13px;padding:6px}
+.continue{border:1px dashed #d6d8e6;color:#777c92;font-size:13px;padding:9px;margin-top:-6px}
+.panelBody .row button{font-size:12.5px}
+.hint,.foot{color:#74798f;font-size:13px;line-height:1.75}
+
+/* Drafting surfaces and reader */
+.paper,.script{width:100%;background:#fff}
+.writing{width:min(880px,100%);margin:auto;padding:32px 34px 10px}
+.big,.big:focus,#notepad,#source,#notepad:focus,#source:focus{border:0;box-shadow:none;border-radius:0;resize:none}
+.big{font-weight:700;font-size:24px;padding:8px 0}
+#notepad,#source{flex:1;padding:16px 0;line-height:2;font-size:16px}
+#notepad{background:repeating-linear-gradient(white,white 31px,#eff0f5 31px,#eff0f5 32px) 0 16px;background-attachment:local}
+.writing button,.script button{color:#666a80;font-size:13px}
+.foot{padding:10px 0;border-top:1px solid var(--line)}
+.script .foot,.script>.hint{padding:10px 20px}
+.script>.hint{color:#6653a6;background:#f7f5ff}
+#source{font-family:Consolas,"Noto Sans Mono CJK JP",monospace;font-size:14px;line-height:26px;padding:20px 28px;tab-size:2}
+#status{text-align:left;white-space:normal;overflow-wrap:anywhere}
+dialog{width:min(462px,94vw);padding:0;max-height:88dvh;overflow:hidden;color:inherit;border:none;border-radius:16px;box-shadow:0 24px 78px #191b3840}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#1b1c3355;backdrop-filter:blur(2px)}
+.dialogTitle{display:flex;align-items:center;justify-content:space-between;padding:15px 17px 14px 23px;gap:10px;border-bottom:1px solid var(--line)}
+.dialogTitle h2{overflow-wrap:anywhere}
+.dialogBody{padding:20px 23px;display:flex;flex-direction:column;gap:13px;min-height:0;overflow:auto;overflow-wrap:anywhere}
+.dialogBody>*{flex-shrink:0}
+.dialogBody p{line-height:1.85}
+.menu{width:min(365px,94vw)}
+.menu .dialogBody{gap:1px;padding:9px}
+.menuItem,.result{justify-content:flex-start;font-size:14px;padding:12px 15px;gap:12px;text-align:left}
+.result{width:100%}
+.result div{min-width:0}
+.result p{font-size:12px;color:var(--muted)}
+.wide,.reader{width:min(630px,94vw)}
+pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font-size:13px;padding:12px 16px;white-space:pre-wrap}
+.reader .dialogBody{padding-top:10px;gap:8px}
+.reading{padding:15px 10px;min-height:190px}
+.reading h2{margin:7px 0 18px;font-size:21px}
+.reading small{color:var(--violet)}
+.prose{white-space:pre-wrap;line-height:2.05;font-size:16px}
+.reader .row{font-size:13px;color:#686d84}
+.runDebug span{display:inline-block;padding-right:12px}
+.runDebug .row{margin-top:10px;white-space:nowrap}
+.runDebug input{max-width:120px;padding:5px}
+.choice{border:1px solid #ded7ff;background:#f7f5ff;color:#6144c8;font-weight:600;padding:12px 15px;justify-content:flex-start;text-align:left}
+.choice:hover{color:#fff;background:var(--violet)}
+.endText{text-align:center;font-size:13px;color:#82879c;padding:6px}
+.readFoot{margin-top:12px}
+#toast{position:fixed;pointer-events:none;z-index:10;bottom:30px;left:50%;max-width:90vw;transform:translate(-50%,12px);padding:12px 18px;color:#fff;border-radius:10px;background:#29283e;box-shadow:0 5px 20px #24244124;opacity:0;transition:opacity .16s,transform .16s;font-size:13px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-height:730px){
+  .sectionTitle{margin-top:12px}.navItem{min-height:33px;padding-top:6px;padding-bottom:6px}.panelBody{gap:13px;padding-top:9px}
+  .brand{min-height:57px}.bodyText{min-height:112px;height:19vh}.tabs{margin-top:0}
+}
+@media(max-width:1150px){
+  :root{--side:200px;--inspect:298px}
+  #toolbar{gap:8px;padding:0 12px}
+  .navItem{font-size:13px;gap:8px;padding-left:8px}
+  header{padding:0 14px;gap:6px}
+  #history{margin:0 5px;padding-left:7px}
+  #heading{font-size:16px}
+  .panelBody{padding-left:15px;padding-right:15px}
+  .tabs{margin-left:15px;margin-right:15px}
+}
+@media(max-width:1000px){
+  #toolbar{gap:4px;padding:0 8px}
+  #toolbar button{font-size:12px;gap:4px;padding:0 5px}
+  #toolbar .add{padding:5px}
+  #toolbar button:not(.add) .icon{display:none}
+  #project{max-width:125px}
+  #save:not(.warning){font-size:0;gap:0}
+  .controls{bottom:11px;left:10px;right:10px}
+  .island button{padding:5px}
+  #issues{padding:7px}
+}
+@media(max-width:850px){
+  #sidebar,.noNav #sidebar{display:none}
+  #app.openNav #sidebar{display:flex;position:absolute;width:min(265px,84vw);inset:0 auto 0 0;z-index:6}
+  .openNav #scrim{display:block;position:absolute;inset:0;background:#27244566;z-index:5}
+  #showNav{display:flex}
+  #inspector{position:absolute;top:0;bottom:0;right:0;z-index:4;width:min(354px,100%);box-shadow:-10px 0 40px #282e521c}
+  #toolbar{gap:14px;padding:0 14px}
+  #toolbar button{font-size:14px}
+  #toolbar button:not(.add) .icon{display:block}
+  .panelBody{padding:14px 19px 28px}
+  .navItem{gap:14px}
+  .field input,.field textarea,.field select,#source{font-size:16px}
+  .field .kind select{font-size:14px}
+  .panelTop{height:50px}
+}
+@media(max-width:620px){
+  header{min-height:56px;gap:3px;padding:0 10px}
+  #project,.separator,#toolbar button:not(.add) .icon{display:none}
+  #history{border:none;padding:0;margin:0;gap:0}
+  #play{font-size:12px;gap:4px;padding:6px 9px;min-height:33px}
+  #save.warning{font-size:10px;max-width:58px;white-space:normal}
+  #save .icon{display:none}
+  #heading{font-size:14px;gap:4px}
+  #toolbar{height:49px;gap:8px;padding:0 10px}
+  #toolbar button{font-size:12px;padding:0 3px}
+  #toolbar .add{font-size:12px;padding:4px 7px}
+  #toolbar .add .icon{width:14px}
+  .script .foot,.script>.hint{padding:8px 10px;font-size:11px}
+  #source{padding:16px;font-size:14px}
+  .foot button,.reader .row button{white-space:nowrap;font-size:11px;gap:3px;padding:6px}
+  #status{white-space:normal;font-size:11px}
+  .writing{padding:15px 18px 5px}
+  .dialogBody{padding:14px}
+  .dialogTitle{padding:10px 14px}
+  .reading{padding:8px 5px}
+  .reading h2{font-size:18px}
+  .prose{font-size:15px}
+  .reader .row{gap:1px}
+  .end{flex-wrap:wrap}
+  .controls{bottom:14px}
+}
+@media(max-width:370px){
+  #toolbar{gap:4px;padding:0 6px}
+  #toolbar .add .icon{display:none}
+  .island button{padding:4px}
+  #issues{font-size:11px;gap:3px}
+  .runTools button .icon{display:none}
+}
+
+.route{font-size:13px;line-height:1.8;color:#614cba;background:#f5f2ff;padding:12px;border-radius:8px;max-height:120px;overflow:auto}
+.generated .runTools{white-space:nowrap}
+.generated input{max-width:128px}
+.generated .prose{margin:15px 4px}
+.compact .meta b,.compact .start,.compact .meta small{font-size:17px;line-height:21px}
+.compact .card{padding:15px 12px}
+.compact .line{margin-top:14px}
+.compact .card strong{font-size:22px;line-height:32px}
+.compact .card p,.compact .portrait{display:none}
+.compact .edgeLabel{font-size:16px}
+.compact .port{width:15px;height:15px;left:calc(50% - 7px)}
+.compact .out:after{inset:-17px}
+@media(max-width:440px){
+  .generated .runTools,.generated .end{flex-wrap:wrap}
+  .generated .runTools input{max-width:88px}
+  .generated .row button{padding:6px 4px}
+}
+
+#nav{flex-shrink:0;max-height:calc(100% - 185px)}
+.noteDestination{display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
+.noteDestination select{width:200px;font-size:13px;padding:7px}
+.generated .end{position:sticky;bottom:-20px;padding:10px 0;background:#fff;border-top:1px solid var(--line)}
+@media(max-width:620px){
+  .noteDestination select{max-width:48vw;padding:6px 0}
+  .writing .foot{flex-wrap:wrap}
+  .writing .foot button span{display:none}
+  .generated .end{bottom:-14px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7a4 4 0 0 1 4-4h12a9 9 0 1 1 0 18h-7l-9 8z" fill="#9d87ff"/><path d="M11 22v-6c0-4 3-5 8-5" fill="none" stroke="white" stroke-width="2.3"/><circle cx="11" cy="20" r="2.6" fill="white"/><circle cx="20" cy="11" r="3.2" fill="white"/></svg>PlotNote<button data-do="sidebar" aria-label="一覧を閉じる" title="一覧を閉じる" data-icon="panel"></button></div>
+    <button class="search" data-do="search"><span data-icon="search"></span>検索<kbd>Ctrl K</kbd></button>
+    <nav id="nav"></nav>
+    <canvas id="dusk" width="132" height="129" aria-hidden="true"></canvas>
+    <footer><button data-do="files" data-icon="folder">ファイル</button><button data-do="help" data-icon="help">使い方</button></footer>
+  </aside>
+  <div id="scrim" data-do="sidebar"></div>
+  <main>
+    <header>
+      <button id="showNav" title="一覧を開く" aria-label="一覧を開く" data-do="sidebar" data-icon="panel"></button>
+      <button id="project" data-do="files" title="プロジェクトとファイル"></button>
+      <span class="separator" data-icon="right"></span>
+      <button id="heading" data-do="chapterMenu" title="シナリオの名前・順序・削除"></button>
+      <div class="spacer"></div>
+      <span id="save" role="status"></span>
+      <div id="history"><button data-do="undo" title="元に戻す" aria-label="元に戻す" data-icon="undo"></button><button data-do="redo" title="やり直す" aria-label="やり直す" data-icon="redo"></button></div>
+      <button id="play" class="primary" data-do="play" data-icon="play">試し読み</button>
+    </header>
+    <div id="space">
+      <section id="center">
+        <div id="toolbar"></div>
+        <div id="view"></div>
+      </section>
+      <section id="inspector"></section>
+    </div>
+  </main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<input id="upload" type="file" hidden>
+<script>'use strict';
+// The same chapter object drives the text editor, graph and reader. No script is evaluated.
+const Plot = (() => {
+  const kinds = ['会話', '行動', '選択', '条件', '抽選', '結末'];
+  const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
+  const variable = '[\\p{L}_][\\p{L}\\p{N}_]*';
+  const assign = new RegExp('^(' + variable + ')\\s*(=|\\+=|-=)\\s*(-?\\d+)$', 'u');
+  const test = new RegExp('^(' + variable + ')\\s*(==|!=|>=|<=|>|<)\\s*(-?\\d+)$', 'u');
+  const lines = s => s.split(/\r?\n/);
+  const integer = n => {
+    if (!Number.isSafeInteger(Number(n))) throw Error('安全に扱える整数の範囲を超えています');
+    return Number(n);
+  };
+
+  function apply(source, initial = {}) {
+    const vars = Object.assign(Object.create(null), initial);
+    for (const line of lines(source)) {
+      if (!line.trim()) continue;
+      const match = assign.exec(line.trim());
+      if (!match) throw Error('代入を確認してください「' + line + '」 例  信頼 += 1');
+      const [,key,op,right] = match;
+      const x = vars[key] ?? 0, y = integer(right);
+      vars[key] = integer(op === '=' ? y : op === '+=' ? x+y : x-y);
+    }
+    return vars;
+  }
+
+  function allowed(condition, vars = {}) {
+    if (!condition.trim()) return true;
+    return condition.split('&&').map(part => {
+      const match = test.exec(part.trim());
+      if (!match) throw Error('条件を確認してください「' + part + '」 例  信頼 >= 2');
+      const [,key,op,right] = match;
+      const x = Object.hasOwn(vars, key) ? vars[key] : 0, y = integer(right);
+      return {'==':x===y, '!=':x!==y, '>':x>y, '>=':x>=y, '<':x<y, '<=':x<=y}[op];
+    }).every(Boolean);
+  }
+
+  const edge = (to='', label='', when='', weight='1') => ({to, label, when, weight:String(weight)});
+  const node = (id, title='', kind='会話') =>
+    ({id, title, kind, place:'', cast:'', body:'', memo:'', effects:'', exits:[], x:0, y:0});
+  function nextId(nodes) {
+    const used = new Set(nodes.map(n=>n.id));
+    let i = 1;
+    while (used.has('n'+i)) i++;
+    return 'n'+i;
+  }
+
+  // An explicit step makes loops safe. History only needs the previous state and seed.
+  function enter(chapter, id, state, seed) {
+    const current = chapter.nodes.find(n=>n.id===id);
+    if (!current) throw Error('接続先 ' + id + ' が見つかりません');
+    const vars = apply(current.effects, state);
+    let options = current.exits.filter(e=>allowed(e.when, vars));
+    if (current.kind === '結末') options = [];
+    else if (current.kind === '条件') options = options.slice(0,1);
+    else if (current.kind === '抽選' && options.length) {
+      const total = options.reduce((sum,e)=>sum+integer(e.weight),0);
+      if (options.some(e=>e.weight<=0) || !Number.isSafeInteger(total)) throw Error('抽選の重みを確認してください');
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      let cursor = seed / 4294967296 * total;
+      options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
+    }
+    return {current, vars, seed, options};
+  }
+
+  function interpolate(text,vars) {
+    return text.replace(/\{\{([\p{L}_][\p{L}\p{N}_]*)\}\}/gu,
+      (_,k)=>String(Object.hasOwn(vars,k)?vars[k]:0));
+  }
+
+  // Generate one reproducible path. Reader decisions are drawn uniformly.
+  // Chance nodes have their own weights. Stop infinite loops without freezing the editor.
+  function generate(chapter,init,seed,limit=200) {
+    let id=chapter.nodes[0].id, vars=apply(init);
+    const frames=[];
+    let choiceSeed=seed;
+    for(let i=0;i<limit;i++){
+      const frame=enter(chapter,id,vars,seed);
+      frames.push(frame);
+      vars=frame.vars;seed=frame.seed;
+      if(frame.current.kind==='結末')return {frames,error:''};
+      if(!frame.options.length)return {frames,error:'「'+(frame.current.title||id)+'」で進める接続がありません'};
+      let ix=0;
+      if(frame.options.length>1) {
+        choiceSeed=(Math.imul(22695477,choiceSeed)+1)>>>0;
+        ix=Math.floor(choiceSeed/4294967296*frame.options.length);
+      }
+      frame.taken=frame.options[ix];
+      id=frame.taken.to;
+    }
+    return {frames,error:limit+' 場面に達したため停止しました。繰り返しの条件を確認してください'};
+  }
+
+  function inspect(chapter) {
+    const issues = [];
+    const index = new Map(chapter.nodes.map(n=>[n.id,n]));
+    const complain = (n,text,warning=false) => issues.push({id:n.id,text,warning});
+    for (const n of chapter.nodes) {
+      if (!n.title.trim()) complain(n,'タイトルが空です',true);
+      try { apply(n.effects); } catch(e) { complain(n,e.message); }
+      if (n.kind==='結末' && n.exits.length) complain(n,'結末に接続があります。進める場合は種類を変更してください');
+      if (n.kind!=='結末' && !n.exits.length) complain(n,'接続先がありません。ここで終える場合は「結末」に変更できます',true);
+      if (n.kind==='選択' && n.exits.length===1) complain(n,'選択肢が１つです',true);
+      if (n.kind==='条件' && n.exits.length && n.exits.every(e=>e.when.trim())) complain(n,'全条件が外れると停止します。最後に条件なしの接続を置けます',true);
+      n.exits.forEach((e,i) => {
+        if (!index.has(e.to)) complain(n,'接続 ' + (i+1) + ' の行き先が' + (e.to ? '見つかりません（'+e.to+'）' : '未指定です'));
+        try { allowed(e.when); } catch(err) { complain(n,err.message); }
+        if (n.kind==='抽選' && (!/^\d+$/.test(e.weight) || !Number.isSafeInteger(+e.weight) || +e.weight<=0)) complain(n,'重みには正の整数を指定してください');
+        if (n.kind==='条件' && i<n.exits.length-1 && !e.when.trim()) complain(n,'条件なしの接続より下の行は選ばれません',true);
+      });
+    }
+    const seen = new Set(), todo = [chapter.nodes[0]];
+    while (todo.length) {
+      const n = todo.pop();
+      if (!n || seen.has(n.id)) continue;
+      seen.add(n.id);
+      if (n.kind!=='結末') for (const e of n.exits) todo.push(index.get(e.to));
+    }
+    for (const n of chapter.nodes) if (!seen.has(n.id)) complain(n,'開始からたどれません',true);
+    return issues;
+  }
+
+  // Rank forward paths by longest distance, ignoring return edges in a DFS.
+  function layout(nodes) {
+    const index = new Map(nodes.map(n=>[n.id,n])), rank = new Map(), state = new Map();
+    const order = [], back = new Set();
+    for (const n of nodes) {
+      if (state.has(n)) continue;
+      const stack = [[n,0]];
+      while (stack.length) {
+        const frame = stack.at(-1), item = frame[0];
+        state.set(item,1);
+        const exit = item.exits[frame[1]++];
+        if (!exit) {
+          order.push(item);
+          state.set(item,2);
+          stack.pop();
+        } else {
+          const dest = index.get(exit.to);
+          if (!dest) continue;
+          if (state.get(dest)===1) back.add(exit);
+          else if (!state.has(dest)) stack.push([dest,0]);
+        }
+      }
+    }
+    for (const n of order.reverse()) {
+      const d = rank.get(n) || 0;
+      for (const exit of n.exits) {
+        const dest = index.get(exit.to);
+        if (dest && !back.has(exit)) rank.set(dest,Math.max(rank.get(dest)||0,d+1));
+      }
+    }
+    const rows = new Map();
+    for (const n of nodes) {
+      const d = rank.get(n)||0;
+      if (!rows.has(d)) rows.set(d,[]);
+      rows.get(d).push(n);
+    }
+    for (const [d,row] of rows) row.forEach((n,i)=>{
+      n.x = (i-(row.length-1)/2)*324;
+      n.y = d*158;
+    });
+    return nodes;
+  }
+
+  const escapeField = s => s.replaceAll('\\','\\\\').replaceAll('|','\\|');
+  function fields(s) {
+    const result=[''];
+    let escaped=false;
+    for (const c of s) {
+      if (!escaped && c==='\\') { escaped=true; continue; }
+      if (!escaped && c==='|') result.push('');
+      else result[result.length-1]+=c;
+      escaped=false;
+    }
+    if (escaped) result[result.length-1]+='\\';
+    return result.map(t=>t.trim());
+  }
+  const reserved = /^(?:\\|::|->|@|!)/;
+  function script(nodes) {
+    return nodes.map(n=>{
+      const out = [':: '+n.id+' '+n.kind+' '+n.title];
+      if (n.place) out.push('@場所 '+n.place);
+      if (n.cast) out.push('@人物 '+n.cast);
+      if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
+      if (n.effects) out.push(...lines(n.effects).map(l=>'! '+l));
+      for (const e of n.exits) {
+        const pieces = [e.to || '?',e.label,e.when,e.weight==='1'?'':e.weight];
+        while (pieces.at(-1)==='') pieces.pop();
+        out.push('-> '+pieces.map(escapeField).join(' | '));
+      }
+      if (n.memo) out.push(...lines(n.memo).map(l=>'@メモ '+l));
+      return out.join('\n');
+    }).join('\n\n');
+  }
+
+  function parse(source, previous=[]) {
+    const nodes=[], seen=new Set(), old=new Map(previous.map(n=>[n.id,n]));
+    let n, body, effects, memo;
+    function flush() {
+      if (!n) return;
+      n.body=body.join('\n');
+      n.effects=effects.join('\n');
+      n.memo=memo.join('\n');
+      nodes.push(n);
+    }
+    const raw = lines(source);
+    raw.forEach((l,i)=>{
+      function fail(message) { throw Error((i+1)+'行目　'+message); }
+      if (!l && raw[i+1]?.startsWith('::')) return;
+      if (l.startsWith('::')) {
+        flush();
+        const m = /^::\s+(\S+)\s+(\S+)(?:[ \t](.*))?$/.exec(l);
+        if (!m || !idPattern.test(m[1]) || !kinds.includes(m[2])) fail('書き出しの例　:: n1 会話 電話が鳴る');
+        if (seen.has(m[1])) fail('ID '+m[1]+' が重複しています');
+        seen.add(m[1]);
+        n=node(m[1],m[3]||'',m[2]);
+        body=[]; effects=[]; memo=[];
+      } else if (!n) {
+        if (l.trim()) fail('最初に「:: n1 会話 場面名」を書いてください');
+      } else if (l.startsWith('->')) {
+        const args=fields(l.slice(2));
+        if (args.length>4) fail('接続は「-> ID | 表示名 | 条件 | 重み」です');
+        if (args[0]==='?') args[0]='';
+        if (args[0] && !idPattern.test(args[0])) fail('行き先は半角英字で始まる ID です');
+        n.exits.push(edge(...args));
+      } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
+      else if (l.startsWith('@場所 ')) n.place=l.slice(4);
+      else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
+      else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
+      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@メモ です。本文の先頭では \\@ と書きます');
+      else body.push(l.startsWith('\\')?l.slice(1):l);
+    });
+    flush();
+    if (!nodes.length) throw Error('最低１つのノードが必要です');
+    layout(nodes);
+    if (nodes.every(n=>old.has(n.id))) {
+      for (const n of nodes) {
+        const {x,y} = old.get(n.id);
+        Object.assign(n,{x,y});
+      }
+    }
+    return nodes;
+  }
+
+  function validate(p) {
+    const reject = () => {throw Error('PlotNote 形式のプロジェクト JSON を選んでください');};
+    const string = s=>typeof s==='string';
+    const single = s=>string(s) && !/[\r\n]/.test(s);
+    if (!p || p.format!=='PlotNote/1' || !single(p.name) || !string(p.init) || !Array.isArray(p.chapters) ||
+        !p.chapters.length || !Array.isArray(p.notes)) reject();
+    for (const ch of p.chapters) {
+      if (!ch || !single(ch.title) || !Array.isArray(ch.nodes) || !ch.nodes.length) reject();
+      const ids=new Set();
+      for (const n of ch.nodes) {
+        if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
+          ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
+          ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        ids.add(n.id);
+        for (const e of n.exits) if (!e || ![e.to,e.label,e.when,e.weight].every(single) ||
+          (e.to && !idPattern.test(e.to))) reject();
+      }
+    }
+    for (const a of p.notes) if (!a || !single(a.title) || !string(a.body)) reject();
+    return p;
+  }
+
+  return {kinds, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
+})();
+if (typeof module!=='undefined') module.exports=Plot;
+
+'use strict';
+// Standalone adaptation of the public onsen prototype. The variables and lottery are editor examples.
+function example() {
+  const chapter = (title, source) => ({title, nodes:Plot.parse(source)});
+  return {
+    format:'PlotNote/1', name:'湯けむり団地',
+    init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
+    chapters:[
+      chapter('澪からの電話', `:: n1 会話 赴任初日の朝
+@場所 ２号棟・管理人室
+@人物 管理人、澪
+机の上で電話が鳴っている。
+管理人「はい、ひなた団地の管理人室です」
+澪「大家の三浦です。初日からごめんなさい。今、ひなた湯まで来てもらえますか？」
+管理人「はい。何かありましたか？」
+澪「朝風呂の支度をしてたら、女湯のお湯が止まっちゃって。私、表で待ってます」
+! 女湯断湯 = 1
+-> n2
+@メモ 電話で伝わるのは女湯のことだけ。男湯の状態は、管理人が確かめるまで伏せる。
+
+:: n2 会話 暖簾の前で
+@場所 ひなた湯・玄関
+@人物 澪、管理人
+澪「おはようございます。大家さんなら、もう来てますよ」
+管理人「……面接のときのこと、まだ覚えてるんですか」
+澪「だって、私に『大家さん、まだですか』って聞くんだもの」
+澪は笑って男湯の暖簾を指した。
+澪「男湯の湯口を見てもらえますか？　私は女湯に戻ります」
+-> n3
+
+:: n3 行動 湯口を調べる
+@場所 ひなた湯・男湯
+@人物 管理人、澪
+空の湯船を回って奥の湯口をのぞく。一滴も出ていない。
+仕切りの向こうで、コン、コン。
+澪「管理人さーん。そっちはどうですか？」
+管理人「こっちも、一滴も出てません」
+! 男湯断湯 = 1
+-> n4 | 玄関で合流する | 女湯断湯 == 1 && 男湯断湯 == 1
+
+:: n4 結末 分かれ目の手前
+@場所 ひなた湯・玄関
+@人物 澪、管理人
+澪「両方が止まったなら、二つに分かれる手前ね。裏山の水路を見に行きましょう」
+澪は携帯電話を取り出した。
+澪「もしもし、あなた？　帰りに裏山に寄ってくれる？　うん。あのときと同じ音」
+@メモ 史郎が後から山に来る理由をここで置く。`),
+      chapter('裏山への道', `:: n1 選択 渓流の分かれ道
+@場所 裏山・渓流
+@人物 管理人、澪
+対岸の石段へ、二本の橋が架かっている。遠い橋のたもとに、古い道具箱が見えた。
+-> n2 | 近い橋を渡る
+-> n3 | 道具箱に寄る
+
+:: n2 抽選 橋の上の警備機
+@場所 渓流・木橋
+@人物 管理人
+警備機の赤い光が橋の上を往復している。
+-> n4 | 気づかれた |  | 1
+-> n5 | 通り抜けた |  | 3
+@メモ 重み付き抽選の例。試し読みのシードを変えて比べる。
+
+:: n3 行動 道具箱の中身
+@場所 渓流・吊り橋
+@人物 管理人
+作業用の革手袋を見つけた。拳を握ると、厚い革がきしんだ。
+! 革手袋 = 1
+! 攻撃力 += 4
+-> n5
+
+:: n4 行動 警備機を振り切る
+@場所 渓流・木橋
+@人物 澪、管理人
+澪「管理人さん、伏せて！」
+頭の上を警備機がすり抜け、橋の欄干に突っ込んだ。
+! 追跡回数 += 1
+-> n5
+
+:: n5 結末 塞がれた水路
+@場所 裏山・石段
+@人物 澪、管理人
+石段の上から、湯があふれている。
+澪「下の団地に湯を送る水路、あの円盤が塞いでる」`),
+      chapter('露天風呂の巨人', `:: n1 会話 湯船を占領する巨人
+@場所 裏山・露天風呂
+@人物 澪、管理人、巨人
+澪「栓は、あの人のお尻の下！」
+湯に浸かった途端、巨人の傷がふさがった。
+澪「大掃除のときはいつも私が抜く栓なの。ちょっと立たせてもらえません？」
+! 栓 = 0
+-> n2
+@メモ 澪は大掃除で栓の位置を知っている。管理人は巨人の傷が消えるのを目撃する。巨人を倒す前に湯を抜く目的を共有する。
+
+:: n2 選択 巨人をどう動かす？
+@場所 裏山・露天風呂
+@人物 管理人
+西岸には旗。東岸には銀色の円盤。
+-> n3 | 西岸へ
+-> n4 | 東岸へ
+
+:: n3 行動 対岸から挑発する
+@場所 露天風呂・西岸
+@人物 管理人、巨人
+管理人は旗を大きく振った。
+巨人が拳を振り上げ、湯船の底を蹴る。
+! 西岸 = 1
+-> n5
+
+:: n4 行動 円盤を押す
+@場所 露天風呂・東岸
+@人物 管理人、巨人
+水路を塞ぐ円盤が傾いた。
+巨人は慌てて立ち上がり、両手を伸ばした。
+! 西岸 = 0
+-> n5
+
+:: n5 結末 澪が栓を抜く
+@場所 裏山・露天風呂
+@人物 澪、管理人、巨人
+澪「今だっ！」
+鎖が鳴り、湯が渦を巻いて引いていく。
+管理人が打ち込んだ拳の跡は、もう消えなかった。
+倒れた巨人の右腕だけが、湯の流れに落ちる。
+! 栓 = 1
+@メモ 本体は石畳、ちぎれた右腕は水路。湯に触れているのはどちらか、次の場面でも見えるようにする。`),
+      chapter('二度目の「かばう」', `:: n1 行動 水路から伸びる腕
+@場所 裏山・水路
+@人物 巨人、澪、管理人
+石畳に転がった巨人がしぼんでいく。その脇で、水路に浸かった右腕だけが、元の太さに戻った。
+澪が小さくなった巨人を抱き上げる。右腕が澪の背後で拳を握った。
+! 合体 = 0
+-> n2 | 澪をかばう
+
+:: n2 条件 同じ場所で、同じ一撃
+@場所 裏山・水路
+@人物 管理人、澪
+澪と右腕の間に飛び込む。
+-> n4 | 受け止める | 合体 == 1
+-> n3 | 直撃
+@メモ １度目と２度目で同じ操作をさせる。変化は能力名より先に結果で見せる。
+
+:: n3 会話 史郎の申し出
+@場所 裏山・水路
+@人物 史郎、管理人、澪
+澪「管理人さん！　胸が……。あっ、あなた！」
+史郎「澪、そこをどいて。管理人さん、あなたの心臓がもうすぐ止まる。私と合体させてもらってもいいですか」
+管理人「……お願いします」
+胸の奥でもう一度、鼓動がした。目の前で、右腕が再び持ち上がる。
+! 合体 = 1
+-> n2 | もう一度かばう
+
+:: n4 結末 片手で止めた
+@場所 裏山・水路
+@人物 管理人、史郎、澪
+管理人「……僕、今、片手で止めました？」
+胸の中の声「ええ。私はあなたの心臓を両手で動かしていますから」
+澪「腕が……ほら、こんなに小さく。私、この子を運ぶから、腕も拾ってきて」
+! 右腕 = 1`),
+      chapter('源泉小屋の湯治', `:: n1 会話 返したいもの
+@場所 源泉小屋
+@人物 巨人、澪、管理人
+澪は湯に浸かった巨人の肩を支えた。管理人の手には、しぼんだ右腕がある。
+巨人「よせ。その手で、おれはそいつの胸を突いた。おまえも襲ったんだぞ」
+澪「うん。怖かった。……もう、やめてね」
+-> n2 | 右腕を湯に浸す
+
+:: n2 行動 指を一本ずつ
+@場所 源泉小屋
+@人物 管理人、澪
+管理人「澪さん、腕、滑りますよ。僕が押さえます」
+管理人「小指、薬指、中指、人さし指……」
+澪「……親指。五本とも動くね。私の指、握ってる。……あら。痛いの？」
+! 右腕 = 0
+-> n3
+
+:: n3 結末 この手で守る
+@場所 源泉小屋
+@人物 巨人、澪、管理人
+巨人「……おれも、連れてってくれ。今度は、この手でおまえたちを守るから」
+! 巨人加入 = 1
+@メモ あの右腕を治してやった二人に、同じ手で何を返せるか。`),
+      chapter('ひなた湯へ帰る', `:: n1 会話 男湯にいたもの
+@場所 ひなた湯・男湯
+@人物 管理人、澪
+管理人「お湯は戻ったんですけど……湯船にでっかいタコが。あれも、ご親戚で？」
+-> n2
+
+:: n2 条件 返事はどこから？
+@場所 ひなた湯・男湯
+湯船から太い足がのびて、桶をひとつ持っていった。
+-> n3 | 肩と胸から | 巨人加入 == 1
+-> n4 | 胸から
+
+:: n3 結末 声が重なる
+@人物 巨人、史郎、管理人
+史郎と巨人「違います」
+管理人「……胸の中と肩の上から、一緒に返事が来た」
+
+:: n4 結末 胸の中の声
+@人物 史郎、管理人
+史郎「違います」
+管理人「……聞く相手を間違えました」`)
+    ],
+    notes:[
+      {title:'澪の人物メモ',body:'三浦 澪　ひなた湯の大家\n\n管理人が面接のとき、目の前の澪に「大家さん、まだですか」と聞いた。初日の朝、先に冗談を言うのは澪。\n\n湯の止まった場所から水路の異常を絞り込める。大掃除のたびに栓を抜くのも澪。\n\n襲ってきた巨人を助けるときにも、怖かったとはっきり口にする。'},
+      {title:'湯の効き方と伏線',body:'湯に浸かっている部分だけが治る。\n\n一、拳の跡が消える。\n二、湯を抜くと傷が残る。\n三、水路に落ちた右腕だけが動く。\n四、今度は二人がその腕を湯に戻す。'},
+      {title:'次のエピソード案',body:'発表会の入場券は二枚。\n\n鈴が誰と誰に座ってほしかったのか。最後の家族写真で、二つの席をどう見せるか。'}
+    ]
+  };
+}
+
+'use strict';
+const paths = {
+  graph:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4',
+  list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+  note:'M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M15 21v-6h6M7 8h9M7 12h5',
+  book:'M4 18V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1 0-4h13M9 3v8l2-2 2 2V3',
+  folder:'M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+  chapter:'M5 4h14v17l-7-4-7 4z',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0zM16 16l5 5',
+  panel:'M3 4h18v16H3zM9 4v16',close:'M6 6l12 12M18 6L6 18',
+  check:'M4 12l5 5 11-11', double:'M2 12l5 5 10-11m-6 9 2 2L23 6',
+  circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM8 12l3 3 5-6',
+  down:'M6 9l6 6 6-6', right:'M9 6l6 6-6 6', left:'M15 6l-6 6 6 6',
+  plus:'M12 5v14M5 12h14', minus:'M5 12h14',more:'M5 12h.1M12 12h.1M19 12h.1',
+  play:'M6 4l14 8-14 8z', undo:'M9 5L3 11l6 6M3 11h11a6 6 0 0 1 6 6v2', redo:'M15 5l6 6-6 6M21 11H10a6 6 0 0 0-6 6v2',
+  chat:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9L4 21v-3a2 2 0 0 1-1-2V6a2 2 0 0 1 2-2zM7 9h10M7 13h6',
+  action:'M14 2L4 14h7l-1 8 10-12h-7z',
+  branch:'M12 21v-4c0-6-7-4-7-10V3m-3 3 3-3 3 3M12 17c0-6 7-4 7-10V3m-3 3 3-3 3 3',
+  diamond:'M12 2l10 10-10 10L2 12zM10 9a2 2 0 1 1 3 2l-1 1v1m0 3h.1',
+  dice:'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M8 8h.2M12 12h.2M16 16h.2',
+  flag:'M5 22V4c5-5 9 5 15 0v10c-6 5-10-5-15 0',
+  target:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5M9 9h6v6H9z',
+  layout:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+  map:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0zM14.5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  user:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
+  sliders:'M3 7h4m5 0h9M3 17h10m5 0h3M7 5h5v4H7zM13 15h5v4h-5z',
+  arrow:'M4 12h15m-6-6 6 6-6 6',return:'M20 5v7a2 2 0 0 1-2 2H4m5-5-5 5 5 5',
+  download:'M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5',upload:'M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5',
+  copy:'M9 9h12v12H9zM15 5V3H3v12h2', trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  help:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0zM9 9a3 3 0 1 1 5 2l-2 2v1m0 3h.1',
+  alert:'M12 3l10 18H2zM12 10v4m0 3h.1',restart:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
+  link:'M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2',
+  file:'M6 3h8l5 5v13H5V3zM14 3v6h5M9 13h6M9 17h6',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3'
+};
+function icon(key,size=17) {
+  return '<svg class="icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+
+    (key==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+
+    (key==='more'?3.8:1.8)+'"><path d="'+paths[key]+'"/></svg>';
+}
+
+'use strict';
+// A small dusk skyline for the sample notebook, rendered at low resolution.
+function evening(canvas) {
+  const c=canvas.getContext('2d');
+  let seed=537;
+  const rnd=()=>((seed=Math.imul(seed,16807)>>>0)/4294967296);
+  function box(x,y,w,h,color) {
+    c.fillStyle=color;
+    c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+  }
+  function line(x,y,u,v,color) {
+    const m=Math.max(Math.abs(u-x),Math.abs(v-y));
+    for (let i=0;i<=m;i++) box(x+(u-x)*i/m,y+(v-y)*i/m,1,1,color);
+  }
+  function cloud(x,y,w,col) {
+    for(let i=0;i<w;i++){
+      let h=1+Math.round(3*Math.sin(i*Math.PI/w)+Math.sin(i*.7));
+      box(x+i,y-h,1,h,col);
+    }
+  }
+  const sky=c.createLinearGradient(0,0,0,87);
+  ['#202035','#282644','#474074','#7860aa','#bd7bac','#fa9a83','#ffbd86'].forEach((v,i)=>sky.addColorStop(i/6,v));
+  box(0,0,132,129,sky);
+  for(let i=0;i<60;i++) box(rnd()*132,9+rnd()*50,1,1,'rgba(255,217,232,'+rnd()+')');
+  for(let y=-7;y<=7;y++){
+    const w=Math.round(Math.sqrt(53-y*y));
+    box(91-w,38+y,2*w,1,'#ffdfac');
+  }
+  cloud(78,46,36,'#af7dbd');
+  cloud(3,55,38,'#ca84ab');
+  cloud(14,51,17,'#ca84ab');
+  cloud(97,64,42,'#ed91a0');
+  for(let i=0;i<132;i++){
+    box(i,71+Math.sin(i*.11)*4+Math.cos(i*.21)*2-rnd()*2,1,57,'#825d91');
+    box(i,79+Math.sin(i*.08)*6+Math.cos(i*.15)*2-rnd()*3,1,55,'#524475');
+  }
+  const dark='#18192c';
+  function building(x,y,w,f) {
+    box(x+4,y-3,9,4,'#463957');
+    box(x,y,w,55,'#373153');
+    box(x+w-5,y,5,52,'#574065');
+    for(let j=0;j<f;j++){
+      const t=y+j*7;
+      box(x-1,t,w+2,1,'#27233d');
+      box(x,t+1,w,1,'#866192');
+      for(let i=2;i<w-5;i+=5) box(x+i,t+3,3,3,rnd()>.49?(rnd()>.5?'#ffc388':'#f48c65'):'#211f39');
+    }
+  }
+  building(3,65,34,6); building(39,76,22,4); building(109,63,29,7);
+  box(98,49,5,58,'#42304d'); box(97,49,7,2,'#28213e');
+  box(101,51,2,43,'#ad5961');
+  for(let j=0;j<5;j++) cloud(94+j*4,46-j*4,7+j*2,'#e2afcf77');
+  function tree(x,y) {
+    box(x,y,2,42,dark);
+    for(let i=0;i<40;i++){
+      const a=x-11+rnd()*22,b=y+rnd()*15-Math.max(0,7-Math.abs(x-a));
+      box(a,b,5,5,rnd()>.85?'#312747':'#232039');
+    }
+  }
+  tree(4,93); tree(120,84); tree(25,99);
+  for(let i=0;i<132;i++) box(i,110-rnd()*4,1,27,dark);
+  box(42,95,64,27,'#573648');
+  box(43,100,60,14,'#ffac64');
+  for(let x=44;x<105;x+=4) box(x,101,1,12,'#a85045');
+  for(let x=42;x<=106;x+=12) box(x,99,2,20,'#37243c');
+  for(let y=0;y<12;y++){
+    box(42-y,85+y,62+y*2,1,['#af6b88','#6b496e','#493852','#3e2f4d'][y%4]);
+    for(let x=44;x<103;x+=4) box(x,85+y,1,1,'#2a233e');
+  }
+  box(30,97,88,3,dark);
+  box(25,100,4,9,'#ff9f52'); box(30,99,1,22,dark);
+  box(52,95,24,25,'#241d35');
+  for(let j=0;j<3;j++) box(53+j*7,98,6,11,'#96465d');
+  for(let i=0;i<13;i++) box(44+i*1.5,95-i,40-i*3,2,'#302440');
+  line(42,94,64,80,'#e7947e');line(64,80,86,94,'#ca8080');
+  c.font='bold 10px sans-serif'; c.fillStyle='#ffe3a3'; c.fillText('ゆ',59,106);
+  for(let i=0;i<4;i++) box(50-i*2,118+i*2,27+i*4,2,i%2?'#3e3046':'#785062');
+  box(15,40,2,77,dark);box(10,43,13,2,dark);box(11,50,12,1,dark);
+  for(let i=0;i<132;i++){
+    const f=43-(i-15)*.21+11*Math.sin((i-15)*.022);
+    box(i,f,1,1,dark);box(i,f+5+(i/60),1,1,dark);
+  }
+  const shade=c.createLinearGradient(0,110,0,129);
+  shade.addColorStop(0,'#20203500');shade.addColorStop(1,'#202035');
+  box(0,110,132,20,shade);
+}
+
+// Original, text-defined portraits. Unknown names are shown as initials.
+const portraits = {
+  澪:['#41335e','#736797','#f6b843',[
+    '     oooooo     ','   oohhhhhhoo   ','  ohhhhhhhhhho  ',' ohhllllhhllhho ',' ohhhhhhhhhhhho ',' ohhhttthhtttho ','ohhttfffttffthho','ohhfooffffoofhho',' ohfooffffoofho ',' ohfppffffppfho ','  ohfffrrfffho  ','   oottffttoo   ','  oaaawffwaaao  ','  oaaaawwaaaao  ','  oaaaaaaaaaao  ']],
+  管理人:['#3b3550','#736078','#4588c9',[
+    '    ooooooo     ','  oohhhhhhhho   ',' ohhhllhhhhhoo  ',' ohhhlhhhllhhho ',' ohhhhhhhhhhhho ','  ohhthhhtttho  ','  ohtffttfftho  ',' offooffffooffo ',' otfooffffoofto ','  offffffffffo  ','   offrrrrffo   ','    ottfftto    ','   oahwwwwhao   ','  oaaahwwhaaao  ','  oaaaahhaaaao  ']],
+  巨人:['#344061','#67789e','#7889a7',[
+    '     oooooo     ','   oohhllhhoo   ','  ohhhllllhhho  ',' ohhhhhhhhhhhho ',' ohhhhhhhhhhhho ',' ohoolhhhloohho ','ohhhyyohooyyhhho','ohhhyyhhhhyyhhho',' ohhhhhhhhhhhho ',' ohhhoooooohhho ','  ohhwwwwwwhho  ','   oohhhhhoo    ',' oaaahhhhhhaaao ','oaaaaaaaahhaaaao','oahaaaaaaaaaahao']]
+};
+function face(name) {
+  if (!Object.hasOwn(portraits,name)) return '';
+  const a=portraits[name];
+  const palette={o:'#282237',h:a[0],l:a[1],a:a[2],w:'#fff7ed',f:'#ffdbad',t:'#eea179',p:'#fc9484',r:'#b46455',y:'#ffde78'};
+  let paths={};
+  a[3].forEach((row,y)=>[...row].forEach((k,x)=>{
+    if(palette[k]) paths[k]=(paths[k]||'')+'M'+x+' '+y+'h1v1h-1z';
+  }));
+  return '<svg class="portrait" aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges">'+
+    Object.entries(paths).map(([k,d])=>'<path fill="'+palette[k]+'" d="'+d+'"/>').join('')+'</svg>';
+}
+
+'use strict';
+const $ = (q,el=document)=>el.querySelector(q);
+const $$ = (q,el=document)=>[...el.querySelectorAll(q)];
+const esc = s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const num = i=>String(i+1).padStart(2,'0');
+const shortTitle = n=>n.title.trim()||(!n.kind && n.body?.trim().split('\n')[0].slice(0,28))||'無題';
+const btn = (action,symbol,label='',title=label,cls='',extra='')=>
+  '<button class="'+cls+'" data-do="'+action+'" title="'+esc(title)+'" aria-label="'+esc(title)+'" '+extra+'>'+
+  (symbol?icon(symbol):'')+(label?'<span>'+esc(label)+'</span>':'')+'</button>';
+const field = (name,label,value,placeholder='',multi=false,extra='')=>
+  '<label class="field"><span>'+label+'</span>'+(multi?
+  '<textarea data-field="'+name+'" placeholder="'+esc(placeholder)+'" '+extra+'>'+esc(value)+'</textarea>':
+  '<input data-field="'+name+'" placeholder="'+esc(placeholder)+'" value="'+esc(value)+'" '+extra+'>')+'</label>';
+const option = (id,name,key)=>'<option value="'+esc(id)+'" '+(key===id?'selected':'')+'>'+esc(name)+'</option>';
+const kindIcon = k=>['chat','action','branch','diamond','dice','flag'][Plot.kinds.indexOf(k)];
+const kindClass = k=>'k'+Plot.kinds.indexOf(k);
+const count = s=>Array.from(s).length.toLocaleString()+' 文字';
+const stage=$('#app'), view=$('#view'), panel=$('#inspector'), modal=$('#modal');
+const small=()=>matchMedia('(max-width: 850px)').matches;
+const key='plotnote.workspace.v1';
+const sampleState=()=>({p:example(),ci:2,id:'n1',mi:0,mode:'graph',draft:null});
+let s=sampleState(), lastStored, storageError=false, writeConflict=false;
+let tab='content', showPanel=!small(), camera=null, lastMode='graph', toastTimer;
+let undoStack=[], redoStack=[], batch=null, lastEdit=0;
+const chapter=()=>s.p.chapters[s.ci];
+const selected=()=>chapter().nodes.find(n=>n.id===s.id);
+const note=()=>s.p.notes[s.mi];
+const check=()=>Plot.inspect(chapter());
+try {
+  lastStored=localStorage.getItem(key);
+  if(lastStored){
+    const v=JSON.parse(lastStored);
+    Plot.validate(v.p);
+    if(!v.p.chapters[v.ci]?.nodes.some(n=>n.id===v.id) || !['graph','script','notes'].includes(v.mode) ||
+       (v.mode==='notes' && !v.p.notes[v.mi])) throw Error('invalid selection');
+    s=v;
+  }
+} catch { storageError=true; }
+function toast(msg) {
+  $('#toast').textContent=msg;
+  $('#toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),3400);
+}
+function saved() {
+  $('#save').classList.toggle('warning',storageError||writeConflict);
+  $('#save').innerHTML=storageError||writeConflict?icon('alert')+(writeConflict?'別タブで変更・未保存':'自動保存不可'):
+    icon('circle',15)+(s.draft!==null?'下書き保存済み':'保存済み');
+  $('#save').title='このブラウザに自動保存。ファイルから JSON を保存できます';
+  $('[data-do=undo]').disabled=!undoStack.length;
+  $('[data-do=redo]').disabled=!redoStack.length;
+}
+function persist(){
+  try {
+    if (!writeConflict && !storageError) {
+      const json=JSON.stringify(s);
+      if(localStorage.getItem(key)!==lastStored) writeConflict=true;
+      else if(json!==lastStored) {
+        localStorage.setItem(key,json);
+        lastStored=json;
+      }
+    }
+  } catch {storageError=true; toast('自動保存ができません。「ファイル」から JSON を保存してください');}
+  saved();
+}
+window.addEventListener('storage',e=>{
+  if((e.key===key || e.key===null) && e.newValue!==lastStored) {
+    writeConflict=true;
+    saved();
+    toast('別のタブで変更がありました。このタブの変更は JSON で保存してください');
+  }
+});
+window.addEventListener('beforeunload',e=>{ if((writeConflict||storageError)&&undoStack.length){e.preventDefault();e.returnValue=true;} });
+function record(group=null){
+  const now=Date.now();
+  if(!group || batch!==group || now-lastEdit>900) {
+    undoStack.push(JSON.stringify(s));
+    if(undoStack.length>60) undoStack.shift();
+  }
+  batch=group; lastEdit=now;
+  redoStack=[];
+}
+function historyMove(reverse){
+  const from=reverse?redoStack:undoStack;
+  if(!from.length)return;
+  (reverse?undoStack:redoStack).push(JSON.stringify(s));
+  s=JSON.parse(from.pop());
+  batch=null; camera=null; tab='content';
+  render(); persist();
+}
+function renderNav(){
+  $('#nav').innerHTML=[['chapters','シナリオ','newChapter','シナリオを追加'],['notes','メモ帳','newNote','メモを追加']].map(([key,name,action,help])=>
+    '<div class="sectionTitle">'+name+'<small>'+s.p[key].length+'</small>'+btn(action,'plus','',help)+'</div>'+
+    s.p[key].map((entry,i)=>{
+      const scene=key==='chapters', active=scene?s.ci===i&&s.mode!=='notes':s.mi===i&&s.mode==='notes';
+      return '<button data-do="'+(scene?'chapter':'note')+'" data-i="'+i+'" class="navItem '+(active?'chosen':'')+'" title="'+esc(shortTitle(entry))+'">'+
+        (scene?'<small>'+num(i)+'</small>':icon('note',15))+'<span>'+esc(shortTitle(entry))+'</span></button>';
+    }).join('')).join('');
+  $('#dusk').hidden=s.p.name!=='湯けむり団地';
+  $('#sidebar').classList.toggle('plain',$('#dusk').hidden);
+}
+function header(){
+  $('#project').innerHTML=icon('book',18)+'<span>'+esc(s.p.name||'無題')+'</span>';
+  $('#heading').innerHTML='<span>'+esc(shortTitle(s.mode==='notes'?note():chapter()))+'</span>'+icon('down',15);
+  document.title=shortTitle(s.mode==='notes'?note():chapter())+' — PlotNote';
+  $('#play').hidden=s.mode==='notes';
+  $('#play').title='このシナリオの先頭から試し読み';
+}
+function toolbar(){
+  const actions=s.mode==='graph'?btn('add','plus','ノード追加','新しいノードを追加','outline add'):
+    s.mode==='script'?btn('syntax','help','書き方')+btn('apply','check','反映','手順をノード図に反映','outline add'):
+      btn('noteToNode','graph','ノードにする','選択範囲または全文を新しいノードにコピー','outline add');
+  $('#toolbar').innerHTML=[['graph','graph','ノード図'],['script','list','手順'],['notes','note','メモ帳']].map(([mode,ic,label])=>
+    btn(mode,ic,label,label,s.mode===mode?'active':'')).join('')+'<div class="spacer"></div>'+actions;
+}
+function render(){
+  header();renderNav();toolbar();
+  if (s.mode==='graph') { renderPanel(); renderGraph(); }
+  else {
+    panel.hidden=true;
+    if(s.mode==='script') renderScript();
+    else renderNote();
+  }
+  lastMode=s.mode;
+  saved();
+}
+function renderNote(){
+  view.innerHTML='<div class="paper"><div class="writing"><div class="row">'+
+    '<input class="big" aria-label="メモのタイトル" data-field="note-title" value="'+esc(note().title)+'" placeholder="無題のメモ">'+
+    btn('exportNote','download','','テキスト保存')+btn('deleteNote','trash','','メモを削除')+'</div>'+
+    '<textarea id="notepad" aria-label="メモの本文" data-field="note-body" placeholder="思いついたことを自由に書く…"></textarea>'+
+    '<div class="row foot"><span id="chars"></span><div class="spacer"></div><label class="noteDestination">追加先<select id="noteDestination" aria-label="ノードの追加先">'+
+    s.p.chapters.map((ch,i)=>option(i,num(i)+'　'+shortTitle(ch),s.ci)).join('')+'</select></label>'+
+    btn('importNote','upload','テキスト読込','テキストファイルを新しいメモに読み込む')+'</div></div></div>';
+  $('#notepad').value=note().body;
+  $('#chars').textContent=count(note().body);
+}
+function renderScript(){
+  view.innerHTML='<div class="script"><div class="row hint">'+icon('link',16)+'図と同じ内容を編集できます。最初のブロックから開始します。</div>'+
+    '<textarea id="source" data-field="source" spellcheck="false" aria-label="手順の原稿"></textarea>'+
+    '<div class="row foot"><button data-do="diagnose" id="status"></button><div class="spacer"></div>'+
+    btn('append','plus','追記','末尾にノードを追加')+btn('exportScript','download','','手順をテキスト保存')+
+    btn('revert','restart','','未反映の手順を戻す')+'</div></div>';
+  const el=$('#source');
+  el.value=s.draft??Plot.script(chapter().nodes);
+  if(lastMode==='graph' && s.draft===null) {
+    const line=el.value.split('\n').findIndex(l=>l.startsWith(':: '+s.id+' '));
+    el.scrollTop=line<6?0:(line-2)*parseFloat(getComputedStyle(el).lineHeight);
+  }
+  scriptStatus();
+}
+function scriptStatus(){
+  const status=$('#status');
+  if(!status)return;
+  try {
+    const nodes=Plot.parse($('#source').value);
+    const issues=Plot.inspect({nodes});
+    status.className=issues.length?'warning':'';
+    status.textContent=nodes.length+' ノード　'+(issues.length?'要確認 '+issues.length+' 件':s.draft===null?'反映済み':'切替時に反映');
+  }catch(e){status.className='warning';status.textContent=e.message;}
+}
+function applyScript(){
+  if(s.draft===null)return true;
+  try {
+    const nodes=Plot.parse(s.draft,chapter().nodes);
+    record();chapter().nodes=nodes;
+    if(!selected())s.id=nodes[0].id;
+    s.draft=null;camera=null;scriptStatus();
+    persist();
+    return true;
+  }catch(e){toast(e.message); return false;}
+}
+function openChapter(i, id=null, mode='graph') {
+  s.ci=i;s.id=id||chapter().nodes[0].id;
+  s.mode=mode;tab='content';camera=null;batch=null;showPanel=!small();
+  stage.classList.remove('openNav');
+  render();persist();
+  if(id && mode==='graph') reveal(selected());
+  $('.navItem.chosen')?.scrollIntoView({block:'nearest'});
+}
+function openNote(i,focus=false){
+  if(!s.p.notes.length){newNote();return;}
+  s.mi=Math.max(0,Math.min(i,s.p.notes.length-1));
+  s.mode='notes';batch=null;
+  stage.classList.remove('openNav');render();persist();
+  $('.navItem.chosen')?.scrollIntoView({block:'nearest'});
+  if(focus) $('#notepad').focus();
+}
+function newNote(title='',body='') {
+  record();
+  s.p.notes.push({title,body});
+  openNote(s.p.notes.length-1,true);
+}
+function changeMode(mode){
+  if(mode===s.mode)return;
+  if(mode==='notes') {openNote(s.mi,true);return;}
+  s.mode=mode;batch=null;render();persist();
+}
+function updateField(el){
+  const k=el.dataset.field, v=el.value;
+  if(!k)return;
+  record([s.mode,s.ci,s.mi,s.id,k,el.dataset.i].join(':'));
+  if(k==='source'){s.draft=v; scriptStatus();}
+  else if(k.startsWith('note-')){
+    note()[k.slice(5)]=v;
+    if(k==='note-body'){
+      $('#chars').textContent=count(v);
+      if(!note().title.trim()){
+        const title=shortTitle(note());
+        $('.chosen span').textContent=title;
+        $('.chosen').title=title;
+        header();
+      }
+    }
+    else {renderNav();header();}
+  }else{
+    const n=selected();
+    if(k.startsWith('exit-')) n.exits[+el.dataset.i][k.slice(5)]=v;
+    else n[k]=v;
+    if(k==='kind'||k==='exit-to') renderPanel();
+    if(k==='cast') faces();
+    if(k==='title') {
+      for(const opt of $$('select[data-field=exit-to] option')) if(opt.value===n.id)
+        opt.textContent=num(chapter().nodes.indexOf(n))+'　'+shortTitle(n);
+    }
+    drawNodes();drawLinks();issueCount();
+  }
+  persist();
+}
+
+'use strict';
+const W=264, H=104;
+let drag=null, wireBounds=null;
+function routing(sx,sy,tx,ty,side) {
+  // Keep long jumps and return paths outside the intervening cards.
+  const direction=side<sx?-1:1, r=12;
+  const a=sy+26, b=ty-22;
+  const rise=Math.sign(b-a);
+  return 'M'+sx+' '+sy+' V'+(a-r)+' Q'+sx+' '+a+' '+(sx+direction*r)+' '+a+
+    ' H'+(side-direction*r)+' Q'+side+' '+a+' '+side+' '+(a+rise*r)+
+    ' V'+(b-rise*r)+' Q'+side+' '+b+' '+(side-direction*r)+' '+b+
+    ' H'+(tx+direction*r)+' Q'+tx+' '+b+' '+tx+' '+(b+r)+' V'+ty;
+}
+function renderGraph(){
+  view.innerHTML='<div id="canvas" aria-label="ノードの作業領域"><div id="world">'+
+    '<svg id="wires" overflow="visible" width="1" height="1"></svg><div id="cards"></div><div id="labels"></div></div></div>'+
+    '<div class="controls"><div class="island">'+btn('zoomOut','minus','','縮小')+
+    '<button data-do="resetZoom" id="zoom" title="100% に戻す"></button>'+btn('zoomIn','plus','','拡大')+
+    '<i></i>'+btn('fit','target','','全体を表示')+btn('layout','layout','','自動整列')+'</div>'+
+    '<div class="spacer"></div><button id="issues" class="island" data-do="diagnose"></button></div>';
+  drawNodes();drawLinks();issueCount();
+  if(!camera)fit(true);
+  else paint();
+}
+function issueCount(){
+  const el=$('#issues');
+  if(!el)return;
+  const count=check().length;
+  el.innerHTML=count?icon('alert',16)+'要確認 '+count:icon('circle',16)+'接続を検査';
+  el.classList.toggle('warning',!!count);
+  el.title='このシナリオの接続と条件を検査';
+}
+function drawNodes(){
+  $('#cards').innerHTML=chapter().nodes.map((n,i)=>{
+    const actor=['会話','結末'].includes(n.kind)?face(names(n)[0]):'';
+    const body=n.body.split('\n').find(l=>l.trim())||n.place||'本文を入力…';
+    return '<div class="card '+kindClass(n.kind)+(n.id===s.id?' selected':'')+'" data-node="'+n.id+
+      '" style="left:'+n.x+'px;top:'+n.y+'px" tabindex="0" role="button" aria-label="'+num(i)+' '+esc(shortTitle(n))+'">'+
+      '<div class="meta"><b>'+icon(kindIcon(n.kind),15)+esc(n.kind)+'</b>'+(i===0?'<span class="start">'+icon('play',10)+'開始</span>':'')+
+      '<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
+      '<p>'+esc(body)+'</p></div>'+actor+'</div>'+
+      (i?'<i class="port in"></i>':'')+
+      (n.kind==='結末'?'':'<button class="port out" data-connect="'+n.id+'" title="他のノードへドラッグして接続、クリックで続きのノードを追加" aria-label="続きのノードを追加"></button>')+'</div>';
+  }).join('');
+}
+const arrow=(x,y,c)=>'<path d="M'+(x-4)+' '+(y-8)+'l4 7 4-7z" fill="'+c+'"/>';
+function drawLinks(){
+  const nodes=chapter().nodes, byId=new Map(nodes.map(n=>[n.id,n]));
+  let links='',labels='';
+  wireBounds={left:Infinity,top:Infinity,right:-Infinity,bottom:-Infinity};
+  for(const n of nodes) n.exits.forEach((e,i)=>{
+    const dest=byId.get(e.to);
+    if(!dest)return;
+    const active=n.id===s.id||dest.id===s.id, c=active?'#8265ee':'#989fb5';
+    const x=n.x+W/2,y=n.y+H,X=dest.x+W/2,Y=dest.y-5;
+    let d='M'+x+' '+y,lx=(x+X)/2,ly=(y+Y)/2+2;
+    if(Y-y>H+80 || Y-y<32) {
+      const near=nodes.filter(a=>a.y+H>=Math.min(y,Y)-12 && a.y<=Math.max(y,Y)+12);
+      const margin=e.label||e.when?72:30;
+      const left=Math.min(...near.map(a=>a.x))-margin, right=Math.max(...near.map(a=>a.x))+W+margin;
+      const goLeft=x+X<=left+right;
+      const side=goLeft?left:right;
+      d=routing(x,y,X,Y,side);
+      lx=side;
+      const spread=e.label||e.when?66:6;
+      wireBounds.left=Math.min(wireBounds.left,lx-spread);
+      wireBounds.right=Math.max(wireBounds.right,lx+spread);
+      wireBounds.bottom=Math.max(wireBounds.bottom,y+34);
+      wireBounds.top=Math.min(wireBounds.top,Y-30);
+    }else{
+      const mid=(y+Y)/2;
+      const off=Math.sign(X-x)*Math.min(Math.abs(X-x)/2,16,(Y-y)/3);
+      if(Math.abs(X-x)>35) d+=' V'+(mid-Math.abs(off))+' Q'+x+' '+mid+' '+(x+off)+' '+mid+' H'+(X-off)+' Q'+X+' '+mid+' '+X+' '+(mid+Math.abs(off))+' V'+Y;
+      else d+=' C'+x+' '+mid+' '+X+' '+mid+' '+X+' '+Y;
+      if(n.exits.length>2 && Math.abs(X-x)>100)lx=X;
+    }
+    links+='<path fill="none" stroke="'+c+'" stroke-width="'+(active?2.1:1.65)+'" stroke-linejoin="round" d="'+d+'"/>'+arrow(X,Y,c);
+    const title=[e.label||e.when,n.kind==='抽選'?'×'+e.weight:''].filter(Boolean).join(' ');
+    if(title)labels+='<button class="edgeLabel" data-do="editEdge" data-id="'+n.id+'" data-i="'+i+'" title="'+esc(title+'　'+e.when)+'" style="left:'+lx+'px;top:'+ly+'px">'+esc(title)+'</button>';
+  });
+  $('#wires').innerHTML=links+'<path id="ghost" stroke="#7958e6" stroke-dasharray="6 4" fill="none" stroke-width="2"/>';
+  $('#labels').innerHTML=labels;
+}
+function paint(){
+  if(!camera||!$('#world'))return;
+  const {x,y,z}=camera;
+  $('#world').style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+  $('#canvas').style.backgroundPosition=x+'px '+y+'px';
+  $('#canvas').style.backgroundSize=20*z+'px '+20*z+'px';
+  $('#world').classList.toggle('compact',small() && z<.83);
+  $('#zoom').textContent=Math.round(z*100)+'%';
+}
+function fit(first=false){
+  const nodes=chapter().nodes, pad=small()?14:28;
+  const x1=Math.min(wireBounds.left,...nodes.map(n=>n.x)), x2=Math.max(wireBounds.right,...nodes.map(n=>n.x+W));
+  const y1=Math.min(wireBounds.top,...nodes.map(n=>n.y)), y2=Math.max(wireBounds.bottom,...nodes.map(n=>n.y+H));
+  const w=view.clientWidth,h=view.clientHeight-54;
+  let z=Math.min(first?1:1.15,(w-pad*2)/(x2-x1),(h-pad*2)/(y2-y1));
+  if(first && z<.62 && x2-x1>w*1.7) z=.75;
+  z=Math.max(first ? .52 : .04,Math.floor(z*100)/100);
+  camera={x:(w-(x1+x2)*z)/2,y:Math.max(pad,(h-(y2-y1)*z)/2)-y1*z,z};
+  paint();
+  if(first)reveal(selected());
+}
+function reveal(n){
+  if(!camera||!$('#canvas'))return;
+  const {z,x,y}=camera;
+  const w=view.clientWidth,h=view.clientHeight-55;
+  function nudge(origin, start, length, extent) {
+    if(length*z>extent-36)return extent/2-(start+length/2)*z;
+    return Math.max(18-start*z,Math.min(origin,extent-18-(start+length)*z));
+  }
+  camera.x=nudge(x,n.x,W,w);camera.y=nudge(y,n.y,H,h);
+  paint();
+}
+function zoom(value,px=view.clientWidth/2,py=(view.clientHeight-55)/2) {
+  const z=Math.min(2.5,Math.max(.04,value));
+  camera.x=px+(camera.x-px)*z/camera.z;
+  camera.y=py+(camera.y-py)*z/camera.z;
+  camera.z=z;paint();
+}
+function selectNode(id,open=true){
+  if(s.id!==id)tab='content';
+  s.id=id; batch=null;
+  if(open)showPanel=true;
+  renderPanel();drawNodes();drawLinks();persist();reveal(selected());
+}
+function freeSpot(n,base){
+  n.x=base.x;n.y=base.y+158;
+  const nodes=chapter().nodes;
+  while(nodes.some(a=>Math.abs(a.x-n.x)<W+12 && Math.abs(a.y-n.y)<H+24)) n.x+=324;
+}
+function insertNode(connect=false,source=null){
+  const nodes=chapter().nodes, old=selected(), id=Plot.nextId(nodes);
+  const n=source||Plot.node(id);
+  n.id=id;
+  freeSpot(n,old);
+  if(connect && old.kind!=='結末') {
+    const empty=old.exits.find(e=>!e.to);
+    if(empty)empty.to=id;
+    else old.exits.push(Plot.edge(id));
+  }
+  nodes.push(n);s.id=id;s.mode='graph';showPanel=true;tab='content';render();reveal(n);persist();
+  $('[data-field=title]').focus();$('[data-field=title]').select();
+}
+function connect(from,to){
+  const n=chapter().nodes.find(a=>a.id===from);
+  if(!n||n.kind==='結末')return;
+  record();
+  const empty=n.exits.find(e=>!e.to);
+  if(empty)empty.to=to;
+  else n.exits.push(Plot.edge(to));
+  selectNode(from);issueCount();
+  toast('接続しました');
+}
+function point(e) {
+  const b=view.getBoundingClientRect();
+  return {x:(e.clientX-b.left-camera.x)/camera.z,y:(e.clientY-b.top-camera.y)/camera.z};
+}
+view.addEventListener('pointerdown',e=>{
+  if(!e.target.closest('#canvas')||e.target.closest('.edgeLabel')||e.button>1||drag)return;
+  const card=e.target.closest('[data-node]'),from=e.target.dataset.connect;
+  const obj=chapter().nodes.find(n=>n.id===card?.dataset.node);
+  const kind=e.button===1||!obj?'pan':from?'wire':'node';
+  drag={kind,pid:e.pointerId,card,obj,from,x:e.clientX,y:e.clientY,startX:kind==='pan'?camera.x:obj.x,startY:kind==='pan'?camera.y:obj.y,moved:false};
+  $('#canvas').setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+view.addEventListener('pointermove',e=>{
+  if(!drag||drag.pid!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved && Math.hypot(dx,dy)<4)return;
+  if(!drag.moved && drag.kind==='node')record();
+  drag.moved=true;
+  const {obj,startX,startY}=drag;
+  if(drag.kind==='pan'){
+    camera.x=startX+dx;camera.y=startY+dy;paint();
+  }else if(drag.kind==='node'){
+    obj.x=Math.round(startX+dx/camera.z);obj.y=Math.round(startY+dy/camera.z);
+    Object.assign(drag.card.style,{left:obj.x+'px',top:obj.y+'px'});drawLinks();
+  }else{
+    const p=point(e),x=obj.x+W/2,y=obj.y+H;
+    $('#ghost').setAttribute('d','M'+x+' '+y+' C'+x+' '+(y+70)+' '+p.x+' '+(p.y-70)+' '+p.x+' '+p.y);
+    $('.drop')?.classList.remove('drop');
+    document.elementFromPoint(e.clientX,e.clientY)?.closest('.card')?.classList.add('drop');
+  }
+});
+function endDrag(e){
+  if(!drag||drag.pid!==e.pointerId)return;
+  const {kind,obj,from,moved}=drag;drag=null;
+  if(kind==='pan')return;
+  if(kind==='node'){
+    if(e.type==='pointerup'&&!moved)selectNode(obj.id);
+    else persist();
+  }else{
+    $('.drop')?.classList.remove('drop');$('#ghost')?.removeAttribute('d');
+    if(e.type!=='pointerup')return;
+    if(!moved){s.id=from;record();insertNode(true);return;}
+    const to=document.elementFromPoint(e.clientX,e.clientY)?.closest('.card')?.dataset.node;
+    if(to)connect(from,to);
+    else toast('接続先のノードの上で離してください');
+  }
+}
+view.addEventListener('pointerup',endDrag);
+view.addEventListener('pointercancel',endDrag);
+view.addEventListener('wheel',e=>{
+  if(!e.target.closest('#canvas')||drag)return;
+  e.preventDefault();
+  const r=view.getBoundingClientRect();
+  zoom(camera.z*Math.exp(-Math.sign(e.deltaY)*.10),e.clientX-r.left,e.clientY-r.top);
+},{passive:false});
+view.addEventListener('keydown',e=>{
+  if(e.target.dataset.node&&['Enter',' '].includes(e.key)){
+    e.preventDefault();selectNode(e.target.dataset.node);$('[data-field=title]').focus();
+  }
+});
+
+'use strict';
+const names=n=>n.cast.split(/[、,，／/\s]+/).filter(Boolean);
+function faces(){
+  const el=$('#faces');
+  if(el)el.innerHTML=names(selected()).slice(0,5).map(name=>face(name)).join('');
+}
+function renderPanel(){
+  panel.hidden=!showPanel;
+  if(!showPanel)return;
+  const oldScroll=$('.panelBody')?.scrollTop||0;
+  const nodes=chapter().nodes,n=selected(),i=nodes.indexOf(n);
+  const logic=tab==='logic';
+  const info={
+    会話:'本文を表示し、次の場面へ進みます。',行動:'行動の結果を本文で表現します。',
+    選択:'条件に合う選択肢をすべて表示します。',条件:'上から順に調べ、最初に条件を満たした接続を使います。',
+    抽選:'条件に合う接続から、重みの比で１つ選びます。',結末:'ここでこのシナリオを終えます。'
+  };
+  let html='<div class="panelTop"><strong>ノード編集</strong><small>#'+num(i)+'</small><div class="spacer"></div>'+
+    btn('nodeMenu','more','','ノードの操作')+btn('hidePanel','close','','編集欄を閉じる')+'</div>'+
+    '<div class="tabs">'+[['content','内容'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
+      btn('tab','',name,name,tab===k?'on':'','data-tab="'+k+'"')).join('')+'</div><div class="panelBody">';
+  if(tab==='content'){
+    html+='<div class="row topFields"><label class="field"><span>種類</span><div class="kind '+kindClass(n.kind)+'">'+
+      icon(kindIcon(n.kind),16)+'<select aria-label="種類" data-field="kind">'+Plot.kinds.map(k=>option(k,k,n.kind)).join('')+
+      '</select>'+icon('down',13)+'</div></label><label class="field"><span>場所</span><div class="place">'+icon('map',15)+
+      '<input data-field="place" value="'+esc(n.place)+'" placeholder="場所を入力"></div></label></div>'+
+      field('title','タイトル',n.title,'場面のタイトル')+
+      '<label class="field"><span>登場人物</span><div class="cast"><div id="faces"></div><input data-field="cast" placeholder="名前を読点で区切る" value="'+esc(n.cast)+'"></div></label>'+
+      field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"');
+  }else if(logic){
+    html+='<div class="row logic">'+icon('sliders')+'<strong>'+esc(shortTitle(n))+'</strong></div>'+
+      '<p class="hint">'+info[n.kind]+'</p>'+field('effects','この場面に入ったとき',n.effects,'例　鍵 = 1\n　　信頼 += 1',true,'class="code"')+
+      '<div class="row">'+btn('init','sliders','初期値')+btn('syntax','help','書き方')+'</div>';
+  }else{
+    html+='<div class="hint">ここに書いた内容は試し読みには出ません。人物ごとに、知っていること・感情・目的を記録できます。</div>'+
+      field('memo','この場面のメモ',n.memo,'伏線や演出、人物の心情など',true,'class="memoText"')+
+      btn('castMemo','plus','人物別の記入欄を追加','登場人物ごとに情報・感情・目的の欄を末尾に追加','outline')+
+      btn('copyMemo','note','メモ帳にコピー');
+  }
+  if(tab!=='memo') {
+    html+='<div class="exitHead row"><strong>'+(logic?'分岐の設定':'接続先')+'</strong><small>'+n.exits.length+'</small><div class="spacer"></div>'+
+      (n.kind!=='結末'?btn('addExit','plus','接続を追加','接続を追加','accent'):'')+'</div>';
+    if(!n.exits.length)html+='<p class="hint">'+(n.kind==='結末'?'ここでシナリオが終了します。':'接続先を追加するか、種類を「結末」に変更します。')+'</p>';
+    for(const [j,e] of n.exits.entries()) {
+      const data=' data-i="'+j+'"', dest=nodes.find(a=>a.id===e.to);
+      html+='<div class="exit">'+
+        (logic||n.exits.length>1||n.kind==='選択'||e.label?'<input aria-label="接続の表示名" data-field="exit-label" '+data+' value="'+esc(e.label)+'" placeholder="表示名（省略可）">':'')+
+        '<div class="row">'+icon('arrow',16)+'<select aria-label="接続先 '+(j+1)+'" data-field="exit-to" '+data+'>'+
+        option('', '接続先を選択',e.to)+(!dest&&e.to?option(e.to,'不明　'+e.to,e.to):'')+
+        nodes.map((a,k)=>option(a.id,num(k)+'　'+shortTitle(a),e.to)).join('')+'</select>'+
+        (dest?btn('jump','right','','接続先を編集','','data-id="'+dest.id+'"'):'')+btn('removeExit','close','','接続を解除','',data)+'</div>';
+      if(logic){
+        html+=field('exit-when','条件',e.when,'空欄なら常に成立',false,data);
+        if(n.kind==='抽選')html+=field('exit-weight','重み',e.weight,'1',false,data+' inputmode="numeric"');
+        if(j>0)html+=btn('upExit','', '↑ ひとつ上へ','接続の順序を上げる','accent',data);
+      }else if(e.when || n.kind==='抽選')html+='<small>'+esc(e.when)+(n.kind==='抽選'?'　重み '+esc(e.weight):'')+'</small>';
+      html+='</div>';
+    }
+    if(n.kind!=='結末')html+=btn('continue','plus','続きのノードを作成','新しいノードを作り、ここから接続','continue');
+  }
+  panel.innerHTML=html+'</div>';faces();
+  if(panel.dataset.current===s.ci+':'+s.id+tab) $('.panelBody').scrollTop=oldScroll;
+  panel.dataset.current=s.ci+':'+s.id+tab;
+}
+function dialog(title,body='',cls=''){
+  modal.className=cls;
+  modal.innerHTML='<div class="dialogTitle"><h2>'+esc(title)+'</h2>'+btn('close','close','','閉じる')+'</div><div class="dialogBody">'+body+'</div>';
+  if(!modal.open)modal.showModal();
+  $('.dialogBody').scrollTop=0;
+}
+function close(){modal.close();}
+function menu(title,items){
+  dialog(title,items.filter(Boolean).map(([key,ic,label])=>btn(key,ic,label,label,'menuItem '+(key.startsWith('delete')?'danger':''))).join(''),'menu');
+}
+let onConfirm;
+function confirmBox(title,text,ok,callback,warning=false){
+  onConfirm=callback;
+  dialog(title,'<p>'+esc(text)+'</p><div class="row end">'+btn('close','','キャンセル')+
+    btn('confirm','',ok,ok,warning?'dangerBtn':'primary')+'</div>');
+}
+function ask(title,label,initial,callback,multi=false){
+  onConfirm=()=>{
+    const v=$('#answer').value;
+    if(!multi&&!v.trim()){ $('#formError').textContent='名前を入力してください';return; }
+    try {callback(multi?v:v.trim());close();} catch(e){$('#formError').textContent=e.message;}
+  };
+  dialog(title,field('',label,initial,'',multi,'id="answer"')+
+    '<div id="formError" class="warning"></div><div class="row end">'+btn('close','','キャンセル')+btn('confirm','check','決定','決定','primary')+'</div>');
+  $('#answer').select();
+}
+function fileMenu(){
+  menu(s.p.name,[
+    ['export','download','プロジェクトを保存（JSON）'],['import','upload','プロジェクトを開く（JSON）'],
+    ['renameProject','edit','プロジェクト名を変更'],['init','sliders','変数の初期値'],
+    ['exportScript','file','この手順を保存（TXT）'],['importScript','upload','手順を新しいシナリオに読込'],
+    ['newProject','plus','新しいプロジェクト'],['sample','book','湯けむり団地の例を開く']
+  ]);
+}
+function search(){
+  dialog('検索','<input id="query" aria-label="検索" placeholder="タイトル、本文、場所、登場人物、メモ…"><div id="results"></div>');
+  $('#query').focus();results('');
+}
+function results(term){
+  const q=term.trim().toLowerCase();
+  let html='';
+  function hit(title,body,iconName,attrs){
+    const text=body.toLowerCase(), pos=text.indexOf(q);
+    if(!title.toLowerCase().includes(q)&&pos===-1)return;
+    html+='<button class="result" data-do="result" '+attrs+'>'+icon(iconName)+'<div><b>'+esc(title)+'</b><p>'+
+      esc(body.slice(Math.max(0,pos-15),Math.max(0,pos)+50))+'</p></div></button>';
+  }
+  s.p.chapters.forEach((a,i)=>a.nodes.forEach(n=>hit(a.title+'　/　'+shortTitle(n),
+    [n.place,n.cast,n.body,n.memo,n.effects,...n.exits.map(e=>e.label+' '+e.when)].join(' '),kindIcon(n.kind),'data-i="'+i+'" data-id="'+n.id+'"')));
+  s.p.notes.forEach((a,i)=>hit(shortTitle(a),a.body,'note','data-i="'+i+'"'));
+  $('#results').innerHTML=html||'<p class="hint">該当する場面やメモがありません。</p>';
+}
+function diagnose(){
+  const issues=check();
+  let text='';
+  try{Plot.apply(s.p.init);}catch(e){text=btn('init','alert',e.message);}
+  dialog('シナリオの検査',text+(!issues.length&&!text?'<p class="ok">'+icon('circle')+' 接続と記法に問題はありません。</p>':'')+
+    issues.map(a=>btn('fix',a.warning?'alert':'close',shortTitle(chapter().nodes.find(n=>n.id===a.id))+'　'+a.text,a.text,'menuItem '+(a.warning?'warning':'danger'),'data-id="'+a.id+'"')).join('')+
+    '<p class="hint">開始からの経路、行き先、条件式と代入の記法を確認します。条件の組合せによる行き止まりは試し読みで確かめてください。</p>');
+}
+function syntax(){
+  dialog('手順の書き方',`<p>空行で区切り、１場面ずつ書きます。最初の場面が開始点です。ID は半角英字で始め、英数字と - _ が使えます。</p>
+<pre>:: n1 選択 渓流で
+@場所 裏山
+@人物 澪、管理人
+どちらの橋を渡る？
+! 時間 += 5
+-> n2 | 吊り橋 | 時間 &lt; 20
+-> n3 | 木橋
+@メモ ここは作者だけが読む。
+
+:: n2 結末 道具箱
+革手袋を見つけた。
+
+:: n3 結末 対岸
+石段が見える。</pre>
+<h3>接続の書式</h3><pre>-&gt; 行き先ID | 表示名 | 条件 | 重み</pre>
+<p>末尾は省略できます。表示名で | を使うときは \\| と書きます。行頭の ::、@、!、-&gt;、\\ を本文に使う場合は前に \\ を付けます。</p>
+<h3>場面の種類</h3>
+<p>会話・行動・選択では、条件を満たす全ての行き先を提示します。条件は上から最初に成立した行、抽選は成立した行から重みに比例した１行を使います。結末で終了します。</p>
+<pre>:: n4 抽選 物音
+-&gt; n2 | 近い | | 3
+-&gt; n3 | 遠い | | 1</pre>
+<h3>変数と条件</h3>
+<p>開始時に初期値を設定し、各ノードで ! の行を上から実行してから接続を判定します。未設定は 0。整数の =、+=、-= が使えます。変数名は文字か _ で始めます。</p>
+<pre>! 鍵 = 1
+! 時間 -= 2
+-&gt; n3 | 開ける | 鍵 == 1 &amp;&amp; 時間 &gt;= 0</pre>
+<p>本文に {{時間}} と書くと、その場面で代入した後の値を表示します。</p><p>比較には ==、!=、&gt;、&lt;、&gt;=、&lt;= を使います。複数の条件は &amp;&amp; でつなぎます。</p>`,'wide');
+}
+function help(){
+  dialog('PlotNote の使い方',`<h3>書き始める</h3><p>左の「シナリオ」の ＋ で新しい話を作れます。「メモ帳」の ＋ ならすぐに自由記述。メモを選択して「ノードにする」で、今のシナリオに独立した場面をコピーします。</p>
+<h3>つなぐ</h3><p>カードを選んで内容を編集します。下の丸から次のカードへドラッグして接続。丸をクリックすると続きの場面ができます。「接続を追加」で一覧からも選べます。ノード編集の … から開始点を変更できます。</p>
+<p>空白をドラッグして移動、ホイールで拡大縮小。左下の枠は全体表示、四角４つは自動整列です。</p>
+<h3>手順を書く・試す</h3><p>「手順」で直接書いた変更は、反映または表示切替で図に戻ります。条件・処理タブで変数を設定し、「試し読み」で結果を確認します。「経路生成」で選択と抽選を自動で進めた１本の原稿を出力できます。作者メモは試し読みや生成原稿には出ません。</p>
+<h3>保存と復元</h3><p>自動保存先はこのブラウザの１プロジェクト分です。別の端末に移すとき、プロジェクトを替えるときは「ファイル」から JSON を保存してください。Ctrl + S で JSON 保存、Ctrl + K で全文検索。</p>
+<p class="hint">収録例は『湯けむり団地』澪編のゲーム版を再構成したものです。橋の抽選、数値条件、巨人が同行しない場合の台詞は編集用の例です。</p>`+
+  btn('syntax','list','手順の書き方','手順の書き方','outline'),'wide');
+}
+let reader;
+function startReading(all=false,seed=1234){
+  reader={first:all?0:s.ci,all,seed:seed>>>0,stack:[],details:false};
+  try {
+    const init=Plot.apply(s.p.init), i=reader.first;
+    step(i,s.p.chapters[i].nodes[0].id,init,reader.seed);
+  }catch(e){dialog('初期値を確認してください','<p>'+esc(e.message)+'</p>'+btn('init','edit','初期値を編集'));}
+}
+function step(i,id,vars,seed){
+  try{
+    const state=Plot.enter(s.p.chapters[i],id,vars,seed);
+    reader.stack.push({...state,i});readView();
+  }catch(e){
+    if(reader.stack.length) {
+      $('#readerError').textContent=e.message;
+    }else dialog('試し読みを開始できません','<p>'+esc(e.message)+'</p>');
+  }
+}
+function readView(){
+  const {i,current:n,vars,options}=reader.stack.at(-1);
+  const ended=n.kind==='結末',more=!!s.p.chapters[i+1];
+  const entries=Object.entries(vars);
+  const variables=entries.map(([k,v])=>'<span>'+esc(k)+' = '+v+'</span>').join('');
+  const buttons=options.map((e,j)=>{
+    const auto=['条件','抽選'].includes(n.kind);
+    const label=auto?'次へ':e.label||(options.length>1?s.p.chapters[i].nodes.find(a=>a.id===e.to)?.title:'')||'次へ';
+    return btn('forward','arrow',label,label,'choice','data-i="'+j+'"');
+  }).join('');
+  dialog('試し読み','<div class="row runTools">'+btn('readAll','book','第１話から','最初のシナリオから読む')+btn('restart','restart','やり直す')+btn('generate','dice','経路生成')+
+    '<div class="spacer"></div>'+btn('debug','sliders','変数','変数と抽選シードを確認',reader.details?'accent':'')+'</div>'+
+    (reader.details?'<div class="runDebug"><div>'+(variables||'変数なし')+'</div><div class="row">抽選シード<input type="number" id="seed" aria-label="抽選シード" value="'+reader.seed+'">'+btn('seed','restart','再開','指定したシードで最初から')+'</div></div>':'')+
+    '<div class="reading"><small>'+esc(s.p.chapters[i].title)+(n.place?'　/　'+esc(n.place):'')+'</small>'+
+    '<h2>'+esc(shortTitle(n))+'</h2><div class="prose">'+esc(Plot.interpolate(n.body,vars))+'</div></div>'+
+    '<div id="readerError" class="warning"></div>'+buttons+
+    (!options.length&&ended?'<p class="endText">このシナリオはここまでです</p>'+(more?btn('nextChapter','arrow','続けて読む　'+s.p.chapters[i+1].title,'次のシナリオへ','choice'):''):
+      !options.length?'<p class="warning">進める接続がありません。接続先と条件を確認してください。</p>':'')+
+    '<div class="row readFoot">'+btn('back','left','ひとつ戻る','ひとつ戻る','',reader.stack.length===1?'disabled':'')+'<div class="spacer"></div>'+
+    btn('editRead','edit','この場面を編集')+'</div>','reader');
+}
+
+// Produce a linear manuscript from the actual execution path, leaving author notes out.
+let generated;
+function generateRun(seed,tryOther=false) {
+  const {i}=reader.stack.at(-1);
+  const ch=s.p.chapters[i];
+  seed=seed>>>0;
+  try{
+    let result=Plot.generate(ch,s.p.init,seed);
+    const ids=r=>r.frames.map(f=>f.current.id).join('/');
+    const previous=generated?.route;
+    if(tryOther && !result.error && previous===ids(result)) {
+      for(let j=1;j<=20;j++) {
+        const candidate=(seed+Math.imul(j,314159))>>>0;
+        const test=Plot.generate(ch,s.p.init,candidate);
+        if(ids(test)!==previous){result=test;seed=candidate;break;}
+      }
+    }
+    const {frames,error}=result;
+    const text=frames.map(({current:n,vars,taken,options})=>{
+      const choice=options.length>1&&taken?.label?'\n▶ '+taken.label:'';
+      return Plot.interpolate(n.body,vars)+choice;
+    }).join('\n\n');
+    generated={text,seed,title:ch.title,route:ids(result)};
+    const route=frames.map(f=>esc(shortTitle(f.current))).join(' → ');
+    dialog('経路生成　'+ch.title,
+      '<p class="hint">この話の先頭から初期値で開始。選択肢は等確率、抽選は重みに従います。同じシードで同じ経路を再現できます。</p>'+
+      '<div class="row runTools">シード<input id="rollSeed" type="number" aria-label="生成シード" value="'+seed+'">'+
+      btn('rerun','restart','生成')+btn('shuffle','dice','別の経路を試す','シードを変えて生成','outline')+'</div>'+
+      '<div class="route">'+route+'</div>'+(error?'<p class="warning">'+esc(error)+'</p>':
+        tryOther&&previous===generated.route?'<p class="hint">今回試したシードでは経路が変わりませんでした。</p>':'')+
+      '<div class="prose">'+esc(text)+'</div><div class="row end">'+btn('returnRead','left','試し読みに戻る')+
+      '<div class="spacer"></div>'+btn('saveRun','download','本文を保存','生成した本文を TXT で保存','primary')+'</div>','reader generated');
+  }catch(e){
+    dialog('経路を生成できません','<p>'+esc(e.message)+'</p>'+btn('returnRead','left','試し読みに戻る'));
+  }
+}
+
+'use strict';
+const emptyChapter=title=>({title,nodes:[Plot.node('n1')]});
+function exportText(filename,content,json=false){
+  const blob=new Blob([content],{type:json?'application/json':'text/plain;charset=utf-8'});
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob);
+  link.download=filename.replace(/[\\/:*?"<>|]/g,'_');
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function exportJSON(){
+  if(!applyScript())return;
+  exportText(s.p.name+'.plotnote.json',JSON.stringify(s.p,null,2),true);
+}
+function changeProject(p,ci=0){
+  record();
+  s={p,ci,id:p.chapters[ci].nodes[0].id,mi:0,mode:'graph',draft:null};
+  openChapter(ci);
+}
+function replaceProject(p,ci=0){
+  confirmBox('「'+p.name+'」を開く','今のプロジェクトの自動保存を置き換えます。「元に戻す」は再読み込みまで使えます。','開く',()=>{close();changeProject(p,ci);});
+  $('.dialogBody .row').insertAdjacentHTML('afterbegin',btn('export','download','現在の JSON を保存'));
+}
+function upload(action){
+  const file=$('#upload');
+  file.value='';file.dataset.action=action;
+  file.accept=action==='import'?'.json,application/json':'.txt,.md,text/plain';
+  file.click();
+}
+$('#upload').addEventListener('change',async e=>{
+  const file=e.target.files[0], action=e.target.dataset.action;
+  if(!file)return;
+  try{
+    const text=(await file.text()).replace(/^\uFEFF/,'');
+    const title=file.name.replace(/\.[^.]*$/,'');
+    if(action==='import') replaceProject(Plot.validate(JSON.parse(text)));
+    else if(action==='importNote'){close();newNote(title,text);}
+    else {
+      const nodes=Plot.parse(text);
+      close();record();s.p.chapters.push({title,nodes});openChapter(s.p.chapters.length-1);
+    }
+  }catch(err){dialog('ファイルを開けません','<p>'+esc(err.message)+'</p><p>現在の原稿を保持しています。</p>');}
+});
+function addExit(){
+  record();
+  selected().exits.push(Plot.edge());
+  renderPanel();issueCount();persist();
+  $$('.exit select').at(-1).focus();
+}
+function focusEdge(id,i){
+  tab='logic';s.id=id;showPanel=true;
+  renderPanel();drawNodes();drawLinks();persist();
+  const el=$$('.exit')[i];
+  el?.scrollIntoView({block:'center'});
+  $('input',el||panel)?.focus();
+}
+function nodeMenu(){
+  menu(shortTitle(selected()),[
+    ['copyNode','copy','ノードを複製'],['first','flag','ここを開始にする'],
+    ['deleteNode','trash','ノードを削除']
+  ]);
+}
+function chapterMenu(){
+  if(s.mode==='notes')return menu(shortTitle(note()),[['renameNote','edit','メモ名を変更'],['exportNote','download','テキスト保存'],['deleteNote','trash','メモを削除']]);
+  menu(shortTitle(chapter()),[
+    ['renameChapter','edit','シナリオ名を変更'],['copyChapter','copy','シナリオを複製'],
+    s.ci>0&&['earlier','left','ひとつ前へ移動'],s.ci<s.p.chapters.length-1&&['later','right','ひとつ後へ移動'],
+    ['deleteChapter','trash','シナリオを削除']
+  ]);
+}
+function action(key,el){
+  const i=Number(el?.dataset.i), id=el?.dataset.id;
+  // Keep an unparseable manuscript in the editor until repaired or explicitly discarded.
+  const allowDraft=['help','syntax','close','sidebar','revert','confirm','exportScript','append','undo','redo','files','script','apply'];
+  if(!allowDraft.includes(key)&&!applyScript()) {if(modal.open)close();return;}
+  const n=selected(), ch=chapter(), nodes=ch.nodes;
+  switch(key){
+    case 'sidebar':
+      if(small())stage.classList.toggle('openNav');
+      else stage.classList.toggle('noNav');
+      break;
+    case 'close':close();break;
+    case 'confirm':onConfirm();break;
+    case 'files':fileMenu();break;
+    case 'help':help();break;
+    case 'syntax':syntax();break;
+    case 'import':case 'importNote':case 'importScript':upload(key);break;
+    case 'export':exportJSON();break;
+    case 'exportScript':exportText(shortTitle(ch)+'.txt',s.draft??Plot.script(nodes));break;
+    case 'exportNote':exportText(shortTitle(note())+'.txt',note().body);break;
+    case 'undo':case 'redo':historyMove(key==='redo');break;
+    case 'graph':case 'script':case 'notes':changeMode(key);break;
+    case 'chapter':openChapter(i);break;
+    case 'note':openNote(i);break;
+    case 'newNote':newNote();break;
+    case 'search':search();break;
+    case 'result':
+      close();
+      if(id){openChapter(i,id);selectNode(id);}
+      else openNote(i);
+      break;
+    case 'chapterMenu':chapterMenu();break;
+    case 'nodeMenu':nodeMenu();break;
+    case 'sample':replaceProject(example(),2);break;
+    case 'newProject':
+      ask('新しいプロジェクト','プロジェクト名','',v=>{
+        // Confirmation is opened after the naming dialog closes.
+        setTimeout(()=>replaceProject({format:'PlotNote/1',name:v,init:'',chapters:[emptyChapter('はじまり')],notes:[]}),0);
+      });break;
+    case 'renameProject':ask('プロジェクト名','名前',s.p.name,v=>{record();s.p.name=v;header();renderNav();persist();});break;
+    case 'newChapter':ask('シナリオを追加','シナリオ名','',v=>{
+      record();s.p.chapters.push(emptyChapter(v));openChapter(s.p.chapters.length-1);
+      if(small())selectNode('n1');
+      $('[data-field=title]')?.focus();
+    });break;
+    case 'renameChapter':ask('シナリオ名','名前',ch.title,v=>{record();ch.title=v;header();renderNav();persist();});break;
+    case 'renameNote':ask('メモ名','名前',note().title,v=>{record();note().title=v;render();persist();});break;
+    case 'copyChapter':{
+      close();record();
+      const copy=structuredClone(ch);copy.title+=' のコピー';
+      s.p.chapters.splice(s.ci+1,0,copy);openChapter(s.ci+1);break;
+    }
+    case 'earlier':case 'later':{
+      close();record();
+      const next=s.ci+(key==='earlier'?-1:1);
+      s.p.chapters.splice(s.ci,1);s.p.chapters.splice(next,0,ch);openChapter(next);break;
+    }
+    case 'deleteChapter':confirmBox('シナリオを削除','「'+shortTitle(ch)+'」の全ノードを削除します。','削除する',()=>{
+      close();record();s.p.chapters.splice(s.ci,1);
+      if(!s.p.chapters.length)s.p.chapters.push(emptyChapter('はじまり'));
+      openChapter(Math.min(s.ci,s.p.chapters.length-1));
+    },true);break;
+    case 'deleteNote':confirmBox('メモを削除','「'+shortTitle(note())+'」を削除します。','削除する',()=>{
+      close();record();s.p.notes.splice(s.mi,1);s.mi=Math.max(0,s.mi-1);
+      if(!s.p.notes.length)openChapter(s.ci,s.id);
+      else openNote(s.mi);
+    },true);break;
+    case 'init':ask('変数の初期値','１行に１つずつ記入　例　時間 = 0',s.p.init,v=>{Plot.apply(v);record();s.p.init=v;persist();},true);break;
+    case 'apply':if(applyScript()){renderScript();toast('ノード図に反映しました');}break;
+    case 'append':{
+      const t=$('#source'),ids=Array.from(t.value.matchAll(/^::\s+(\S+)/gm),m=>({id:m[1]}));
+      t.value+='\n\n:: '+Plot.nextId(ids)+' 会話 ';
+      t.focus();t.selectionStart=t.selectionEnd=t.value.length;t.scrollTop=t.scrollHeight;
+      updateField(t);break;
+    }
+    case 'revert':
+      if(s.draft!==null)confirmBox('未反映の手順を戻す','直前に図に反映した内容へ戻します。','戻す',()=>{close();record();s.draft=null;renderScript();persist();});
+      else toast('未反映の変更はありません');
+      break;
+    case 'noteToNode':{
+      const t=$('#notepad'), body=t.value.slice(t.selectionStart,t.selectionEnd)||t.value;
+      if(!body.trim()){toast('本文を入力してからノードにできます');t.focus();break;}
+      const copy=Plot.node('',note().title||body.split('\n')[0].slice(0,24));copy.body=body;
+      record();
+      const target=Number($('#noteDestination').value);
+      if(target!==s.ci){s.ci=target;s.id=chapter().nodes[0].id;camera=null;}
+      insertNode(false,copy);toast('「'+chapter().title+'」にコピーしました。接続先を指定できます');break;
+    }
+    case 'castMemo':{
+      const cast=names(n);record();
+      n.memo+=(n.memo?'\n\n':'')+(cast.length?cast:['人物']).map(a=>'【'+a+'】\n知っていること　\n感情　\n目的　').join('\n\n');
+      renderPanel();persist();const t=$('[data-field=memo]');t.focus();t.scrollTop=t.scrollHeight;break;
+    }
+    case 'copyMemo':
+      if(n.memo)newNote(shortTitle(n),n.memo);
+      else toast('この場面のメモを入力してください');
+      break;
+    case 'tab':tab=el.dataset.tab;renderPanel();break;
+    case 'hidePanel':showPanel=false;renderPanel();break;
+    case 'add':record();insertNode();break;
+    case 'continue':record();insertNode(true);break;
+    case 'jump':selectNode(id);break;
+    case 'editEdge':focusEdge(id,i);break;
+    case 'addExit':addExit();break;
+    case 'upExit':case 'removeExit':{
+      record();const [e]=n.exits.splice(i,1);
+      if(key==='upExit')n.exits.splice(i-1,0,e);
+      renderPanel();drawLinks();issueCount();persist();break;
+    }
+    case 'copyNode':{
+      close();record();const copy=structuredClone(n);
+      copy.title+=' のコピー';insertNode(false,copy);break;
+    }
+    case 'first':
+      close();record();nodes.splice(nodes.indexOf(n),1);nodes.unshift(n);
+      Plot.layout(nodes);render();fit(true);persist();break;
+    case 'deleteNode':{
+      const links=nodes.flatMap(t=>t.exits).filter(e=>e.to===n.id).length;
+      confirmBox('ノードを削除','「'+shortTitle(n)+'」と、この場面への接続 '+links+' 件を削除します。','削除する',()=>{
+        close();record();nodes.splice(nodes.indexOf(n),1);
+        for(const t of nodes)t.exits=t.exits.filter(e=>e.to!==n.id);
+        if(!nodes.length)nodes.push(Plot.node('n1'));
+        s.id=nodes[0].id;tab='content';render();reveal(selected());persist();
+      },true);break;
+    }
+    case 'zoomIn':zoom(Math.round((camera.z+.1)*100)/100);break;
+    case 'zoomOut':zoom(Math.round((camera.z-.1)*100)/100);break;
+    case 'resetZoom':zoom(1);break;
+    case 'fit':fit();break;
+    case 'layout':record();Plot.layout(nodes);drawNodes();drawLinks();fit();persist();break;
+    case 'diagnose':if(s.mode==='script')renderScript();diagnose();break;
+    case 'fix':close();changeMode('graph');selectNode(id);tab='logic';renderPanel();break;
+    case 'play':startReading();break;
+    case 'readAll':startReading(true,reader.seed);break;
+    case 'restart':startReading(reader.all,reader.seed);break;
+    case 'seed':startReading(reader.all,Number($('#seed').value));break;
+    case 'generate':generateRun(reader.seed);break;
+    case 'shuffle':generateRun((generated.seed+123457)>>>0,true);break;
+    case 'rerun':generateRun(Number($('#rollSeed').value));break;
+    case 'returnRead':readView();break;
+    case 'saveRun':exportText(generated.title+'-'+generated.seed+'.txt',generated.text);break;
+    case 'debug':reader.details=!reader.details;readView();break;
+    case 'forward':case 'nextChapter':{
+      const a=reader.stack.at(-1);
+      if(key==='forward')step(a.i,a.options[i].to,a.vars,a.seed);
+      else step(a.i+1,s.p.chapters[a.i+1].nodes[0].id,a.vars,a.seed);
+      break;
+    }
+    case 'back':if(reader.stack.length>1)reader.stack.pop();readView();break;
+    case 'editRead':{
+      const a=reader.stack.at(-1);close();openChapter(a.i,a.current.id);selectNode(a.current.id);break;
+    }
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-do]');
+  if(!el)return;
+  action(el.dataset.do,el);
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='query')results(e.target.value);
+  else if(e.target.dataset.field)updateField(e.target);
+});
+document.addEventListener('keydown',e=>{
+  if(e.isComposing)return;
+  if(modal.open) {
+    if(e.key==='Enter'&&e.target.matches('input#answer')){e.preventDefault();onConfirm();}
+    return;
+  }
+  const editing=e.target.matches('input,textarea,select');
+  const key=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey) {
+    if(key==='s'){e.preventDefault();exportJSON();}
+    if(key==='k'){e.preventDefault();action('search');}
+    if(!editing&&(key==='z'||key==='y')){e.preventDefault();historyMove(key==='y'||e.shiftKey);}
+  }else if(key==='escape'){
+    if(stage.classList.contains('openNav'))stage.classList.remove('openNav');
+    else if(s.mode==='graph')action('hidePanel');
+  }else if(!editing&&key==='delete'&&s.mode==='graph')action('deleteNode');
+});
+$$('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+evening($('#dusk'));
+render();
+if(storageError)toast('自動保存を利用できません。ファイルから JSON を保存してください');
+let oldWidth=view.clientWidth,oldHeight=view.clientHeight;
+new ResizeObserver(()=>{
+  if(!$('#canvas'))return;
+  if(view.clientWidth!==oldWidth||view.clientHeight!==oldHeight){
+    oldWidth=view.clientWidth;oldHeight=view.clientHeight;fit(true);
+  }
+}).observe(view);
+</script>
+</body>
+</html>
