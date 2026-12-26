@@ -322,6 +322,132 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
   .writing .foot button span{display:none}
   .generated .end{bottom:-14px}
 }
+
+/* Emotion editor and per-visit comparisons */
+#characters{padding:8px 12px;font-size:13px;white-space:nowrap;flex-shrink:0}
+#characters .icon,.compareBtn .icon,.eventMark{color:var(--violet)}
+.eventMark{display:flex;align-items:center;margin-left:auto}
+.eventMark + small{margin-left:0}
+.island.compareBtn{padding:8px 12px;font-size:12px;margin-right:9px}
+.tabs button[data-tab=logic]{flex:1.45}
+.profileDialog{width:min(725px,94vw)}
+.actorPick .portrait{width:36px;height:36px}
+.actorPick input,.actorPick select,.incidentBox select{min-width:0}
+.actorPick button,.personMode button{flex-shrink:0;white-space:nowrap}
+.actorPick select,.actorPick input{font-size:16px;font-weight:600}
+.actorPick .outline{padding-inline:12px}
+.actorInitial{border-radius:50%;display:inline-grid;width:27px;height:27px;place-items:center;background:#e8e5fa;color:#6448bd;font-style:normal;font-weight:700;font-size:13px;flex-shrink:0}
+.profileForm{display:grid;grid-template-columns:1fr 1fr;gap:35px;margin:6px 0 0}
+.profileForm section{min-width:0}
+.profileForm h3{margin:0 0 12px}
+.profileForm select{font-size:13px;padding:8px;margin-bottom:7px}
+.sliderLine{display:grid;grid-template-columns:8em minmax(45px,1fr) 39px;gap:6px;align-items:center;font-size:12.5px;min-height:33px}
+.profileForm .sliderLine{min-height:36px}
+.sliderLine input[type=range]{margin:0;padding:0;cursor:pointer;accent-color:#7658d8}
+.sliderLine input[type=number]{appearance:textfield;text-align:center;color:#454461;font-size:13px;padding:3px 1px;border-radius:5px;font-variant-numeric:tabular-nums}
+.sliderLine input::-webkit-inner-spin-button,.sliderLine input::-webkit-outer-spin-button{appearance:none}
+.sliderLine .icon{flex-shrink:0}
+.sliders.initial input[type=range],.sliders:is(.eventValues,.sharedValues) input[type=range]{accent-color:#218b80}
+.assignHere{display:flex;align-items:center;gap:6px;font-size:13px;overflow-wrap:anywhere;cursor:pointer}
+.assignHere input{width:16px;height:16px;accent-color:var(--violet)}
+.actorFooter{padding-top:15px;border-top:1px solid var(--line);gap:24px;justify-content:space-between}
+.actorFooter .primary{flex-shrink:0}
+.actorFooter small{overflow-wrap:anywhere}
+.incidentBox summary{color:var(--violet);cursor:pointer}
+#actorError:empty{display:none}
+.incidentBox{display:flex;flex-direction:column;gap:9px;font-size:13px}
+.incidentBox select,.incidentBox>input{padding:8px 9px;font-size:13px}
+.incidentBox strong{font-size:13px;color:#4b5061}
+.eventTop,.participantTitle{min-height:27px}
+.incidentBox .accent,.eventTop button{padding:2px 4px;min-height:28px;font-size:12px}
+.eventTop button[data-do=clearIncident]{color:#777a90}
+.participantTitle{border-top:1px solid var(--line);padding-top:9px;margin-top:3px;gap:3px}
+.participantTitle select{max-width:81px;font-size:12px;padding:4px;color:#654bc9;border-color:#e4def7}
+.actorChips{display:flex;gap:6px;flex-wrap:wrap}
+.actorChips button{border:1px solid #dee0e9;border-radius:8px;padding:4px 7px;font-size:12px;gap:5px;min-height:31px}
+.actorChips button{max-width:100%}
+.actorChips span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.actorChips small{font-size:10px;color:#75758e;white-space:nowrap}
+.actorChips .current{background:#f4f1ff;border-color:#a797ec;color:#5840bd}
+.actorChips .portrait,.badgeName .portrait,.actorChips .actorInitial,.badgeName .actorInitial{height:19px;width:19px;font-size:11px}
+.incidentBox .hint,.microHint{font-size:12px;color:#71758b;line-height:1.75}
+.previewButton{flex-direction:column;align-items:stretch;text-align:left;gap:3px;width:100%;padding:9px 12px;background:#f6f4ff;color:#6347c4;font-size:12px}
+.previewButton:hover{background:#f0ebff;color:#5336af}
+.previewButton small{overflow-wrap:anywhere}
+.moodPeaks,.badgeName,.moodBadge,.scaleLegend,.whoMenu{display:flex;gap:9px;align-items:center}
+.badgeName{gap:5px;font-size:13px;color:#34364e;max-width:33%;overflow:hidden;white-space:nowrap}
+.peak{font-size:12px;color:#393f56;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.peak::before{display:inline-block;content:"";width:7px;height:7px;border-radius:9px;background:var(--mood)}
+.peak b{font-variant-numeric:tabular-nums}
+.moodBadge{width:100%;background:#f6f5fb;color:#6951bf;padding:8px 13px;font-size:12px;white-space:nowrap}
+.scaleLegend{justify-content:space-between;margin-top:3px}
+.scaleLegend strong{overflow-wrap:anywhere}
+.scaleLegend small{white-space:nowrap}
+.emotionDialog{width:min(798px,95vw)}
+.emotionDialog .dialogBody{gap:15px}
+.emotionDialog h3{margin:0;font-size:15px}
+.whoMenu{font-size:13px;white-space:nowrap;color:#676c80}
+.whoMenu select{padding:7px 10px;font-weight:600;max-width:200px;min-width:106px;color:#393c52;font-size:14px}
+.moodTable{overflow:auto;border:1px solid var(--line);border-radius:10px;max-height:42vh}
+.moodTable table{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;line-height:1.4;color:#41465a}
+.moodTable th,.moodTable td{text-align:center;padding:10px 4px;min-width:52px;white-space:nowrap;font-weight:500;border-bottom:1px solid var(--line)}
+.moodTable td{background:linear-gradient(to right,var(--mood) var(--amount),transparent var(--amount)) bottom / 100% 3px no-repeat}
+.moodTable td b{font-weight:500;font-size:14px;font-variant-numeric:tabular-nums}
+.moodTable td small{font-size:10.5px;display:block;line-height:1.35}
+.moodTable th:first-child{overflow-wrap:anywhere;text-align:left;padding:10px 12px;position:sticky;left:0;z-index:1;background:#fff;white-space:normal;max-width:165px;min-width:100px}
+.moodTable thead th,.moodTable thead th:first-child{position:sticky;top:0;background:#f7f7fb;z-index:2;font-size:12.5px;font-weight:600}
+.moodTable thead th:first-child{z-index:3}
+.moodTable tr:last-child :is(th,td){border-bottom:none}
+.moodTable .focusRow,.moodTable .focusRow th{background-color:#f4f2ff;color:#5943b4}
+.moodTable .increase{color:#0d7869}
+.moodTable .decrease{color:#b04753}
+.pathPicks{display:flex;flex-direction:column;gap:6px;max-height:27vh;overflow:auto}
+.pathPicks button{flex-shrink:0;justify-content:flex-start;gap:13px;text-align:left;font-size:12.5px;border:1px solid var(--line);line-height:1.7;padding:7px 11px}
+.pathPicks b{white-space:nowrap}
+.chosenPath{border-color:#baaff1!important;color:#5e45bd;background:#f7f5ff}
+.moodBars{display:grid;grid-template-columns:1fr 1fr;gap:12px 35px;padding:14px;background:#f9f9fc;border-radius:11px}
+.moodBar{display:grid;grid-template-columns:3.7em 1fr 5em;align-items:center;gap:4px;font-size:13px}
+.moodBar div{height:9px;position:relative;background:#eaeaf3;border-radius:3px}
+.moodBar i{height:9px;display:block;border-radius:3px;background:var(--mood)}
+.moodBar em{position:absolute;top:-3px;bottom:-3px;width:2px;border-radius:2px;background:#363653}
+.moodBar small{text-align:right;font-size:12.5px;font-variant-numeric:tabular-nums}
+.moodBar b{color:#393758}
+@media(max-width:1150px){
+ #characters{padding:8px}
+ .island.compareBtn{padding:8px}
+}
+@media(max-width:1080px){
+ .island.compareBtn span{display:none}
+ .island.compareBtn{margin-right:5px}
+}
+@media(max-width:960px){
+ #characters span{display:none}
+}
+@media(min-width:621px) and (max-width:850px){
+ .island.compareBtn span{display:inline}
+}
+@media(max-width:650px){
+ .profileForm,.moodBars{grid-template-columns:1fr}
+ .profileForm{gap:20px}
+ .actorFooter{position:sticky;bottom:-14px;background:white;padding:10px 0 13px;gap:12px}
+ .moodTable th:first-child{min-width:95px;max-width:115px;padding:6px}
+ .moodTable th,.moodTable td{min-width:46px}
+ .emotionDialog .dialogBody{padding:12px}
+ .moodBadge{gap:6px;padding:9px}
+ .moodBadge>.icon:first-child,.moodBadge>.peak+.peak{display:none}
+ .whoMenu select{max-width:125px;padding:7px;min-width:80px}
+ .emotionDialog .row button{font-size:12px}
+ .compareIntro{flex-wrap:wrap}
+}
+@media(max-width:420px){
+ #characters{padding:6px}
+ .island.compareBtn{padding:6px}
+ .moodBadge{gap:4px}
+ .moodTable th:first-child{min-width:80px}
+}
+@media(max-width:365px){
+ #issues{font-size:0;gap:0}
+}
 </style>
 </head>
 <body>
@@ -343,6 +469,7 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
       <div class="spacer"></div>
       <span id="save" role="status"></span>
       <div id="history"><button data-do="undo" title="元に戻す" aria-label="元に戻す" data-icon="undo"></button><button data-do="redo" title="やり直す" aria-label="やり直す" data-icon="redo"></button></div>
+      <button id="characters" data-do="profiles" class="outline" title="登場人物の性格と感情の初期値" aria-label="登場人物" data-icon="user"><span>登場人物</span></button>
       <button id="play" class="primary" data-do="play" data-icon="play">試し読み</button>
     </header>
     <div id="space">
@@ -358,8 +485,141 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
 <div id="toast" role="status"></div>
 <input id="upload" type="file" hidden>
 <script>'use strict';
+// Input and output strengths are 0..100. This is a fiction-writing model.
+const EmotionAI = (() => {
+  const traits = ['警戒心','反発心','共感性','楽観性','責任感','引きずりやすさ'];
+  const events = ['自分の危険','他者の危険','理不尽さ','喪失','危険の解消','目標の達成','受けた助け','自分の落ち度','相手との親しさ'];
+  const feelings = ['恐怖','怒り','心配','悲しみ','安堵','喜び','感謝','罪悪感'];
+  const encoded = 'Sp0cPCRc9DtSurs7F78ZOzEA/wAVIPkAASsAAABCPiUBHP8H/gAA+gEAAAAFAgAAAQU+AP8AAgCmAQAC/wAAAAUM8w4ZDzX+CAcMMSX+FRj7FQESQgD+AQcADQEi/QI88wAA6e7nJhAA8kD8ABwDBgM5/0EEBQAAAQQAAAD/BwUABAAB//8AAAb5JfnkKfH40wX//A777f8JIf705AUfJZkAAP8KDP4BATYKAABYAB8PDAAA/0L/Fv8WBhsk2v4A++YARAYB7wUAQwD9AP8QAP0AAABZJQ8AAU48AAAC+OlaGwAk9wABAf4LQA3sIv//wxMAADoB9BQANQNPAAAAAQ//AAIVCP/pANMB5wHDRdwABhENAEIzRwQBFQAW9AHI6foEAA7/Ew8E6D3nAQAAAQUAAP/z7GEAABABAQD+HvMA+wH5tAQAAgDMAEX/AP8AAAMAAQABAQAAAAAAAQEAAf0A8wAL/R7/CP4AKhQBAwYABgEFJv/+/xUAAQEICwABAAkAAQHUEwoACAAE/xcEWgAAAQH6AQAA/vnTAAEAAAMQAQD+AAECAQYBAgIACQAB/wcA4AL9CwMA/f8DAA5DAwAAGQH4CgAC8PwA/9YB/vgAB/3x/wABAgkAAQD/CAD9/w0BAQH8AAsBBAEB/4H//wIBzgHgIQHu1gEBAAAA8PIAI9X5AQECAgcA/wABBbsAAP8A/wD+/wIA/gABpAABBADjAdf/AQEA//8BAAEA//8BAQEAAP8CAgfTvMYiB/YIWR2rtLrGCxj6/LM3Atyfgc0ABAAJAQAC/wAAAv8AAKD+Af/T/kwCAP7/AAEBAAFZ9yoO8wg85v/6DN/gBOPh/fcAAP8BAloA/f8A/PGvAQAE/P/a/KP9/xIl+v/f9hAEAG4AAf4AAgABAGALA/8DAgEA/3H/BgIBaQABAA0A//8Z8PcCKAgV/QvRChHIKPsCAb4AAP4AAAAN/igB/8MJ/fsA/wT/WgEA9Qb1Thzs/wABAPz+/QDEAAAAAQA1AAABAv2B/xMA/vqb/wT/DwD//P3oCfMXfxwE';
+  const bytes = Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+  const header = new DataView(bytes.buffer);
+  const q = new Int8Array(bytes.buffer,16);
+  const scale = Array.from({length:4},(_,i)=>header.getFloat32(4*i,true));
+  function inputs(src,names) {
+    return names.map((key,i)=>{
+      const v=(Array.isArray(src)||ArrayBuffer.isView(src))?src[i]:src?.[key];
+      if(!Number.isFinite(v)||v<0||v>100)throw RangeError(key+' は 0〜100 の数値を指定してください');
+      return v/100;
+    });
+  }
+  function layer(x,size,offset,idx,relu) {
+    const out=Array(size), bias=offset+x.length*size;
+    for(let j=0;j<size;j++){
+      let dot=0;
+      for(let k=0;k<x.length;k++) dot+=x[k]*q[offset+k*size+j];
+      const y=dot*scale[idx]+q[bias+j]*scale[idx+1];
+      out[j]=relu?Math.max(0,y):y;
+    }
+    return out;
+  }
+  function step(person,event,before=Array(8).fill(0),aware=true) {
+    const p=inputs(person,traits),e=inputs(event,events),h=inputs(before,feelings);
+    if(!aware)return h.map(v=>v*100);
+    const keep=.18+.72*p[5];
+    let delta=Array(8).fill(0);
+    if(e.slice(0,8).some(v=>v>0)) {
+      const z=layer(p.concat(e,h),24,0,0,true);
+      delta=layer(z,8,576,2,false);
+    }
+    return h.map((v,i)=>100*Math.min(1,Math.max(0,keep*v+delta[i])));
+  }
+  function named(...args) {
+    const v=step(...args);
+    return Object.fromEntries(feelings.map((k,i)=>[k,Math.round(v[i])]));
+  }
+  return {traits,events,feelings,step,named,bytes:bytes.byteLength};
+})();
+if(typeof module!=='undefined')module.exports=EmotionAI;
+
+'use strict';
+// One immutable snapshot per visit, including visits to the same node in a loop.
+const Affect = (() => {
+  const model = typeof module==='undefined' ? EmotionAI : require('./emotion.js');
+  const {traits,events,feelings} = model;
+  const zeros = () => Array(feelings.length).fill(0);
+  const person = name => ({name,traits:Array(traits.length).fill(50),initial:zeros()});
+  const cast = node => [...new Set(node.cast.split(/[、,，／/\s]+/u).filter(Boolean))];
+  const validName = name => typeof name==='string' && !!name && !/[、,，／/\s]/u.test(name);
+  const valid = (v,size) => Array.isArray(v) && v.length===size &&
+    v.every(x=>Number.isFinite(x) && x>=0 && x<=100);
+  const roster = project => [...new Set([
+    ...(project.characters||[]).map(p=>p.name),...project.chapters.flatMap(c=>c.nodes.flatMap(cast))
+  ])];
+  const identity = (people,name) => people.find(p=>p.name===name) || person(name);
+  const unique = list => new Set(list.map(v=>v.name)).size===list.length;
+  const validPeople = people => Array.isArray(people) &&
+    people.every(p=>p && validName(p.name) && valid(p.traits,6) && valid(p.initial,8)) && unique(people);
+  const validEvent = e => e && typeof e.title==='string' && !/[\r\n]/.test(e.title) &&
+    valid(e.values,9) && Array.isArray(e.views) && e.views.every(v=>v && validName(v.name) &&
+      typeof v.aware==='boolean' && (v.values===undefined || valid(v.values,9))) && unique(e.views);
+  const variable = (name,k) => '感情_'+name.replace(/[^\p{L}\p{N}]/gu,
+    c=>'_'+c.codePointAt(0).toString(16)+'_')+'_'+k;
+
+  function initial(people) {
+    const out=Object.create(null);
+    for(const p of people) out[p.name]=p.initial.slice();
+    return out;
+  }
+
+  function visit(node,people=[],before=initial(people)){
+    const moods=Object.assign(Object.create(null),before);
+    const e=node.incident;
+    const changes=[];
+    if(e) for(const name of cast(node)){
+      const p=identity(people,name);
+      const view=e.views.find(v=>v.name===name);
+      const prev=moods[name] || p.initial;
+      const aware=view?.aware!==false;
+      const next=aware?model.step(p.traits,view?.values||e.values,prev):prev;
+      moods[name]=next;
+      changes.push({name,prev,next,aware,personal:!!view?.values});
+    }
+    return {moods,changes};
+  }
+
+  // Store rounded values for the existing integer expression language only.
+  function expose(vars,moods){
+    for(const [name,a] of Object.entries(moods)){
+      feelings.forEach((k,i)=>{vars[variable(name,k)]=Math.round(a[i]);});
+    }
+  }
+
+  function write(incident,escape){
+    if(!incident)return [];
+    const out=['@事象 '+escape(incident.title)+' | '+incident.values.join(',')];
+    for(const v of incident.views)out.push('@視点 '+escape(v.name)+' | '+(v.aware?'知る':'知らない')+
+      (v.values?' | '+v.values.join(','):''));
+    return out;
+  }
+  function read(node,line,fields,fail){
+    const [name,arg,data,extra]=fields(line.slice(4));
+    function vector(text){
+      const values=(text||'').split(/[,，、]/).map(x=>x.trim()?Number(x):NaN);
+      if(!valid(values,9))fail('事象には 0〜100 の数値を９個、カンマで区切ってください');
+      return values;
+    }
+    if(line.startsWith('@事象 ')){
+      if(node.incident || data!==undefined)fail('１場面に１つ、@事象 場面名 | 数値９個 の形で書きます');
+      node.incident={title:name,values:vector(arg),views:[]};
+    }else{
+      if(!node.incident)fail('@視点 より先に @事象 を書いてください');
+      if(!validName(name) || !['知る','知らない'].includes(arg) || extra!==undefined)
+        fail('@視点 人物名 | 知る または 知らない | 個別の数値９個（省略可）');
+      if(node.incident.views.some(v=>v.name===name))fail(name+' の視点が重複しています');
+      const v={name,aware:arg==='知る'};
+      if(data!==undefined)v.values=vector(data);
+      node.incident.views.push(v);
+    }
+  }
+  return {traits,events,feelings,cast,person,roster,identity,validName,validPeople,validEvent,variable,
+    initial,visit,expose,read,write,zeros};
+})();
+if(typeof module!=='undefined')module.exports=Affect;
+
+'use strict';
 // The same chapter object drives the text editor, graph and reader. No script is evaluated.
 const Plot = (() => {
+  const emotion = typeof module==='undefined' ? Affect : require('./affect.js');
   const kinds = ['会話', '行動', '選択', '条件', '抽選', '結末'];
   const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
   const variable = '[\\p{L}_][\\p{L}\\p{N}_]*';
@@ -405,22 +665,26 @@ const Plot = (() => {
     return 'n'+i;
   }
 
-  // An explicit step makes loops safe. History only needs the previous state and seed.
-  function enter(chapter, id, state, seed) {
+  // Keep per-visit state outside the node, including on branches that merge.
+  function enter(chapter, id, state, seed, {people=[],before,enumerate=false}={}) {
     const current = chapter.nodes.find(n=>n.id===id);
     if (!current) throw Error('接続先 ' + id + ' が見つかりません');
     const vars = apply(current.effects, state);
+    const {moods,changes}=emotion.visit(current,people,before);
+    emotion.expose(vars,moods);
     let options = current.exits.filter(e=>allowed(e.when, vars));
     if (current.kind === '結末') options = [];
     else if (current.kind === '条件') options = options.slice(0,1);
     else if (current.kind === '抽選' && options.length) {
       const total = options.reduce((sum,e)=>sum+integer(e.weight),0);
       if (options.some(e=>e.weight<=0) || !Number.isSafeInteger(total)) throw Error('抽選の重みを確認してください');
-      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-      let cursor = seed / 4294967296 * total;
-      options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
+      if(!enumerate){
+        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+        let cursor = seed / 4294967296 * total;
+        options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
+      }
     }
-    return {current, vars, seed, options};
+    return {current, vars, seed, options, moods, changes};
   }
 
   function interpolate(text,vars) {
@@ -430,12 +694,14 @@ const Plot = (() => {
 
   // Generate one reproducible path. Reader decisions are drawn uniformly.
   // Chance nodes have their own weights. Stop infinite loops without freezing the editor.
-  function generate(chapter,init,seed,limit=200) {
+  function generate(chapter,init,seed,limit=200,people=[]) {
+    let before;
     let id=chapter.nodes[0].id, vars=apply(init);
     const frames=[];
     let choiceSeed=seed;
     for(let i=0;i<limit;i++){
-      const frame=enter(chapter,id,vars,seed);
+      const frame=enter(chapter,id,vars,seed,{people,before});
+      before=frame.moods;
       frames.push(frame);
       vars=frame.vars;seed=frame.seed;
       if(frame.current.kind==='結末')return {frames,error:''};
@@ -451,12 +717,51 @@ const Plot = (() => {
     return {frames,error:limit+' 場面に達したため停止しました。繰り返しの条件を確認してください'};
   }
 
+  // Compare paths within a chapter. A preview may explore each eligible lottery exit,
+  // but conditions must still pick their first match. Do not merge visits by node ID.
+  function pathsTo(chapter,id,init='',people=[]){
+    const routes=[], errors=new Set();
+    const incoming=new Map(chapter.nodes.map(n=>[n.id,[]]));
+    for(const n of chapter.nodes)for(const exit of n.exits)incoming.get(exit.to)?.push(n.id);
+    const leadsHere=new Set([id]);
+    for(const dest of leadsHere)for(const from of incoming.get(dest)||[])leadsHere.add(from);
+    const pending=[{id:chapter.nodes[0].id,state:apply(init),prev:null}];
+    let truncated=false, steps=0;
+    while(pending.length && steps++<600 && routes.length<8) {
+      const at=pending.pop();
+      let visits=0;
+      for(let p=at.prev;p;p=p.prev)if(p.frame.current.id===at.id)visits++;
+      if(visits>=3){truncated=true;continue;}
+      let frame;
+      try { frame=enter(chapter,at.id,at.state,0,{people,before:at.prev?.frame.moods,enumerate:true}); }
+      catch(e){ errors.add(e.message); continue; }
+      const link={frame,prev:at.prev};
+      if(at.id===id){
+        const path=[];
+        for(let p=link;p;p=p.prev)path.push(p.frame);
+        routes.push(path.reverse());
+      }
+      for(let i=frame.options.length-1;i>=0;i--){
+        if(!leadsHere.has(frame.options[i].to))continue;
+        if(pending.length>=600){truncated=true;break;}
+        pending.push({id:frame.options[i].to,state:frame.vars,prev:link});
+      }
+    }
+    return {routes,truncated:truncated||!!pending.length,errors:[...errors]};
+  }
+
   function inspect(chapter) {
     const issues = [];
     const index = new Map(chapter.nodes.map(n=>[n.id,n]));
-    const complain = (n,text,warning=false) => issues.push({id:n.id,text,warning});
+    const complain = (n,text,warning=false,tab='logic') => issues.push({id:n.id,text,warning,tab});
     for (const n of chapter.nodes) {
       if (!n.title.trim()) complain(n,'タイトルが空です',true);
+      if(n.incident){
+        const active=emotion.cast(n);
+        if(!active.length)complain(n,'事象を経験する登場人物が未設定です',true,'feeling');
+        for(const v of n.incident.views)if(!active.includes(v.name))
+          complain(n,v.name+' の視点は登場人物から外れているため反映されません',true,'feeling');
+      }
       try { apply(n.effects); } catch(e) { complain(n,e.message); }
       if (n.kind==='結末' && n.exits.length) complain(n,'結末に接続があります。進める場合は種類を変更してください');
       if (n.kind!=='結末' && !n.exits.length) complain(n,'接続先がありません。ここで終える場合は「結末」に変更できます',true);
@@ -542,6 +847,7 @@ const Plot = (() => {
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
       if (n.cast) out.push('@人物 '+n.cast);
+      out.push(...emotion.write(n.incident,escapeField));
       if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
       if (n.effects) out.push(...lines(n.effects).map(l=>'! '+l));
       for (const e of n.exits) {
@@ -587,8 +893,9 @@ const Plot = (() => {
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
       else if (l.startsWith('@場所 ')) n.place=l.slice(4);
       else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
+      else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@事象・@視点・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -609,6 +916,7 @@ const Plot = (() => {
     const single = s=>string(s) && !/[\r\n]/.test(s);
     if (!p || p.format!=='PlotNote/1' || !single(p.name) || !string(p.init) || !Array.isArray(p.chapters) ||
         !p.chapters.length || !Array.isArray(p.notes)) reject();
+    if(p.characters!==undefined && !emotion.validPeople(p.characters))reject();
     for (const ch of p.chapters) {
       if (!ch || !single(ch.title) || !Array.isArray(ch.nodes) || !ch.nodes.length) reject();
       const ids=new Set();
@@ -616,6 +924,7 @@ const Plot = (() => {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(n.incident!==undefined && !emotion.validEvent(n.incident))reject();
         ids.add(n.id);
         for (const e of n.exits) if (!e || ![e.to,e.label,e.when,e.weight].every(single) ||
           (e.to && !idPattern.test(e.to))) reject();
@@ -625,7 +934,7 @@ const Plot = (() => {
     return p;
   }
 
-  return {kinds, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
+  return {kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
 })();
 if (typeof module!=='undefined') module.exports=Plot;
 
@@ -636,10 +945,18 @@ function example() {
   return {
     format:'PlotNote/1', name:'湯けむり団地',
     init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
+    characters:[
+      {name:'澪',traits:[55,40,92,70,90,55],initial:[0,0,0,0,0,0,0,0]},
+      {name:'管理人',traits:[68,27,78,45,86,78],initial:[0,0,0,0,0,0,0,0]},
+      {name:'巨人',traits:[25,92,30,42,28,67],initial:[0,0,0,0,0,0,0,0]},
+      {name:'史郎',traits:[45,55,86,66,94,40],initial:[0,0,0,0,0,0,0,0]}
+    ],
     chapters:[
       chapter('澪からの電話', `:: n1 会話 赴任初日の朝
 @場所 ２号棟・管理人室
 @人物 管理人、澪
+@事象 女湯の断湯を伝える | 5,15,0,30,0,0,0,0,20
+@視点 澪 | 知る | 10,30,0,65,0,0,0,25,55
 机の上で電話が鳴っている。
 管理人「はい、ひなた団地の管理人室です」
 澪「大家の三浦です。初日からごめんなさい。今、ひなた湯まで来てもらえますか？」
@@ -652,6 +969,7 @@ function example() {
 :: n2 会話 暖簾の前で
 @場所 ひなた湯・玄関
 @人物 澪、管理人
+@事象 面接のことを笑い合う | 0,0,0,0,25,30,0,0,38
 澪「おはようございます。大家さんなら、もう来てますよ」
 管理人「……面接のときのこと、まだ覚えてるんですか」
 澪「だって、私に『大家さん、まだですか』って聞くんだもの」
@@ -662,6 +980,7 @@ function example() {
 :: n3 行動 湯口を調べる
 @場所 ひなた湯・男湯
 @人物 管理人、澪
+@事象 男湯も止まっていた | 15,30,0,55,0,0,0,0,43
 空の湯船を回って奥の湯口をのぞく。一滴も出ていない。
 仕切りの向こうで、コン、コン。
 澪「管理人さーん。そっちはどうですか？」
@@ -672,6 +991,7 @@ function example() {
 :: n4 結末 分かれ目の手前
 @場所 ひなた湯・玄関
 @人物 澪、管理人
+@事象 水路の調査を決める | 0,15,0,0,12,45,20,0,45
 澪「両方が止まったなら、二つに分かれる手前ね。裏山の水路を見に行きましょう」
 澪は携帯電話を取り出した。
 澪「もしもし、あなた？　帰りに裏山に寄ってくれる？　うん。あのときと同じ音」
@@ -686,6 +1006,7 @@ function example() {
 :: n2 抽選 橋の上の警備機
 @場所 渓流・木橋
 @人物 管理人
+@事象 警備機に見つかりそうになる | 65,20,0,0,0,0,0,0,45
 警備機の赤い光が橋の上を往復している。
 -> n4 | 気づかれた |  | 1
 -> n5 | 通り抜けた |  | 3
@@ -694,6 +1015,7 @@ function example() {
 :: n3 行動 道具箱の中身
 @場所 渓流・吊り橋
 @人物 管理人
+@事象 革手袋を手に入れる | 0,0,0,0,10,70,0,0,0
 作業用の革手袋を見つけた。拳を握ると、厚い革がきしんだ。
 ! 革手袋 = 1
 ! 攻撃力 += 4
@@ -702,6 +1024,8 @@ function example() {
 :: n4 行動 警備機を振り切る
 @場所 渓流・木橋
 @人物 澪、管理人
+@事象 警備機が欄干に突っ込む | 5,10,0,0,93,65,0,0,50
+@視点 管理人 | 知る | 10,10,0,0,93,65,85,0,50
 澪「管理人さん、伏せて！」
 頭の上を警備機がすり抜け、橋の欄干に突っ込んだ。
 ! 追跡回数 += 1
@@ -710,11 +1034,14 @@ function example() {
 :: n5 結末 塞がれた水路
 @場所 裏山・石段
 @人物 澪、管理人
+@事象 塞がれた水路を発見 | 18,30,20,45,0,40,0,0,40
 石段の上から、湯があふれている。
 澪「下の団地に湯を送る水路、あの円盤が塞いでる」`),
       chapter('露天風呂の巨人', `:: n1 会話 湯船を占領する巨人
 @場所 裏山・露天風呂
 @人物 澪、管理人、巨人
+@事象 巨人の傷がふさがる | 62,65,52,25,0,0,0,0,60
+@視点 巨人 | 知る | 0,0,0,0,78,80,0,0,0
 澪「栓は、あの人のお尻の下！」
 湯に浸かった途端、巨人の傷がふさがった。
 澪「大掃除のときはいつも私が抜く栓なの。ちょっと立たせてもらえません？」
@@ -731,7 +1058,10 @@ function example() {
 
 :: n3 行動 対岸から挑発する
 @場所 露天風呂・西岸
-@人物 管理人、巨人
+@人物 管理人、巨人、澪
+@事象 拳が管理人に向く | 100,15,68,0,0,0,0,0,50
+@視点 澪 | 知る | 20,98,40,0,0,0,0,18,72
+@視点 巨人 | 知る | 5,0,100,0,0,0,0,0,0
 管理人は旗を大きく振った。
 巨人が拳を振り上げ、湯船の底を蹴る。
 ! 西岸 = 1
@@ -739,7 +1069,10 @@ function example() {
 
 :: n4 行動 円盤を押す
 @場所 露天風呂・東岸
-@人物 管理人、巨人
+@人物 管理人、巨人、澪
+@事象 円盤を傾けて巨人を誘う | 12,10,0,0,45,95,0,0,50
+@視点 澪 | 知る | 12,15,0,0,35,80,30,0,72
+@視点 巨人 | 知る | 70,0,40,65,0,0,0,0,0
 水路を塞ぐ円盤が傾いた。
 巨人は慌てて立ち上がり、両手を伸ばした。
 ! 西岸 = 0
@@ -748,6 +1081,8 @@ function example() {
 :: n5 結末 澪が栓を抜く
 @場所 裏山・露天風呂
 @人物 澪、管理人、巨人
+@事象 湯が引き巨人が倒れる | 0,15,0,0,86,90,48,0,72
+@視点 巨人 | 知る | 89,0,25,95,0,0,0,0,0
 澪「今だっ！」
 鎖が鳴り、湯が渦を巻いて引いていく。
 管理人が打ち込んだ拳の跡は、もう消えなかった。
@@ -757,6 +1092,9 @@ function example() {
       chapter('二度目の「かばう」', `:: n1 行動 水路から伸びる腕
 @場所 裏山・水路
 @人物 巨人、澪、管理人
+@事象 右腕が澪を狙う | 24,100,55,0,0,0,0,0,80
+@視点 澪 | 知らない
+@視点 巨人 | 知る | 64,90,0,70,0,0,0,85,20
 石畳に転がった巨人がしぼんでいく。その脇で、水路に浸かった右腕だけが、元の太さに戻った。
 澪が小さくなった巨人を抱き上げる。右腕が澪の背後で拳を握った。
 ! 合体 = 0
@@ -765,6 +1103,8 @@ function example() {
 :: n2 条件 同じ場所で、同じ一撃
 @場所 裏山・水路
 @人物 管理人、澪
+@事象 右腕の前に立つ | 95,55,34,0,0,0,0,0,75
+@視点 澪 | 知る | 60,90,0,0,0,0,68,20,75
 澪と右腕の間に飛び込む。
 -> n4 | 受け止める | 合体 == 1
 -> n3 | 直撃
@@ -773,6 +1113,9 @@ function example() {
 :: n3 会話 史郎の申し出
 @場所 裏山・水路
 @人物 史郎、管理人、澪
+@事象 管理人が致命傷を負う | 24,100,12,35,15,0,95,40,85
+@視点 管理人 | 知る | 100,35,0,80,0,0,10,0,85
+@視点 史郎 | 知る | 18,98,0,30,0,0,0,22,85
 澪「管理人さん！　胸が……。あっ、あなた！」
 史郎「澪、そこをどいて。管理人さん、あなたの心臓がもうすぐ止まる。私と合体させてもらってもいいですか」
 管理人「……お願いします」
@@ -783,6 +1126,8 @@ function example() {
 :: n4 結末 片手で止めた
 @場所 裏山・水路
 @人物 管理人、史郎、澪
+@事象 合体後の一撃を止める | 0,5,0,0,100,80,80,0,90
+@視点 史郎 | 知る | 0,5,0,0,95,100,0,0,85
 管理人「……僕、今、片手で止めました？」
 胸の中の声「ええ。私はあなたの心臓を両手で動かしていますから」
 澪「腕が……ほら、こんなに小さく。私、この子を運ぶから、腕も拾ってきて」
@@ -790,6 +1135,8 @@ function example() {
       chapter('源泉小屋の湯治', `:: n1 会話 返したいもの
 @場所 源泉小屋
 @人物 巨人、澪、管理人
+@事象 右腕を返すと申し出る | 28,45,0,0,28,20,0,0,60
+@視点 巨人 | 知る | 20,70,0,65,12,0,85,100,66
 澪は湯に浸かった巨人の肩を支えた。管理人の手には、しぼんだ右腕がある。
 巨人「よせ。その手で、おれはそいつの胸を突いた。おまえも襲ったんだぞ」
 澪「うん。怖かった。……もう、やめてね」
@@ -798,6 +1145,7 @@ function example() {
 :: n2 行動 指を一本ずつ
 @場所 源泉小屋
 @人物 管理人、澪
+@事象 五本の指が動く | 0,0,0,0,74,100,25,0,60
 管理人「澪さん、腕、滑りますよ。僕が押さえます」
 管理人「小指、薬指、中指、人さし指……」
 澪「……親指。五本とも動くね。私の指、握ってる。……あら。痛いの？」
@@ -807,12 +1155,15 @@ function example() {
 :: n3 結末 この手で守る
 @場所 源泉小屋
 @人物 巨人、澪、管理人
+@事象 今度は守ると約束する | 0,0,0,0,65,85,90,0,80
+@視点 巨人 | 知る | 0,0,0,0,84,90,100,60,82
 巨人「……おれも、連れてってくれ。今度は、この手でおまえたちを守るから」
 ! 巨人加入 = 1
 @メモ あの右腕を治してやった二人に、同じ手で何を返せるか。`),
       chapter('ひなた湯へ帰る', `:: n1 会話 男湯にいたもの
 @場所 ひなた湯・男湯
 @人物 管理人、澪
+@事象 湯船からタコが現れる | 35,30,30,0,20,35,0,0,55
 管理人「お湯は戻ったんですけど……湯船にでっかいタコが。あれも、ご親戚で？」
 -> n2
 
@@ -824,11 +1175,13 @@ function example() {
 
 :: n3 結末 声が重なる
 @人物 巨人、史郎、管理人
+@事象 二人が同時に返事をする | 0,0,0,0,35,36,10,0,85
 史郎と巨人「違います」
 管理人「……胸の中と肩の上から、一緒に返事が来た」
 
 :: n4 結末 胸の中の声
 @人物 史郎、管理人
+@事象 史郎の声が返る | 0,0,0,0,24,12,0,0,75
 史郎「違います」
 管理人「……聞く相手を間違えました」`)
     ],
@@ -842,6 +1195,7 @@ function example() {
 
 'use strict';
 const paths = {
+  pulse:'M2 12h5l3-8 4 16 3-8h5',
   graph:'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4m-6 4v-4h12v4',
   list:'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
   note:'M5 3h14a2 2 0 0 1 2 2v10l-6 6H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2M15 21v-6h6M7 8h9M7 12h5',
@@ -1239,7 +1593,7 @@ function renderGraph(){
     '<div class="controls"><div class="island">'+btn('zoomOut','minus','','縮小')+
     '<button data-do="resetZoom" id="zoom" title="100% に戻す"></button>'+btn('zoomIn','plus','','拡大')+
     '<i></i>'+btn('fit','target','','全体を表示')+btn('layout','layout','','自動整列')+'</div>'+
-    '<div class="spacer"></div><button id="issues" class="island" data-do="diagnose"></button></div>';
+    '<div class="spacer"></div>'+btn('compareMoods','pulse','経路別の感情','選択ノードに至る経路別の感情','island compareBtn')+'<button id="issues" class="island" data-do="diagnose"></button></div>';
   drawNodes();drawLinks();issueCount();
   if(!camera)fit(true);
   else paint();
@@ -1259,7 +1613,7 @@ function drawNodes(){
     return '<div class="card '+kindClass(n.kind)+(n.id===s.id?' selected':'')+'" data-node="'+n.id+
       '" style="left:'+n.x+'px;top:'+n.y+'px" tabindex="0" role="button" aria-label="'+num(i)+' '+esc(shortTitle(n))+'">'+
       '<div class="meta"><b>'+icon(kindIcon(n.kind),15)+esc(n.kind)+'</b>'+(i===0?'<span class="start">'+icon('play',10)+'開始</span>':'')+
-      '<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
+      (n.incident?'<span class="eventMark" title="'+esc(n.incident.title||'事象あり')+'">'+icon('pulse',16)+'</span>':'')+'<small>#'+num(i)+'</small></div><div class="line"><div><strong>'+esc(shortTitle(n))+'</strong>'+
       '<p>'+esc(body)+'</p></div>'+actor+'</div>'+
       (i?'<i class="port in"></i>':'')+
       (n.kind==='結末'?'':'<button class="port out" data-connect="'+n.id+'" title="他のノードへドラッグして接続、クリックで続きのノードを追加" aria-label="続きのノードを追加"></button>')+'</div>';
@@ -1342,7 +1696,7 @@ function zoom(value,px=view.clientWidth/2,py=(view.clientHeight-55)/2) {
   camera.z=z;paint();
 }
 function selectNode(id,open=true){
-  if(s.id!==id)tab='content';
+  if(s.id!==id&&tab!=='feeling')tab='content';
   s.id=id; batch=null;
   if(open)showPanel=true;
   renderPanel();drawNodes();drawLinks();persist();reveal(selected());
@@ -1433,12 +1787,12 @@ view.addEventListener('wheel',e=>{
 },{passive:false});
 view.addEventListener('keydown',e=>{
   if(e.target.dataset.node&&['Enter',' '].includes(e.key)){
-    e.preventDefault();selectNode(e.target.dataset.node);$('[data-field=title]').focus();
+    e.preventDefault();selectNode(e.target.dataset.node);$('[data-field=title]')?.focus();
   }
 });
 
 'use strict';
-const names=n=>n.cast.split(/[、,，／/\s]+/).filter(Boolean);
+const names=Affect.cast;
 function faces(){
   const el=$('#faces');
   if(el)el.innerHTML=names(selected()).slice(0,5).map(name=>face(name)).join('');
@@ -1456,7 +1810,7 @@ function renderPanel(){
   };
   let html='<div class="panelTop"><strong>ノード編集</strong><small>#'+num(i)+'</small><div class="spacer"></div>'+
     btn('nodeMenu','more','','ノードの操作')+btn('hidePanel','close','','編集欄を閉じる')+'</div>'+
-    '<div class="tabs">'+[['content','内容'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
+    '<div class="tabs">'+[['content','内容'],['feeling','感情'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
       btn('tab','',name,name,tab===k?'on':'','data-tab="'+k+'"')).join('')+'</div><div class="panelBody">';
   if(tab==='content'){
     html+='<div class="row topFields"><label class="field"><span>種類</span><div class="kind '+kindClass(n.kind)+'">'+
@@ -1466,6 +1820,8 @@ function renderPanel(){
       field('title','タイトル',n.title,'場面のタイトル')+
       '<label class="field"><span>登場人物</span><div class="cast"><div id="faces"></div><input data-field="cast" placeholder="名前を読点で区切る" value="'+esc(n.cast)+'"></div></label>'+
       field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"');
+  }else if(tab==='feeling'){
+    html+=incidentEditor(n);
   }else if(logic){
     html+='<div class="row logic">'+icon('sliders')+'<strong>'+esc(shortTitle(n))+'</strong></div>'+
       '<p class="hint">'+info[n.kind]+'</p>'+field('effects','この場面に入ったとき',n.effects,'例　鍵 = 1\n　　信頼 += 1',true,'class="code"')+
@@ -1476,10 +1832,14 @@ function renderPanel(){
       btn('castMemo','plus','人物別の記入欄を追加','登場人物ごとに情報・感情・目的の欄を末尾に追加','outline')+
       btn('copyMemo','note','メモ帳にコピー');
   }
-  if(tab!=='memo') {
+  if(tab==='content'||logic) {
     html+='<div class="exitHead row"><strong>'+(logic?'分岐の設定':'接続先')+'</strong><small>'+n.exits.length+'</small><div class="spacer"></div>'+
       (n.kind!=='結末'?btn('addExit','plus','接続を追加','接続を追加','accent'):'')+'</div>';
     if(!n.exits.length)html+='<p class="hint">'+(n.kind==='結末'?'ここでシナリオが終了します。':'接続先を追加するか、種類を「結末」に変更します。')+'</p>';
+    if(logic&&n.exits.length&&names(n).length){
+      const variable=Affect.variable(names(n)[0],'恐怖');
+      html+='<small class="hint">感情でも分岐できます。例　'+esc(variable)+' &gt;= 50</small>';
+    }
     for(const [j,e] of n.exits.entries()) {
       const data=' data-i="'+j+'"', dest=nodes.find(a=>a.id===e.to);
       html+='<div class="exit">'+
@@ -1497,7 +1857,7 @@ function renderPanel(){
     }
     if(n.kind!=='結末')html+=btn('continue','plus','続きのノードを作成','新しいノードを作り、ここから接続','continue');
   }
-  panel.innerHTML=html+'</div>';faces();
+  panel.innerHTML=html+'</div>';faces();updatePreview();
   if(panel.dataset.current===s.ci+':'+s.id+tab) $('.panelBody').scrollTop=oldScroll;
   panel.dataset.current=s.ci+':'+s.id+tab;
 }
@@ -1549,7 +1909,7 @@ function results(term){
       esc(body.slice(Math.max(0,pos-15),Math.max(0,pos)+50))+'</p></div></button>';
   }
   s.p.chapters.forEach((a,i)=>a.nodes.forEach(n=>hit(a.title+'　/　'+shortTitle(n),
-    [n.place,n.cast,n.body,n.memo,n.effects,...n.exits.map(e=>e.label+' '+e.when)].join(' '),kindIcon(n.kind),'data-i="'+i+'" data-id="'+n.id+'"')));
+    [n.place,n.cast,n.incident?.title,n.body,n.memo,n.effects,...n.exits.map(e=>e.label+' '+e.when)].join(' '),kindIcon(n.kind),'data-i="'+i+'" data-id="'+n.id+'"')));
   s.p.notes.forEach((a,i)=>hit(shortTitle(a),a.body,'note','data-i="'+i+'"'));
   $('#results').innerHTML=html||'<p class="hint">該当する場面やメモがありません。</p>';
 }
@@ -1558,7 +1918,7 @@ function diagnose(){
   let text='';
   try{Plot.apply(s.p.init);}catch(e){text=btn('init','alert',e.message);}
   dialog('シナリオの検査',text+(!issues.length&&!text?'<p class="ok">'+icon('circle')+' 接続と記法に問題はありません。</p>':'')+
-    issues.map(a=>btn('fix',a.warning?'alert':'close',shortTitle(chapter().nodes.find(n=>n.id===a.id))+'　'+a.text,a.text,'menuItem '+(a.warning?'warning':'danger'),'data-id="'+a.id+'"')).join('')+
+    issues.map(a=>btn('fix',a.warning?'alert':'close',shortTitle(chapter().nodes.find(n=>n.id===a.id))+'　'+a.text,a.text,'menuItem '+(a.warning?'warning':'danger'),'data-id="'+a.id+'" data-issue-tab="'+a.tab+'"')).join('')+
     '<p class="hint">開始からの経路、行き先、条件式と代入の記法を確認します。条件の組合せによる行き止まりは試し読みで確かめてください。</p>');
 }
 function syntax(){
@@ -1577,6 +1937,11 @@ function syntax(){
 
 :: n3 結末 対岸
 石段が見える。</pre>
+<h3>人物ごとの感情</h3><pre>@人物 澪、管理人
+@事象 右腕が澪を狙う | 20,100,55,0,0,0,0,0,80
+@視点 澪 | 知らない
+@視点 管理人 | 知る | 24,100,55,0,0,0,0,0,80</pre>
+<p>事象の数値は自分の危険、他者の危険、理不尽さ、喪失、危険の解消、目標の達成、受けた助け、自分の落ち度、相手との親しさの順に 0〜100。視点を省略した登場人物は共通の数値を使います。感情は代入の後、分岐の前に更新します。例　感情_管理人_心配 &gt;= 50</p>
 <h3>接続の書式</h3><pre>-&gt; 行き先ID | 表示名 | 条件 | 重み</pre>
 <p>末尾は省略できます。表示名で | を使うときは \\| と書きます。行頭の ::、@、!、-&gt;、\\ を本文に使う場合は前に \\ を付けます。</p>
 <h3>場面の種類</h3>
@@ -1596,6 +1961,8 @@ function help(){
 <h3>つなぐ</h3><p>カードを選んで内容を編集します。下の丸から次のカードへドラッグして接続。丸をクリックすると続きの場面ができます。「接続を追加」で一覧からも選べます。ノード編集の … から開始点を変更できます。</p>
 <p>空白をドラッグして移動、ホイールで拡大縮小。左下の枠は全体表示、四角４つは自動整列です。</p>
 <h3>手順を書く・試す</h3><p>「手順」で直接書いた変更は、反映または表示切替で図に戻ります。条件・処理タブで変数を設定し、「試し読み」で結果を確認します。「経路生成」で選択と抽選を自動で進めた１本の原稿を出力できます。作者メモは試し読みや生成原稿には出ません。</p>
+<h3>人物の感情を動かす</h3><p>上の「登場人物」で性格と感情の初期値を登録します。カードの「感情」で登場人物を指定し、事象を選びます。共通の数値を使うか、人物別に数値を変えるか、まだ知らない人を指定できます。事象がない場面では感情を保持します。</p>
+<p>「経路別の感情」で今の話の先頭からの推移を比較できます。試し読みでは実際に選んだ道だけが「感情の履歴」に残ります。条件には 感情_澪_恐怖 &gt;= 60 のように書けます。値は創作用の目安です。</p>
 <h3>保存と復元</h3><p>自動保存先はこのブラウザの１プロジェクト分です。別の端末に移すとき、プロジェクトを替えるときは「ファイル」から JSON を保存してください。Ctrl + S で JSON 保存、Ctrl + K で全文検索。</p>
 <p class="hint">収録例は『湯けむり団地』澪編のゲーム版を再構成したものです。橋の抽選、数値条件、巨人が同行しない場合の台詞は編集用の例です。</p>`+
   btn('syntax','list','手順の書き方','手順の書き方','outline'),'wide');
@@ -1610,7 +1977,8 @@ function startReading(all=false,seed=1234){
 }
 function step(i,id,vars,seed){
   try{
-    const state=Plot.enter(s.p.chapters[i],id,vars,seed);
+    const state=Plot.enter(s.p.chapters[i],id,vars,seed,
+      {people:profiles(),before:reader.stack.at(-1)?.moods});
     reader.stack.push({...state,i});readView();
   }catch(e){
     if(reader.stack.length) {
@@ -1621,7 +1989,7 @@ function step(i,id,vars,seed){
 function readView(){
   const {i,current:n,vars,options}=reader.stack.at(-1);
   const ended=n.kind==='結末',more=!!s.p.chapters[i+1];
-  const entries=Object.entries(vars);
+  const entries=Object.entries(vars).filter(([name])=>!name.startsWith('感情_'));
   const variables=entries.map(([k,v])=>'<span>'+esc(k)+' = '+v+'</span>').join('');
   const buttons=options.map((e,j)=>{
     const auto=['条件','抽選'].includes(n.kind);
@@ -1633,6 +2001,7 @@ function readView(){
     (reader.details?'<div class="runDebug"><div>'+(variables||'変数なし')+'</div><div class="row">抽選シード<input type="number" id="seed" aria-label="抽選シード" value="'+reader.seed+'">'+btn('seed','restart','再開','指定したシードで最初から')+'</div></div>':'')+
     '<div class="reading"><small>'+esc(s.p.chapters[i].title)+(n.place?'　/　'+esc(n.place):'')+'</small>'+
     '<h2>'+esc(shortTitle(n))+'</h2><div class="prose">'+esc(Plot.interpolate(n.body,vars))+'</div></div>'+
+    moodBadge(reader.stack.at(-1))+
     '<div id="readerError" class="warning"></div>'+buttons+
     (!options.length&&ended?'<p class="endText">このシナリオはここまでです</p>'+(more?btn('nextChapter','arrow','続けて読む　'+s.p.chapters[i+1].title,'次のシナリオへ','choice'):''):
       !options.length?'<p class="warning">進める接続がありません。接続先と条件を確認してください。</p>':'')+
@@ -1647,13 +2016,13 @@ function generateRun(seed,tryOther=false) {
   const ch=s.p.chapters[i];
   seed=seed>>>0;
   try{
-    let result=Plot.generate(ch,s.p.init,seed);
+    let result=Plot.generate(ch,s.p.init,seed,200,profiles());
     const ids=r=>r.frames.map(f=>f.current.id).join('/');
     const previous=generated?.route;
     if(tryOther && !result.error && previous===ids(result)) {
       for(let j=1;j<=20;j++) {
         const candidate=(seed+Math.imul(j,314159))>>>0;
-        const test=Plot.generate(ch,s.p.init,candidate);
+        const test=Plot.generate(ch,s.p.init,candidate,200,profiles());
         if(ids(test)!==previous){result=test;seed=candidate;break;}
       }
     }
@@ -1662,18 +2031,354 @@ function generateRun(seed,tryOther=false) {
       const choice=options.length>1&&taken?.label?'\n▶ '+taken.label:'';
       return Plot.interpolate(n.body,vars)+choice;
     }).join('\n\n');
-    generated={text,seed,title:ch.title,route:ids(result)};
+    generated={text,seed,frames,title:ch.title,route:ids(result)};
     const route=frames.map(f=>esc(shortTitle(f.current))).join(' → ');
     dialog('経路生成　'+ch.title,
       '<p class="hint">この話の先頭から初期値で開始。選択肢は等確率、抽選は重みに従います。同じシードで同じ経路を再現できます。</p>'+
       '<div class="row runTools">シード<input id="rollSeed" type="number" aria-label="生成シード" value="'+seed+'">'+
       btn('rerun','restart','生成')+btn('shuffle','dice','別の経路を試す','シードを変えて生成','outline')+'</div>'+
-      '<div class="route">'+route+'</div>'+(error?'<p class="warning">'+esc(error)+'</p>':
+      '<div class="route">'+route+'</div>'+btn('generatedTimeline','pulse','感情の履歴')+(error?'<p class="warning">'+esc(error)+'</p>':
         tryOther&&previous===generated.route?'<p class="hint">今回試したシードでは経路が変わりませんでした。</p>':'')+
       '<div class="prose">'+esc(text)+'</div><div class="row end">'+btn('returnRead','left','試し読みに戻る')+
       '<div class="spacer"></div>'+btn('saveRun','download','本文を保存','生成した本文を TXT で保存','primary')+'</div>','reader generated');
   }catch(e){
     dialog('経路を生成できません','<p>'+esc(e.message)+'</p>'+btn('returnRead','left','試し読みに戻る'));
+  }
+}
+
+'use strict';
+// Character settings are shared across a project. Incidents and perceptions belong to nodes.
+const personalityExamples=[
+  ['標準',[50,50,50,50,50,50]],['慎重で警戒心が強い',[95,8,55,18,65,80]],
+  ['理不尽に強く反発する',[18,95,55,60,36,35]],['周囲を気遣う',[50,35,100,45,98,72]],
+  ['楽観的で切り替えが早い',[15,25,54,98,46,8]]
+];
+const incidentExamples=[
+  ['突然襲われる',[95,10,85,0,0,0,0,0,0]],
+  ['仲間が自分をかばって倒れる',[24,100,12,35,15,0,95,40,85]],
+  ['仲間が助かる',[0,5,0,0,100,80,80,0,90]],
+  ['目標を達成する',[0,0,0,0,25,100,0,0,0]],
+  ['信じていた相手に裏切られる',[15,0,100,80,0,0,0,0,100]],
+  ['大事な約束を破ってしまう',[0,30,0,48,0,0,0,100,85]],
+  ['何事もなく時間が過ぎる',[0,0,0,0,0,0,0,0,0]]
+];
+const emotionColors=['#7654da','#d95a57','#c47b10','#5279cb','#248c83','#62973b','#3285ad','#a36fb3'];
+const profiles=()=>s.p.characters||[];
+const viewFor=(incident,name)=>incident?.views.find(v=>v.name===name);
+const moodName=(name)=>face(name)||'<i class="actorInitial">'+esc(Array.from(name)[0])+'</i>';
+const strongest=values=>values.map((v,i)=>({i,v:Math.round(v)})).sort((a,b)=>b.v-a.v).filter(a=>a.v>0).slice(0,2);
+function peaks(values){
+  return strongest(values).map(({i,v})=>'<span class="peak" style="--mood:'+emotionColors[i]+'">'+Affect.feelings[i]+' <b>'+v+'</b></span>').join('')||'<small>すべて 0</small>';
+}
+function sliderRows(key,labels,values){
+  return '<div class="sliders '+key+'">'+labels.map((label,i)=>{
+    const attrs=' data-affect="'+key+'" data-i="'+i+'" min="0" max="100" value="'+values[i]+'"';
+    return '<div class="sliderLine"><span>'+label+'</span><input type="range" aria-label="'+label+'"'+attrs+'>'+
+      '<input type="number" aria-label="'+label+'の数値"'+attrs+' inputmode="numeric"></div>';
+  }).join('')+'</div>';
+}
+function examplesMenu(type,label,list){
+  return '<select aria-label="'+label+'" data-mood-menu="'+type+'">'+option('',label,'')+
+    list.map(([name],i)=>option(i,name)).join('')+'</select>';
+}
+
+let profileDraft, profileEdits, watched='', personalActor='', comparedActor='', inspectedVisit=0;
+function openProfiles(name,add=false){
+  const roster=Affect.roster(s.p), n=selected();
+  if(!modal.open || !modal.classList.contains('profileDialog'))profileEdits=new Map();
+  else if(profileDraft.name){
+    const data=profileDraft, join=!!$('#addHere')?.checked;
+    if(join||JSON.stringify(data)!==JSON.stringify(Affect.identity(profiles(),data.name)))
+      profileEdits.set(data.name,{data,join});
+    else profileEdits.delete(data.name);
+  }
+  if(!add&&!roster.length)add=true;
+  if(!add&&!roster.includes(name))name=names(n)[0]||roster[0];
+  profileDraft=add?Affect.person(''):profileEdits.get(name)?.data||structuredClone(Affect.identity(profiles(),name));
+  const p=profileDraft;
+  const picker=add?'<input id="newActor" placeholder="名前を入力" aria-label="新しい人物の名前" maxlength="80">':
+    '<select aria-label="設定する人物" data-mood-menu="profile">'+roster.map(a=>option(a,a,name)).join('')+'</select>';
+  const here=!add && names(n).includes(name);
+  const assign=s.mode==='graph'&&!here?'<label class="assignHere"><input type="checkbox" id="addHere" '+(add||profileEdits.get(name)?.join?'checked':'')+
+    '>「'+esc(shortTitle(n))+'」に登場させる</label>':'';
+  dialog(add?'登場人物を追加':'登場人物の設定',
+    '<div class="row actorPick">'+(add?'':moodName(name))+picker+
+    (add&&roster.length?btn('profiles','left','追加をやめる'):add?'':btn('newActor','plus','新規','新しい人物を追加','outline'))+'</div>'+
+    assign+'<div class="profileForm"><section><h3>性格</h3>'+examplesMenu('traitPreset','性格の例から選ぶ',personalityExamples)+
+    '<div id="traitList">'+sliderRows('traits',Affect.traits,p.traits)+'</div></section>'+
+    '<section><h3>感情の初期値</h3>'+sliderRows('initial',Affect.feelings,p.initial)+'</section></div>'+
+    '<div id="actorError" class="warning" role="alert"></div><div class="actorFooter row"><small>'+
+    (profileEdits.size?'編集中の設定をまとめて保存します。<br>'+esc([...profileEdits.keys()].join('、')):'同じ名前の人物には全話で共通の設定が使われます。')+'</small>'+
+    btn('saveProfile','check',profileEdits.size?'まとめて保存':add?'登録する':'設定を保存','人物の設定を保存','primary')+'</div>','profileDialog');
+  if(add)$('#newActor').focus();
+}
+function saveProfile(){
+  const name=$('#newActor')?$('#newActor').value.trim():profileDraft.name;
+  if(!Affect.validName(name)){
+    $('#actorError').textContent='名前を１人分入力してください。空白・読点・スラッシュは区切り文字です。';return;
+  }
+  if($('#newActor')&&Affect.roster(s.p).includes(name)){
+    $('#actorError').textContent='同名の人物がいます。一覧から選んでください。';return;
+  }
+  record();
+  profileDraft.name=name;
+  profileEdits.set(name,{data:profileDraft,join:!!$('#addHere')?.checked});
+  const people=s.p.characters??=[];
+  for(const [key,{data,join}] of profileEdits){
+    const pos=people.findIndex(a=>a.name===key);
+    if(pos<0)people.push(data);
+    else people[pos]=data;
+    if(join)selected().cast=[...names(selected()),key].join('、');
+  }
+  if(names(selected()).includes(name))watched=name;
+  close();persist();refreshEvent();
+  toast((profileEdits.size>1?profileEdits.size+' 人':name)+' の設定を保存しました');
+}
+function refreshEvent(){
+  if(s.mode==='graph'){renderPanel();drawNodes();issueCount();}
+}
+function participantControls(n){
+  const roster=Affect.roster(s.p), here=names(n);
+  const unused=roster.filter(a=>!here.includes(a));
+  return '<div class="row participantTitle"><strong>この場面の人物</strong><div class="spacer"></div>'+
+    (unused.length?'<select data-mood-menu="join" aria-label="場面に人物を追加">'+option('','＋ 登場', '')+unused.map(a=>option(a,a)).join('')+'</select>':'')+
+    btn('newActor','plus','新規','新しい人物を追加','accent')+'</div>'+
+    (here.length?'<div class="actorChips">'+here.map(name=>{
+      const v=viewFor(n.incident,name);
+      return '<button data-do="watchActor" data-name="'+esc(name)+'" class="'+(watched===name?'current':'')+'">'+moodName(name)+
+        '<span>'+esc(name)+'</span>'+(v?'<small>'+(!v.aware?'知らない':v.values?'個別':'')+'</small>':'')+'</button>';
+    }).join('')+'</div>':'<p class="hint">登場する人物を選んでください。登場しない人は直前の感情を保ちます。</p>');
+}
+function incidentEditor(n){
+  const people=names(n), e=n.incident;
+  if(!people.includes(watched))watched=people[0]||'';
+  const v=viewFor(e,watched);
+  const mode=v?.aware===false?'off':v?.values?'personal':'shared';
+  const menu=examplesMenu('incidentPreset',e?'共通の事象を例から設定':'例から事象を追加',incidentExamples);
+  let html='<div class="incidentBox"><div class="row eventTop"><strong>事象</strong>'+
+    (e?'<small>数値で反応を調整</small>':'')+'<div class="spacer"></div>'+
+    (e?btn('clearIncident','trash','','事象と個別設定を解除'):btn('addIncident','plus','事象を追加','新しい事象を入力','accent'))+'</div>'+
+    (e?'<input id="incidentTitle" aria-label="事象の名前" placeholder="事象の名前（記録用）" value="'+esc(e.title)+'">':'')+menu+
+    participantControls(n);
+  if(watched)html+='<div class="row personMode">'+(e?'<select aria-label="本人の受け取り方" data-mood-menu="view">'+
+    option('shared','共通の事象を使う',mode)+option('personal','個別に設定',mode)+option('off','知らない',mode)+'</select>':'')+
+    btn('profileHere','user','性格',watched+' の性格を設定','outline')+'</div>';
+  html+='<div id="moodPreview"></div>';
+  if(e){
+    // Edit either the shared vector or a copy local to the chosen participant.
+    const individual=mode==='personal';
+    if(mode!=='off'){
+      html+='<div class="scaleLegend"><strong>'+(individual?esc(watched)+' の視点':'共通の数値')+'</strong><small>弱 0 〜 100 強</small></div>'+
+        (individual?examplesMenu('personalPreset',watched+' の数値を例から設定',incidentExamples):'')+
+        sliderRows('eventValues',Affect.events,individual?v.values:e.values)+
+        '<p class="microHint">'+(individual?'この人物にだけ反映します。':'「共通の事象を使う」に設定した全員に反映します。')+' 事象名は計算に使いません。</p>';
+    }else html+='<p class="hint">この場面で '+esc(watched)+' の感情は変化しません。</p>';
+    if(mode!=='shared' && people.every(name=>viewFor(e,name)?.values||viewFor(e,name)?.aware===false))
+      html+='<details><summary>共通の数値を編集</summary>'+sliderRows('sharedValues',Affect.events,e.values)+
+        '<small>現在、共通の事象を使う人物はいません。</small></details>';
+    const unused=e.views.filter(v=>!people.includes(v.name));
+    for(const u of unused)html+=btn('forgetView','close',u.name+' の未使用の視点を削除','未使用の視点を削除','warning','data-name="'+esc(u.name)+'"');
+  }else html+='<p class="hint">事象がない場面では、全員の感情を引き継ぎます。時間の経過だけを表す場合も、事象の例から選べます。</p>';
+  return html+'</div>';
+}
+function previewPaths(){
+  try {return Plot.pathsTo(chapter(),s.id,s.p.init,profiles());}
+  catch(e){return {routes:[],truncated:false,errors:[e.message]};}
+}
+let previewTimer;
+function updatePreview(){
+  clearTimeout(previewTimer);
+  const spot=$('#moodPreview');
+  if(!spot)return;
+  const {routes,errors,truncated}=previewPaths();
+  const path=routes[0], frame=path?.at(-1);
+  const lead=watched&&frame?'<div class="moodPeaks">'+peaks(frame.moods[watched]||Affect.zeros())+'</div>':'';
+  spot.innerHTML='<button data-do="compareMoods" class="previewButton"><span class="row"><b>'+
+    (routes.length?'経路を比較　'+routes.length+(truncated?'＋':'')+'件':'経路を確認')+'</b><span class="spacer"></span>'+icon('right',16)+'</span>'+
+    (lead?'<small>'+esc(watched)+'　'+(routes.length>1?'経路 1 の':'到達時の')+'感情</small>'+lead:'')+'</button>'+
+    (errors.length?'<p class="warning">'+esc(errors[0])+'</p>':'');
+}
+
+function setView(mode){
+  const e=selected().incident;
+  record();
+  let v=viewFor(e,watched);
+  if(mode==='shared')e.views=e.views.filter(x=>x.name!==watched);
+  else{
+    if(!v){v={name:watched,aware:true};e.views.push(v);}
+    v.aware=mode!=='off';
+    if(mode==='personal')v.values??=[...e.values];
+  }
+  refreshEvent();persist();
+}
+function chooseIncident(i){
+  record();
+  const [title,values]=incidentExamples[i]||['',Array(9).fill(0)];
+  const n=selected();
+  n.incident={title,values:[...values],views:n.incident?.views||[]};
+  // Switch to a shared participant if available so choosing an example previews the edited values.
+  watched=names(n).find(a=>!viewFor(n.incident,a))||watched;
+  refreshEvent();persist();
+  if(i<0)$('#incidentTitle')?.focus();
+}
+function handleMoodInput(el){
+  const key=el.dataset.affect, n=selected();
+  if(el.id==='incidentTitle'){
+    record('incident:'+s.ci+':'+s.id);n.incident.title=el.value;
+    const mark=$('.card.selected .eventMark');
+    if(mark)mark.title=el.value||'事象あり';
+    persist();return;
+  }
+  if(!key)return;
+  const row=el.closest('.sliderLine'), i=+el.dataset.i;
+  if(el.value==='')return;
+  const value=Math.min(100,Math.max(0,Math.round(+el.value)));
+  for(const input of $$('input',row))input.value=value;
+  if(key==='eventValues'||key==='sharedValues'){
+    const v=key==='eventValues'?viewFor(n.incident,watched):null;
+    record(['mood',s.ci,s.id,watched,key,i].join(':'));
+    (v?.values||n.incident.values)[i]=value;
+    persist();
+    // Coalesce slider input on long chapters. Opening the comparison always runs immediately.
+    if(chapter().nodes.length>40){
+      clearTimeout(previewTimer);
+      previewTimer=setTimeout(updatePreview,90);
+    }else updatePreview();
+  }else{
+    profileDraft[key][i]=value;
+    if(key==='traits')$('[data-mood-menu=traitPreset]').value='';
+  }
+}
+document.addEventListener('input',e=>handleMoodInput(e.target));
+document.addEventListener('focusout',e=>{
+  if(e.target.dataset.affect&&e.target.value==='')e.target.value=$('input[type=range]',e.target.parentNode).value;
+});
+document.addEventListener('change',e=>{
+  const type=e.target.dataset.moodMenu, value=e.target.value;
+  if(!type||value==='')return;
+  switch(type){
+    case 'profile':openProfiles(value);break;
+    case 'traitPreset':
+      profileDraft.traits=[...personalityExamples[+value][1]];
+      $('#traitList').innerHTML=sliderRows('traits',Affect.traits,profileDraft.traits);break;
+    case 'view':setView(value);break;
+    case 'incidentPreset':chooseIncident(+value);break;
+    case 'personalPreset':
+      record();viewFor(selected().incident,watched).values=[...incidentExamples[+value][1]];
+      refreshEvent();persist();break;
+    case 'join':
+      record();selected().cast=[...names(selected()),value].join('、');watched=value;
+      refreshEvent();persist();break;
+    case 'compareActor':comparedActor=value;compareMoods();break;
+    case 'timeline':personalActor=value;showTimeline();break;
+  }
+});
+
+// All three displays read snapshots produced by Plot.enter, never a cached value on a node.
+function moodBadge(frame){
+  const active=frame.changes.filter(c=>c.aware);
+  const lead=active[0];
+  const fragment=lead?'<span class="badgeName">'+moodName(lead.name)+esc(lead.name)+'</span>'+peaks(lead.next):'<small>直前の感情を維持</small>';
+  return '<button class="moodBadge" data-do="timeline" title="人物ごとの変化と履歴を見る">'+icon('pulse')+fragment+
+    '<span class="spacer"></span><span>感情の履歴</span>'+icon('right',15)+'</button>';
+}
+function labelsForPaths(paths){
+  return [...new Set(paths.flatMap(path=>path.flatMap(f=>names(f.current))))];
+}
+function actorMenu(type,all,name){
+  return '<label class="whoMenu">人物<select data-mood-menu="'+type+'" aria-label="感情を見る人物">'+
+    all.map(a=>option(a,a,name)).join('')+'</select></label>';
+}
+function frameValues(f,name){return f.moods[name]||Affect.zeros();}
+function moodTable(rows,heading){
+  return '<div class="moodTable"><table><thead><tr><th>'+heading+'</th>'+
+    Affect.feelings.map((a,i)=>'<th style="--mood:'+emotionColors[i]+'">'+a+'</th>').join('')+
+    '</tr></thead><tbody>'+rows.map(({label,values,previous,emphasis})=>'<tr class="'+(emphasis?'focusRow':'')+'"><th>'+esc(label)+'</th>'+
+      values.map((v,i)=>{
+        const n=Math.round(v),d=previous?n-Math.round(previous[i]):0;
+        return '<td style="--mood:'+emotionColors[i]+';--amount:'+n+'%"><b>'+n+'</b>'+
+          (d?'<small class="'+(d>0?'increase':'decrease')+'">'+(d>0?'+':'')+d+'</small>':'')+'</td>';
+      }).join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function historyFor(path,name){
+  const initial=Affect.identity(profiles(),name).initial;
+  return moodTable([{label:'初期値',values:initial},...path.map((f,i)=>{
+    const change=f.changes.find(c=>c.name===name);
+    return {label:num(i)+'　'+shortTitle(f.current)+(change&&!change.aware?'（知らない）':''),
+      values:frameValues(f,name),previous:i?frameValues(path[i-1],name):initial,emphasis:i===path.length-1};
+  })],'通過した場面');
+}
+function compareMoods(){
+  const {routes,errors,truncated}=previewPaths();
+  const all=[...new Set([...names(selected()),...labelsForPaths(routes)])];
+  if(!all.includes(comparedActor))comparedActor=all[0]||'';
+  const name=comparedActor;
+  const pathButtons=routes.map((path,i)=>'<button data-do="chooseVisit" data-i="'+i+'" class="routePick '+(i===inspectedVisit?'chosenPath':'')+'">'+
+    '<b>経路 '+(i+1)+'</b><span>'+path.map(f=>esc(shortTitle(f.current))).join(' → ')+'</span></button>').join('');
+  let body='<div class="row compareIntro"><strong>'+esc(shortTitle(selected()))+'</strong><div class="spacer"></div>'+
+    (name?actorMenu('compareActor',all,name):'')+'</div>';
+  if(!routes.length)body+='<p>この話の先頭から到達できる経路が見つかりません。接続と条件を確認してください。</p>';
+  if(!name)body+='<p>「登場人物」で、この場面に登場する人を設定してください。</p>';
+  if(name&&routes.length){
+    const rows=routes.map((path,i)=>({label:'経路 '+(i+1),values:frameValues(path.at(-1),name),emphasis:i===inspectedVisit}));
+    body+='<small>この話の先頭から計算した到達時の強さ（0〜100）</small>'+
+      moodTable(rows,'到達時')+'<div class="pathPicks">'+pathButtons+'</div>'+
+      '<h3>経路 '+(inspectedVisit+1)+' の推移</h3>'+historyFor(routes[inspectedVisit],name)+
+      '<p class="hint">小さい数字は直前の場面からの増減です。別の話から引き継いだ結果は、通しの試し読みで確認できます。</p>';
+  }
+  if(truncated)body='<p class="warning">探索の上限に達しました。最大８経路、同じ場面は１経路３回、合計600場面までの例です。</p>'+body;
+  body+=errors.map(msg=>'<p class="warning">'+esc(msg)+'</p>').join('');
+  dialog('経路別の感情',body,'emotionDialog');
+}
+let timelineOrigin='read';
+function showTimeline(){
+  const path=timelineOrigin==='run'?generated.frames:reader.stack;
+  const frame=path.at(-1);
+  const all=[...new Set([...names(frame.current),...labelsForPaths([path])])];
+  if(!all.includes(personalActor))personalActor=all[0]||'';
+  const name=personalActor;
+  const previous=name?(path.length>1?frameValues(path.at(-2),name):Affect.identity(profiles(),name).initial):[];
+  const values=name?frameValues(frame,name):[];
+  const c=frame.changes.find(a=>a.name===name);
+  const rows=all.map(a=>({label:a,values:frameValues(frame,a),emphasis:a===name}));
+  const bars=values.map((v,i)=>{
+    const old=Math.round(previous[i]), now=Math.round(v);
+    return '<div class="moodBar" style="--mood:'+emotionColors[i]+'"><span>'+Affect.feelings[i]+'</span>'+
+      '<div><i style="width:'+now+'%"></i><em style="left:'+old+'%"></em></div><small>'+old+' → <b>'+now+'</b></small></div>';
+  }).join('');
+  const cue=!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
+  dialog('感情の履歴',
+    '<div class="row">'+btn('leaveTimeline','left',timelineOrigin==='run'?'経路生成に戻る':'試し読みに戻る','直前の画面に戻る','outline')+
+    '<div class="spacer"></div>'+(name?actorMenu('timeline',all,name):'')+'</div>'+
+    (name?'<div><h3>'+esc(shortTitle(frame.current))+'</h3><small>'+esc(frame.current.incident?.title||'事象なし')+'　／　'+cue+'</small></div>'+
+    '<div class="moodBars">'+bars+'</div><h3>人物ごとの現在値</h3>'+moodTable(rows,'人物')+
+    '<h3>'+esc(name)+' の推移</h3>'+historyFor(path,name)+
+    '<small>小さい数字は直前からの増減です。登場しない人と事象を知らない人は前の値を保ちます。</small>':
+    '<p>通過した場面にまだ登場人物がいません。</p>'),'emotionDialog');
+}
+function emotionAction(key,el){
+  switch(key){
+    case 'profiles':openProfiles(names(selected())[0]);break;
+    case 'newActor':openProfiles('',true);break;
+    case 'profileHere':openProfiles(watched);break;
+    case 'saveProfile':saveProfile();break;
+    case 'watchActor':watched=el.dataset.name;renderPanel();break;
+    case 'addIncident':chooseIncident(-1);break;
+    case 'clearIncident':
+      confirmBox('事象を解除','この場面の共通の事象と個別の視点を解除します。人物の性格は残ります。','解除する',()=>{
+        close();record();delete selected().incident;refreshEvent();persist();
+      },true);break;
+    case 'forgetView':{
+      record();const e=selected().incident;e.views=e.views.filter(x=>x.name!==el.dataset.name);refreshEvent();persist();break;
+    }
+    case 'compareMoods':comparedActor=tab==='feeling'?watched:'';inspectedVisit=0;compareMoods();break;
+    case 'chooseVisit':inspectedVisit=+el.dataset.i;compareMoods();break;
+    case 'timeline':case 'generatedTimeline':
+      timelineOrigin=key==='timeline'?'read':'run';showTimeline();break;
+    case 'leaveTimeline':
+      if(timelineOrigin==='run')generateRun(generated.seed);
+      else readView();
+      break;
   }
 }
 
@@ -1758,7 +2463,7 @@ function action(key,el){
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
       break;
-    case 'close':close();break;
+    case 'close':if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
     case 'confirm':onConfirm();break;
     case 'files':fileMenu();break;
     case 'help':help();break;
@@ -1878,7 +2583,7 @@ function action(key,el){
     case 'fit':fit();break;
     case 'layout':record();Plot.layout(nodes);drawNodes();drawLinks();fit();persist();break;
     case 'diagnose':if(s.mode==='script')renderScript();diagnose();break;
-    case 'fix':close();changeMode('graph');selectNode(id);tab='logic';renderPanel();break;
+    case 'fix':close();changeMode('graph');selectNode(id);tab=el.dataset.issueTab||'logic';renderPanel();break;
     case 'play':startReading();break;
     case 'readAll':startReading(true,reader.seed);break;
     case 'restart':startReading(reader.all,reader.seed);break;
@@ -1896,6 +2601,7 @@ function action(key,el){
       break;
     }
     case 'back':if(reader.stack.length>1)reader.stack.pop();readView();break;
+    default:emotionAction(key,el);break;
     case 'editRead':{
       const a=reader.stack.at(-1);close();openChapter(a.i,a.current.id);selectNode(a.current.id);break;
     }
@@ -1913,6 +2619,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(modal.open) {
+    if(e.key==='Escape' && modal.classList.contains('emotionDialog') && $('[data-do=leaveTimeline]')){
+      e.preventDefault();emotionAction('leaveTimeline');return;
+    }
     if(e.key==='Enter'&&e.target.matches('input#answer')){e.preventDefault();onConfirm();}
     return;
   }

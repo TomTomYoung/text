@@ -79,7 +79,7 @@ function action(key,el){
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
       break;
-    case 'close':close();break;
+    case 'close':if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
     case 'confirm':onConfirm();break;
     case 'files':fileMenu();break;
     case 'help':help();break;
@@ -199,7 +199,7 @@ function action(key,el){
     case 'fit':fit();break;
     case 'layout':record();Plot.layout(nodes);drawNodes();drawLinks();fit();persist();break;
     case 'diagnose':if(s.mode==='script')renderScript();diagnose();break;
-    case 'fix':close();changeMode('graph');selectNode(id);tab='logic';renderPanel();break;
+    case 'fix':close();changeMode('graph');selectNode(id);tab=el.dataset.issueTab||'logic';renderPanel();break;
     case 'play':startReading();break;
     case 'readAll':startReading(true,reader.seed);break;
     case 'restart':startReading(reader.all,reader.seed);break;
@@ -217,6 +217,7 @@ function action(key,el){
       break;
     }
     case 'back':if(reader.stack.length>1)reader.stack.pop();readView();break;
+    default:emotionAction(key,el);break;
     case 'editRead':{
       const a=reader.stack.at(-1);close();openChapter(a.i,a.current.id);selectNode(a.current.id);break;
     }
@@ -234,6 +235,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(modal.open) {
+    if(e.key==='Escape' && modal.classList.contains('emotionDialog') && $('[data-do=leaveTimeline]')){
+      e.preventDefault();emotionAction('leaveTimeline');return;
+    }
     if(e.key==='Enter'&&e.target.matches('input#answer')){e.preventDefault();onConfirm();}
     return;
   }
