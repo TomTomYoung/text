@@ -1,7 +1,12 @@
 'use strict';
 // Standalone adaptation of the public onsen prototype. The variables and lottery are editor examples.
 function example() {
-  const chapter = (title, source) => ({title, nodes:Plot.parse(source)});
+  // The original six chapters keep their authored event values and intentional pauses.
+  const chapter = (title, source) => {
+    const nodes=Plot.parse(source);
+    for(const n of nodes)delete n.analysis;
+    return {title,nodes};
+  };
   return {
     format:'PlotNote/1', name:'湯けむり団地',
     init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
@@ -251,4 +256,36 @@ function example() {
       {title:'次のエピソード案',body:'発表会の入場券は二枚。\n\n鈴が誰と誰に座ってほしかったのか。最後の家族写真で、二つの席をどう見せるか。'}
     ]
   };
+}
+
+// A separate example that can be added to a manuscript without replacing it.
+function perceptionExample(){
+  return {title:'湯けむり団地・すれ違い',nodes:Plot.parse(`:: n1 会話 すりガラス越し
+@人物 管理人、澪、巨人、史郎
+巨人が澪を襲った。管理人が澪をかばった。
+すりガラスの向こうで、史郎は管理人が澪を殴ったと思い込んだ。
+-> n2
+
+:: n2 選択 史郎を追う？
+@人物 管理人、澪
+廊下に足音が響いた。
+-> n3 | 呼び止める
+-> n4 | 澪の手当てをする
+
+:: n3 会話 浴場の入口
+@人物 史郎、澪、管理人
+澪が浴場の戸を開けた。
+澪「あなた、違うの。この人の背中を見て」
+史郎は管理人が澪を助けたと知った。
+-> n5
+
+:: n4 行動 救急箱
+@人物 管理人、澪
+管理人は澪の傷を手当てした。
+-> n5
+
+:: n5 結末 同じ玄関で
+@人物 史郎、澪、管理人
+下駄箱の前で、史郎は管理人の顔を見た。
+@メモ 試し読みで史郎の感情を比較。澪の説明を聞いたかで玄関に着いたときの心配が変わる。`)};
 }

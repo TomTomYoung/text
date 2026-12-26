@@ -96,7 +96,7 @@ function participantControls(n){
     (unused.length?'<select data-mood-menu="join" aria-label="場面に人物を追加">'+option('','＋ 登場', '')+unused.map(a=>option(a,a)).join('')+'</select>':'')+
     btn('newActor','plus','新規','新しい人物を追加','accent')+'</div>'+
     (here.length?'<div class="actorChips">'+here.map(name=>{
-      const v=viewFor(n.incident,name);
+      const v=n.analysis?.enabled?null:viewFor(n.incident,name);
       return '<button data-do="watchActor" data-name="'+esc(name)+'" class="'+(watched===name?'current':'')+'">'+moodName(name)+
         '<span>'+esc(name)+'</span>'+(v?'<small>'+(!v.aware?'知らない':v.values?'個別':'')+'</small>':'')+'</button>';
     }).join('')+'</div>':'<p class="hint">登場する人物を選んでください。登場しない人は直前の感情を保ちます。</p>');
@@ -104,6 +104,7 @@ function participantControls(n){
 function incidentEditor(n){
   const people=names(n), e=n.incident;
   if(!people.includes(watched))watched=people[0]||'';
+  if(n.analysis?.enabled)return analysisPanel(n);
   const v=viewFor(e,watched);
   const mode=v?.aware===false?'off':v?.values?'personal':'shared';
   const menu=examplesMenu('incidentPreset',e?'共通の事象を例から設定':'例から事象を追加',incidentExamples);
@@ -256,7 +257,7 @@ function historyFor(path,name){
   const initial=Affect.identity(profiles(),name).initial;
   return moodTable([{label:'初期値',values:initial},...path.map((f,i)=>{
     const change=f.changes.find(c=>c.name===name);
-    return {label:num(i)+'　'+shortTitle(f.current)+(change&&!change.aware?'（知らない）':''),
+    return {label:num(i)+'　'+shortTitle(f.current)+(change&&!change.aware?'（'+(change.reason||'知らない')+'）':''),
       values:frameValues(f,name),previous:i?frameValues(path[i-1],name):initial,emphasis:i===path.length-1};
   })],'通過した場面');
 }
@@ -298,11 +299,12 @@ function showTimeline(){
     return '<div class="moodBar" style="--mood:'+emotionColors[i]+'"><span>'+Affect.feelings[i]+'</span>'+
       '<div><i style="width:'+now+'%"></i><em style="left:'+old+'%"></em></div><small>'+old+' → <b>'+now+'</b></small></div>';
   }).join('');
-  const cue=!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
+  const perceived=frame.reading?.people.find(p=>p.name===name);
+  const cue=perceived?'本文解析・'+perceived.reason:!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
   dialog('感情の履歴',
     '<div class="row">'+btn('leaveTimeline','left',timelineOrigin==='run'?'経路生成に戻る':'試し読みに戻る','直前の画面に戻る','outline')+
     '<div class="spacer"></div>'+(name?actorMenu('timeline',all,name):'')+'</div>'+
-    (name?'<div><h3>'+esc(shortTitle(frame.current))+'</h3><small>'+esc(frame.current.incident?.title||'事象なし')+'　／　'+cue+'</small></div>'+
+    (name?'<div><h3>'+esc(shortTitle(frame.current))+'</h3><small>'+esc(perceived?perceptionText(perceived):frame.reading?'登場なし':frame.current.incident?.title||'事象なし')+'　／　'+cue+'</small></div>'+
     '<div class="moodBars">'+bars+'</div><h3>人物ごとの現在値</h3>'+moodTable(rows,'人物')+
     '<h3>'+esc(name)+' の推移</h3>'+historyFor(path,name)+
     '<small>小さい数字は直前からの増減です。登場しない人と事象を知らない人は前の値を保ちます。</small>':
@@ -310,6 +312,7 @@ function showTimeline(){
 }
 function emotionAction(key,el){
   switch(key){
+    default:analysisAction(key,el);break;
     case 'profiles':openProfiles(names(selected())[0]);break;
     case 'newActor':openProfiles('',true);break;
     case 'profileHere':openProfiles(watched);break;
