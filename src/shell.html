@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PlotNote — シナリオエディタ</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7a4 4 0 0 1 4-4h12a9 9 0 1 1 0 18h-7l-9 8z" fill="#9d87ff"/><path d="M11 22v-6c0-4 3-5 8-5" fill="none" stroke="white" stroke-width="2.3"/><circle cx="11" cy="20" r="2.6" fill="white"/><circle cx="20" cy="11" r="3.2" fill="white"/></svg>PlotNote<button data-do="sidebar" aria-label="一覧を閉じる" title="一覧を閉じる" data-icon="panel"></button></div>
+    <button class="search" data-do="search"><span data-icon="search"></span>検索<kbd>Ctrl K</kbd></button>
+    <nav id="nav"></nav>
+    <canvas id="dusk" width="132" height="129" aria-hidden="true"></canvas>
+    <footer><button data-do="files" data-icon="folder">ファイル</button><button data-do="help" data-icon="help">使い方</button></footer>
+  </aside>
+  <div id="scrim" data-do="sidebar"></div>
+  <main>
+    <header>
+      <button id="showNav" title="一覧を開く" aria-label="一覧を開く" data-do="sidebar" data-icon="panel"></button>
+      <button id="project" data-do="files" title="プロジェクトとファイル"></button>
+      <span class="separator" data-icon="right"></span>
+      <button id="heading" data-do="chapterMenu" title="シナリオの名前・順序・削除"></button>
+      <div class="spacer"></div>
+      <span id="save" role="status"></span>
+      <div id="history"><button data-do="undo" title="元に戻す" aria-label="元に戻す" data-icon="undo"></button><button data-do="redo" title="やり直す" aria-label="やり直す" data-icon="redo"></button></div>
+      <button id="play" class="primary" data-do="play" data-icon="play">試し読み</button>
+    </header>
+    <div id="space">
+      <section id="center">
+        <div id="toolbar"></div>
+        <div id="view"></div>
+      </section>
+      <section id="inspector"></section>
+    </div>
+  </main>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status"></div>
+<input id="upload" type="file" hidden>
+<script>/*JS*/</script>
+</body>
+</html>

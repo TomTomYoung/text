@@ -1,0 +1,8 @@
+// Rebuild the portable HTML without a package install.
+const fs = require('node:fs');
+const read = name => fs.readFileSync('src/'+name,'utf8');
+const js = ['engine','example','icons','art','app','graph','panels','events'].map(n=>read(n+'.js')).join('\n');
+const page = read('shell.html').replace('/*CSS*/',()=>read('style.css')).replace('/*JS*/',()=>js);
+if (process.argv.includes('--check')) {
+  if (fs.readFileSync('index.html','utf8') !== page) throw Error('Run node build.cjs');
+} else fs.writeFileSync('index.html',page);
