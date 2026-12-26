@@ -17,7 +17,7 @@ function renderPanel(){
   };
   let html='<div class="panelTop"><strong>ノード編集</strong><small>#'+num(i)+'</small><div class="spacer"></div>'+
     btn('nodeMenu','more','','ノードの操作')+btn('hidePanel','close','','編集欄を閉じる')+'</div>'+
-    '<div class="tabs">'+[['content','内容'],['feeling','感情'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
+    '<div class="tabs">'+[['content','内容'],['feeling','感情'],['memory','記憶'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
       btn('tab','',name,name,tab===k?'on':'','data-tab="'+k+'"')).join('')+'</div><div class="panelBody">';
   if(tab==='content'){
     html+='<div class="row topFields"><label class="field"><span>種類</span><div class="kind '+kindClass(n.kind)+'">'+
@@ -29,6 +29,8 @@ function renderPanel(){
       field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"')+'<div id="bodyAnalysis">'+textStatus(n)+'</div>';
   }else if(tab==='feeling'){
     html+=analysisSwitch(n)+incidentEditor(n);
+  }else if(tab==='memory'){
+    html+=memoryPanel(n);
   }else if(logic){
     html+='<div class="row logic">'+icon('sliders')+'<strong>'+esc(shortTitle(n))+'</strong></div>'+
       '<p class="hint">'+info[n.kind]+'</p>'+field('effects','この場面に入ったとき',n.effects,'例　鍵 = 1\n　　信頼 += 1',true,'class="code"')+
@@ -99,6 +101,7 @@ function fileMenu(){
     ['export','download','プロジェクトを保存（JSON）'],['import','upload','プロジェクトを開く（JSON）'],
     ['renameProject','edit','プロジェクト名を変更'],['init','sliders','変数の初期値'],
     ['exportScript','file','この手順を保存（TXT）'],['importScript','upload','手順を新しいシナリオに読込'],
+    ['memoryDemo','book','第１話の記憶を試す'],
     ['perceptionExample','pulse','本文解析の作例「すれ違い」を１話追加'],
     ['newProject','plus','新しいプロジェクト'],['sample','book','湯けむり団地の例を開く']
   ]);
@@ -163,6 +166,12 @@ function syntax(){
 <pre>:: n4 抽選 物音
 -&gt; n2 | 近い | | 3
 -&gt; n3 | 遠い | | 1</pre>
+<h3>知識と記憶</h3>
+<pre>@記憶 世界 | 男湯の断湯 | 成立
+@記憶 確認 | 管理人 | 男湯の断湯
+@記憶 伝達 | 管理人 | 澪 | 男湯の断湯
+@反応 男湯の断湯</pre>
+<p>指定した順に記録します。世界_男湯の断湯 と 認識_澪_男湯の断湯 は別の変数です。肯定は 1、否定は -1、未知は 0。仮説_澪_共通水路の異常 は仮説の間だけ 1 になります。</p>
 <h3>変数と条件</h3>
 <p>開始時に初期値を設定し、各ノードで ! の行を上から実行してから接続を判定します。未設定は 0。整数の =、+=、-= が使えます。変数名は文字か _ で始めます。</p>
 <pre>! 鍵 = 1
@@ -177,6 +186,10 @@ function help(){
 <h3>手順を書く・試す</h3><p>「手順」で直接書いた変更は、反映または表示切替で図に戻ります。条件・処理タブで変数を設定し、「試し読み」で結果を確認します。「経路生成」で選択と抽選を自動で進めた１本の原稿を出力できます。作者メモは試し読みや生成原稿には出ません。</p>
 <h3>本文から事象を計算する</h3><p>登場人物を登録して、本文に「管理人が澪をかばった」と入力します。本文の下から「感情」を開くと、事実の候補と、各人物に見えたことを分けて確認できます。名前を選び、誤解や見落としを直してください。数値は項目ごとに固定できます。</p>
 <p>日本語の語句・助詞・役割を使った推定です。主語を省略した長文では誤る場合があります。「全員を比較」で根拠を確認できます。作例は「ファイル → 本文解析の作例」で追加できます。</p>
+<h3>誰が何を知っているか</h3>
+<p>「ファイル → 第１話の記憶を試す」で、断湯の確認から報告までを追えます。今の原稿は変わりません。</p>
+<p>「登場人物 → 役割・過去」で開始前の記憶を登録できます。各場面の「記憶」で、世界の事実、本人の確認、伝達、信念、推論、想起、忘却を指定します。記録を指定すると本文からの自動記録に優先します。感情の自動計算は併用できます。</p>
+<p>「記憶を比較」で、経路を切り替えて情報の出どころと分岐条件を確認できます。試し読みの「記憶」では通った道だけが表示されます。</p>
 <h3>人物の感情を動かす</h3><p>上の「登場人物」で性格と感情の初期値を登録します。カードの「感情 → 手入力」で登場人物を指定し、事象を選びます。共通の数値を使うか、人物別に数値を変えるか、まだ知らない人を指定できます。事象がない場面では感情を保持します。</p>
 <p>「経路別の感情」で今の話の先頭からの推移を比較できます。試し読みでは実際に選んだ道だけが「感情の履歴」に残ります。条件には 感情_澪_恐怖 &gt;= 60 のように書けます。値は創作用の目安です。</p>
 <h3>保存と復元</h3><p>自動保存先はこのブラウザの１プロジェクト分です。別の端末に移すとき、プロジェクトを替えるときは「ファイル」から JSON を保存してください。Ctrl + S で JSON 保存、Ctrl + K で全文検索。</p>
@@ -205,7 +218,7 @@ function step(i,id,vars,seed){
 function readView(){
   const {i,current:n,vars,options}=reader.stack.at(-1);
   const ended=n.kind==='結末',more=!!s.p.chapters[i+1];
-  const entries=Object.entries(vars).filter(([name])=>!name.startsWith('感情_'));
+  const entries=Object.entries(vars).filter(([name])=>!/^(?:感情|世界|認識|仮説)_/.test(name));
   const variables=entries.map(([k,v])=>'<span>'+esc(k)+' = '+v+'</span>').join('');
   const buttons=options.map((e,j)=>{
     const auto=['条件','抽選'].includes(n.kind);
@@ -217,7 +230,7 @@ function readView(){
     (reader.details?'<div class="runDebug"><div>'+(variables||'変数なし')+'</div><div class="row">抽選シード<input type="number" id="seed" aria-label="抽選シード" value="'+reader.seed+'">'+btn('seed','restart','再開','指定したシードで最初から')+'</div></div>':'')+
     '<div class="reading"><small>'+esc(s.p.chapters[i].title)+(n.place?'　/　'+esc(n.place):'')+'</small>'+
     '<h2>'+esc(shortTitle(n))+'</h2><div class="prose">'+esc(Plot.interpolate(n.body,vars))+'</div></div>'+
-    moodBadge(reader.stack.at(-1))+
+    '<div class="readState">'+moodBadge(reader.stack.at(-1))+btn('readMemory','book','記憶','この時点の記憶を確認','accent')+'</div>'+
     '<div id="readerError" class="warning"></div>'+buttons+
     (!options.length&&ended?'<p class="endText">このシナリオはここまでです</p>'+(more?btn('nextChapter','arrow','続けて読む　'+s.p.chapters[i+1].title,'次のシナリオへ','choice'):''):
       !options.length?'<p class="warning">進める接続がありません。接続先と条件を確認してください。</p>':'')+
@@ -253,7 +266,7 @@ function generateRun(seed,tryOther=false) {
       '<p class="hint">この話の先頭から初期値で開始。選択肢は等確率、抽選は重みに従います。同じシードで同じ経路を再現できます。</p>'+
       '<div class="row runTools">シード<input id="rollSeed" type="number" aria-label="生成シード" value="'+seed+'">'+
       btn('rerun','restart','生成')+btn('shuffle','dice','別の経路を試す','シードを変えて生成','outline')+'</div>'+
-      '<div class="route">'+route+'</div>'+btn('generatedTimeline','pulse','感情の履歴')+(error?'<p class="warning">'+esc(error)+'</p>':
+      '<div class="route">'+route+'</div>'+'<div class="row">'+btn('generatedTimeline','pulse','感情の履歴')+btn('generatedMemory','book','記憶')+'</div>'+(error?'<p class="warning">'+esc(error)+'</p>':
         tryOther&&previous===generated.route?'<p class="hint">今回試したシードでは経路が変わりませんでした。</p>':'')+
       '<div class="prose">'+esc(text)+'</div><div class="row end">'+btn('returnRead','left','試し読みに戻る')+
       '<div class="spacer"></div>'+btn('saveRun','download','本文を保存','生成した本文を TXT で保存','primary')+'</div>','reader generated');

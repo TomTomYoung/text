@@ -71,7 +71,7 @@ function chapterMenu(){
 function action(key,el){
   const i=Number(el?.dataset.i), id=el?.dataset.id;
   // Keep an unparseable manuscript in the editor until repaired or explicitly discarded.
-  const allowDraft=['help','syntax','close','sidebar','revert','confirm','exportScript','append','undo','redo','files','script','apply'];
+  const allowDraft=['help','syntax','memoryDemo','close','sidebar','revert','confirm','exportScript','append','undo','redo','files','script','apply'];
   if(!allowDraft.includes(key)&&!applyScript()) {if(modal.open)close();return;}
   const n=selected(), ch=chapter(), nodes=ch.nodes;
   switch(key){
@@ -79,7 +79,7 @@ function action(key,el){
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
       break;
-    case 'close':if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
+    case 'close':if(modal.open&&modal.classList.contains('memoryDisplay'))leaveMemory();else if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
     case 'confirm':onConfirm();break;
     case 'files':fileMenu();break;
     case 'help':help();break;
@@ -217,7 +217,7 @@ function action(key,el){
       break;
     }
     case 'back':if(reader.stack.length>1)reader.stack.pop();readView();break;
-    default:emotionAction(key,el);break;
+    default:if(!memoryAction(key,el))emotionAction(key,el);break;
     case 'editRead':{
       const a=reader.stack.at(-1);close();openChapter(a.i,a.current.id);selectNode(a.current.id);break;
     }
@@ -235,6 +235,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(modal.open) {
+    if(e.key==='Escape'&&modal.classList.contains('memoryDisplay')){
+      e.preventDefault();leaveMemory();return;
+    }
     if(e.key==='Escape' && modal.classList.contains('emotionDialog') && $('[data-do=leaveTimeline]')){
       e.preventDefault();emotionAction('leaveTimeline');return;
     }

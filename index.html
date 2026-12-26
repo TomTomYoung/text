@@ -503,6 +503,82 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
  .inputTable th:first-child{min-width:76px}
  .inputTable thead th{font-size:11px}
 }
+
+/* Keep the controls in the same place while inspecting different visits. */
+.profileDialog{height:min(690px,88dvh)}
+.profileDialog .dialogBody,.memoryEdit .dialogBody,.memoryDisplay .dialogBody{flex:1}
+.profileDialog .dialogBody{gap:10px}
+.backgroundTabs{background:#f2f3f8;border-radius:8px;padding:3px}
+.backgroundTabs button{flex:1;font-size:13px}
+.backgroundTabs button.accent{background:white;box-shadow:0 1px 4px #20244518;font-weight:600}
+#backgroundForm,#memoryFields,.memoryPanel,.reactionBox{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#backgroundForm small,.reactionBox small,.memoryPanel small{line-height:1.65}
+#actorPrior{font-size:13px;line-height:1.65}
+.profileDialog .actorFooter{margin-top:auto}
+.memoryPanel{font-size:13px;gap:10px;overflow-wrap:anywhere}
+.memoryPanel>.row:first-child{justify-content:space-between;margin-bottom:6px}
+.memoryPanel>.row:first-child button{padding-inline:9px}
+.memoryOp{gap:1px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.memoryOp button:first-child{flex:1;justify-content:flex-start;text-align:left;padding:4px 6px;white-space:pre-line;line-height:1.6}
+.memoryOp button:first-child span{width:100%}
+.memoryOp button:first-child span::first-line{font-size:12px;color:#6551b7}
+.memoryOp button:not(:first-child){width:32px;flex-shrink:0;padding:5px}
+.reactionBox{padding:13px;background:#f6f5fc;border-radius:10px;gap:8px;margin:5px 0}
+.reactionBox button{justify-content:flex-start}
+.memoryPanel code{user-select:all;font-size:12px}
+.memoryEdit{height:min(533px,88dvh)}
+.memoryEdit .end{margin-top:auto}
+.memoryEdit .hint{min-height:48px}
+.readState{display:flex;align-items:stretch;gap:4px}
+.readState .moodBadge{flex:1}
+.readState .accent{font-size:13px;background:#f6f5fb;flex-shrink:0}
+.memoryDisplay{width:min(835px,96vw);height:min(715px,90dvh)}
+.memoryDisplay .dialogBody{gap:10px;padding:14px 20px}
+.memoryTools{display:grid;gap:7px}
+.memoryTools button{flex-shrink:0;width:42px;height:39px}
+.memoryTools select{font-weight:600;flex:1;height:39px}
+.memoryContent{flex:1 1 0;min-height:0;overflow:auto;padding-right:5px;scrollbar-width:thin;line-height:1.6}
+.memoryContent small{display:block}
+.memBody{white-space:pre-line;padding:0 4px 10px;font-size:13px}
+.mReactions{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.mReactions>div{color:#2e5361;background:#edf6f6;padding:8px 13px;border-radius:8px;flex:1 1 140px;font-size:14px}
+.mReactions small{color:#466876}
+.memoryScroll{overflow:auto;max-height:40dvh;border:1px solid var(--line);border-radius:9px;margin-bottom:6px}
+.memoryTable{width:100%;border-spacing:0;text-align:center;font-size:13px;color:#43445a}
+.memoryTable th,.memoryTable td{min-width:104px;padding:6px;border-bottom:1px solid #ecebf2;max-width:260px}
+.memoryTable th{background:#f7f8fb}
+.memoryTable thead th{position:sticky;top:0;z-index:2}
+.memoryTable th:first-child{text-align:left;padding-left:12px;position:sticky;left:0;min-width:130px}
+.memoryTable thead th:first-child{z-index:3}
+.memoryTable tr:last-child td,.memoryTable tbody tr:last-child th{border-bottom:0}
+.memoryTable .unknown{color:#828899}
+.memoryTable .fresh{background:#f2edff;color:#6442b7;font-weight:600}
+.memoryTable .conflict{background:#fff1df;color:#924c1b}
+.memoryTable small{color:inherit;font-size:11px;font-weight:400}
+.mRecord{display:grid;grid-template-columns:minmax(100px,27%) 1fr;gap:12px;font-size:13px;border-bottom:1px solid var(--line);padding:7px 0}
+.mRecord b{font-weight:500;color:#5c4b96}
+.mHistory{padding-top:12px;font-size:13px}
+.mHistory summary{cursor:pointer;padding:5px 0;color:var(--violet)}
+.mHistory details{padding-left:13px}
+.mHistory ol{padding-left:18px;line-height:1.8}
+@media(max-width:650px){
+ .memoryDisplay .dialogBody{padding:10px;gap:9px}
+ .memoryContent{padding:0}
+ .memoryTable{font-size:12px}
+ .memoryTable th,.memoryTable td{min-width:64px;padding:6px 2px}
+ .memoryTable th:first-child{min-width:91px;padding-left:5px}
+ .mReactions>div{padding:7px 6px;font-size:12px}
+ .mReactions small{font-size:11px}
+ .mRecord{font-size:12px}
+ .readState .accent{padding:5px 7px}
+ .readState .moodBadge{white-space:normal}
+ .readState .moodBadge .badgeName{max-width:28%;overflow:hidden}
+ .readState .moodBadge>.icon:last-child{display:none}
+ .readState .moodBadge .peak{white-space:nowrap}
+}
+@media(max-width:410px){
+ .readState .moodBadge .badgeName .portrait,.readState .accent .icon{display:none}
+}
 </style>
 </head>
 <body>
@@ -629,7 +705,9 @@ const Perception=(()=>{
       [84,22,10,0,0,0,0,0,0],[10,81,0,0,0,0,0,0,0]],
     safe:['危険の解消',/無事|助か|一命を取り留め|一命をとりとめ|回復|復活|意識を取り戻|息を吹き返|生きてい|生き返|目を覚ま|治っ|治る|完治|傷がふさが|傷が塞が|逃げ切|脱出|避難でき|危機を脱|解放され|危険が去|事なきを得|危機一髪で回避|危険を回避|救いの手|退院|生還|助かった|元気にな|安否を確認|鼓動が戻/,
       [0,0,0,0,96,60,0,0,0],[0,0,0,0,94,66,0,0,0]],
-    loss:['喪失',/失っ|失う|無くし|なくし|紛失|別れ|離婚|行方不明|失踪|見失|置き忘れ|見当たらな|亡くし|なくなった|振られ|破局|消えた|壊れ|燃え尽き|台無し|全焼|破産|失職|解雇|枯れた|枯渇|断湯|湯が止ま/,
+    trouble:['供給停止',/断湯|断水|停電|一滴も出て(?:いない|いなかった|いません|ません)|(?:湯|水|電気|ガス)が止ま/,
+      [4,20,0,8,0,0,0,0,0],[4,20,0,8,0,0,0,0,0]],
+    loss:['喪失',/失っ|失う|無くし|なくし|紛失|別れ|離婚|行方不明|失踪|見失|置き忘れ|見当たらな|亡くし|なくなった|振られ|破局|消えた|壊れ|燃え尽き|台無し|全焼|破産|失職|解雇|枯れた|枯渇/,
       [0,0,18,89,0,0,0,0,0],[0,25,0,45,0,0,0,0,0]],
     goal:['達成',/成功|やり遂げ|達成|合格|勝[っちつ]|賞を取|優秀賞|昇進|昇格|当選|大当たり|就職|就職が決ま|勝利|優勝|完成|解決|発見|見つけ|手に入|獲得|取り戻|入手|たどり着|辿り着|間に合|叶っ|かなっ|倒した|撃破|再会|告白が実|振り切|湯が戻/,
       [0,0,0,0,24,95,0,0,0],[0,0,0,0,12,42,0,0,0]],
@@ -722,6 +800,7 @@ const Perception=(()=>{
     return best;
   };
   function negative(part,kind,m){
+    if(kind==='trouble'&&m[0].startsWith('一滴も'))return false;
     if(/^(守れな|救えな|助けられな|危ない|見当たらな)/.test(m[0]))return false;
     const rest=part.slice(m.index+m[0].length);
     if(reject.test(rest))return true;
@@ -781,7 +860,7 @@ const Perception=(()=>{
         if(e.state==='fact'&&e.actor&&names.includes(e.actor))context=e.actor;
         if(uncertain&&!listener&&!delivered)
           notices.add('誰の'+states[state]+'か不明です。人物を選んで認識を指定してください。');
-        if(e.state==='fact'&&!e.actor&&!['danger','rest','loss'].includes(kind))
+        if(e.state==='fact'&&!e.actor&&!['danger','rest','loss','trouble'].includes(kind))
           notices.add('主語を確認してください。人物名を明記すると役割を区別できます。');
         if(e.state==='denied'||e.state==='possible')notices.add(states[e.state]+'のため数値に含めません。');
         const last=entries.at(-1);
@@ -959,10 +1038,210 @@ const Perception=(()=>{
 if(typeof module!=='undefined')module.exports=Perception;
 
 'use strict';
+// One state per visit. A scene can change the world without informing anybody.
+// Facts, testimony and conjectures have separate origins, even if their wording matches.
+const Knowledge=(()=>{
+  const perception=typeof module==='undefined'?Perception:require('./perception.js');
+  const dict=base=>Object.assign(Object.create(null),base);
+  const line=x=>typeof x==='string'&&!/[\r\n]/.test(x);
+  const subject=x=>line(x)&&!!x&&x.trim()===x;
+  const person=x=>subject(x)&&!/[、,，／/\s]/u.test(x);
+  const topic=x=>subject(x)&&!/[、,，]/u.test(x);
+  const split=text=>text.split(/[、,，]/u).map(v=>v.trim()).filter(Boolean);
+  const identifier=text=>text.replace(/[^\p{L}\p{N}]/gu,c=>'_'+c.codePointAt(0).toString(16)+'_');
+  const variable=(prefix,key,name)=>prefix+'_'+(name?identifier(name)+'_':'')+identifier(key);
+  const fields={
+    '世界':['key','sign'],'確認':['who','key'],'伝達':['from','who','key'],
+    '信念':['who','key','sign'],'推論':['who','key','needs'],'想起':['who','key'],'忘却':['who','key']
+  };
+  const help={
+    '世界':'物語の事実を設定します。この時点では誰にも伝わりません。',
+    '確認':'本人がその時点の事実を直接確認します。',
+    '伝達':'伝える人がその時点で信じている内容を、相手が受け取ります。',
+    '信念':'事実に関係なく、本人が信じた内容を指定します。誤解にも使えます。',
+    '推論':'本人がすべての前提を肯定しているときだけ、仮説を立てます。',
+    '想起':'以前に知った内容を思い出します。記憶がなければ成立しません。',
+    '忘却':'本人がこの情報を忘れます。世界の状態と他人の記憶は残ります。'
+  };
+  function validOp(op){
+    return op&&typeof op.kind==='string'&&Object.hasOwn(fields,op.kind)&&fields[op.kind].every(f=>
+      f==='key'?topic(op.key):f==='sign'?[1,-1].includes(op.sign):f==='needs'?
+      Array.isArray(op.needs)&&op.needs.length>0&&op.needs.every(topic)&&!op.needs.includes(op.key):
+      person(op[f]))&&(!fields[op.kind].includes('from')||op.from!==op.who);
+  }
+  function validProfile(p){
+    if(p.background===undefined)return true;
+    const b=p.background;
+    return b&&line(b.role)&&Array.isArray(b.duties)&&b.duties.every(topic)&&Array.isArray(b.prior)&&
+      b.prior.every(r=>r&&topic(r.key)&&[1,-1].includes(r.sign)&&line(r.note))&&
+      new Set(b.prior.map(r=>r.key)).size===b.prior.length;
+  }
+  function validNode(n){
+    return (n.memory===undefined||Array.isArray(n.memory)&&n.memory.every(validOp))&&
+      (n.reaction===undefined||topic(n.reaction));
+  }
+  function background(role,duties,text){
+    const prior=[];
+    for(const row of text.split(/\r?\n/)){
+      if(!row.trim())continue;
+      const [head,...rest]=row.trim().split('|');
+      const sign=head.startsWith('!')?-1:1;
+      const key=(sign<0?head.slice(1):head).trim();
+      if(!topic(key))throw Error('過去の記憶は１行に１件、読点を使わずに入力してください。');
+      if(prior.some(r=>r.key===key))throw Error('「'+key+'」の記憶が重複しています。');
+      prior.push({key,sign,note:rest.join('|').trim()});
+    }
+    return {role:role.trim(),duties:split(duties),prior};
+  }
+  const priorText=b=>b.prior.map(r=>(r.sign===-1?'!':'')+r.key+(r.note?' | '+r.note:'')).join('\n');
+  function parseOp(kind,args){
+    if(!Object.hasOwn(fields,kind)||fields[kind].length!==args.length)
+      throw Error('操作と項目数を確認してください。例　@記憶 伝達 | 管理人 | 澪 | 男湯の断湯');
+    const op={kind};
+    fields[kind].forEach((f,i)=>{
+      const val=args[i].trim();
+      op[f]=f==='sign'?(val==='成立'?1:val==='不成立'?-1:0):f==='needs'?split(val):val;
+    });
+    if(!validOp(op))throw Error('人物・情報名・成立状態を確認してください。自分への伝達と、自分自身を前提とする推論はできません。');
+    return op;
+  }
+  const argsOf=op=>fields[op.kind].map(f=>f==='sign'?(op.sign===1?'成立':'不成立'):f==='needs'?op.needs.join('、'):op[f]);
+  function read(node,l,parts,fail){
+    const [kind,...args]=parts(l.slice(4));
+    if(l.startsWith('@反応 ')){
+      if(!topic(kind)||args.length||node.reaction)fail('反応のきっかけは１場面につき１件です');
+      node.reaction=kind;
+    }else if(kind==='なし'&&!args.length){
+      if(node.memory)fail('「記憶 なし」と他の記録は併用できません');
+      node.memory=[];
+    }else{
+      if(node.memory&&!node.memory.length)fail('「記憶 なし」と他の記録は併用できません');
+      try{(node.memory??=[]).push(parseOp(kind,args));}catch(e){fail(e.message);}
+    }
+  }
+  function write(n,escape){
+    const out=[];
+    if(n.memory){
+      if(!n.memory.length)out.push('@記憶 なし');
+      for(const op of n.memory)out.push('@記憶 '+[op.kind,...argsOf(op)].map(escape).join(' | '));
+    }
+    if(n.reaction)out.push('@反応 '+escape(n.reaction));
+    return out;
+  }
+  function initial(people){
+    const byName=dict();
+    for(const p of people){
+      const book=byName[p.name]=dict();
+      for(const x of p.background?.prior||[])book[x.key]={...x,kind:'過去',who:p.name,turn:0,via:'物語開始前'};
+    }
+    return {world:dict(),byName,turn:0,log:[],warnings:[]};
+  }
+  const knows=(state,name,key)=>state.byName[name]?.[key];
+  const stateOf=(m,who,key)=>who?knows(m,who,key):m.world[key];
+  function topics(m){
+    const all=new Set(Object.keys(m.world));
+    for(const book of Object.values(m.byName))for(const key of Object.keys(book))all.add(key);
+    return [...all];
+  }
+  function visit(n,people,previous,reading){
+    const before=previous||initial(people);
+    const world=dict(before.world),byName=dict(before.byName),turn=before.turn+1;
+    const log=[],warnings=[],changedBooks=new Set();
+    const result={world,byName,turn,log,warnings};
+    const note=(who,key,sign,kind,via='',hypothesis=false,extra={})=>{
+      if(who&&!changedBooks.has(who)){
+        changedBooks.add(who);
+        byName[who]=dict(byName[who]);
+      }
+      const book=who?byName[who]:world;
+      const last=book[key];
+      const changed=(last?.sign??0)!==sign||!!last?.hypothesis!==hypothesis;
+      const row={who,key,sign,kind,via,hypothesis,turn,changed,old:last?.sign||0,...extra};
+      log.push(row);
+      if(!sign)delete book[key];
+      else if(kind!=='想起'){
+        // Repeating a rumor does not erase the source of a matching direct observation.
+        if(!changed&&last?.kind==='確認'&&kind==='伝達')return;
+        book[key]=row;
+      }
+    };
+    if(n.memory===undefined&&reading){
+      // Only actual events change the world. Quoted speech and alternate readings
+      // are personal records. Unknown listeners are never filled from world state.
+      for(const event of reading.facts)note('',perception.wording(event),1,'世界','本文');
+      for(const p of reading.people)for(const e of p.seen){
+        if(e.state==='dream')continue;
+        const kind=e.state==='fact'?'確認':e.state==='belief'?'信念':'伝聞';
+        note(p.name,perception.wording(e),1,kind,e.speaker||perception.states[e.state]);
+      }
+    }
+    for(const op of n.memory||[]){
+      const {who,key,kind,sign,from}=op;
+      const last=who?knows(result,who,key):null;
+      const lack=(name,k)=>name+' は「'+k+'」をまだ知りません。';
+      switch(kind){
+        case '世界':note('',key,sign,kind);break;
+        case '確認':
+          if(!world[key])warnings.push(who+' が確認する「'+key+'」の事実が未設定です。');
+          else note(who,key,world[key].sign,kind,'本人が確認');
+          break;
+        case '信念':note(who,key,sign,kind,'本人の判断');break;
+        case '伝達':{
+          const src=knows(result,from,key);
+          if(!src)warnings.push(lack(from,key)+who+' に伝えられません。');
+          else if(src.hypothesis&&last?.kind==='確認')
+            warnings.push(who+' は「'+key+'」を直接確認済みです。伝えられた仮説で上書きしません。');
+          else note(who,key,src.sign,kind,from,!!src.hypothesis,{sourceTurn:src.turn});
+          break;
+        }
+        case '推論':{
+          const missing=op.needs.filter(k=>knows(result,who,k)?.sign!==1);
+          if(missing.length)warnings.push(who+' が「'+key+'」を推論する前提が不足しています。必要な情報　'+missing.join('、'));
+          else if(last?.kind==='確認')warnings.push(who+' は「'+key+'」を直接確認済みです。仮説で上書きしません。');
+          else note(who,key,1,kind,op.needs.join('、'),true);
+          break;
+        }
+        case '想起':
+          if(!last)warnings.push(lack(who,key)+'思い出せません。');
+          else note(who,key,last.sign,kind,last.note||last.via||last.kind,!!last.hypothesis,{sourceTurn:last.turn});
+          break;
+        case '忘却':
+          if(!last)warnings.push(lack(who,key)+'忘れる記憶がありません。');
+          else note(who,key,0,kind);
+          break;
+      }
+    }
+    return result;
+  }
+  function responds(n,m,who){
+    return !n.reaction||m.log.some(e=>e.who===who&&e.key===n.reaction&&e.sign!==0&&(e.changed||e.kind==='想起'));
+  }
+  function expose(vars,m,prev){
+    const write=(snapshot,clear)=>{
+      for(const [key,v] of Object.entries(snapshot.world)){
+        const k=variable('世界',key);
+        if(clear)delete vars[k];else vars[k]=v.sign;
+      }
+      for(const [name,book] of Object.entries(snapshot.byName))for(const [key,v] of Object.entries(book)){
+        const k=variable('認識',key,name),h=variable('仮説',key,name);
+        if(clear){delete vars[k];delete vars[h];}
+        else{vars[k]=v.sign;vars[h]=v.hypothesis?1:0;}
+      }
+    };
+    if(prev)write(prev,true);
+    write(m,false);
+  }
+  return {initial,visit,expose,responds,knows,stateOf,topics,variable,fields,help,parseOp,argsOf,validNode,validProfile,
+    background,priorText,read,write};
+})();
+if(typeof module!=='undefined')module.exports=Knowledge;
+
+'use strict';
 // One immutable snapshot per visit, including visits to the same node in a loop.
 const Affect = (() => {
   const model = typeof module==='undefined' ? EmotionAI : require('./emotion.js');
   const reader = typeof module==='undefined' ? Perception : require('./perception.js');
+  const knowledge = typeof module==='undefined' ? Knowledge : require('./memory.js');
   const {traits,events,feelings} = model;
   const zeros = () => Array(feelings.length).fill(0);
   const person = name => ({name,traits:Array(traits.length).fill(50),initial:zeros()});
@@ -971,12 +1250,14 @@ const Affect = (() => {
   const valid = (v,size) => Array.isArray(v) && v.length===size &&
     v.every(x=>Number.isFinite(x) && x>=0 && x<=100);
   const roster = project => [...new Set([
-    ...(project.characters||[]).map(p=>p.name),...project.chapters.flatMap(c=>c.nodes.flatMap(cast))
+    ...(project.characters||[]).map(p=>p.name),...project.chapters.flatMap(c=>c.nodes.flatMap(n=>[
+      ...cast(n),...(n.memory||[]).flatMap(op=>[op.from,op.who].filter(x=>validName(x)))
+    ]))
   ])];
   const identity = (people,name) => people.find(p=>p.name===name) || person(name);
   const unique = list => new Set(list.map(v=>v.name)).size===list.length;
   const validPeople = people => Array.isArray(people) &&
-    people.every(p=>p && validName(p.name) && valid(p.traits,6) && valid(p.initial,8)) && unique(people);
+    people.every(p=>p && validName(p.name) && valid(p.traits,6) && valid(p.initial,8) && knowledge.validProfile(p)) && unique(people);
   const validEvent = e => e && typeof e.title==='string' && !/[\r\n]/.test(e.title) &&
     valid(e.values,9) && Array.isArray(e.views) && e.views.every(v=>v && validName(v.name) &&
       typeof v.aware==='boolean' && (v.values===undefined || valid(v.values,9))) && unique(e.views);
@@ -992,20 +1273,45 @@ const Affect = (() => {
   const cache=new WeakMap();
   function analyze(node,people=[]){
     const known=people.map(p=>p.name);
-    const key=JSON.stringify([node.body,node.cast,node.analysis,known]);
+    const key=JSON.stringify([node.body,node.cast,node.analysis,node.reaction,!!node.memory,known,people.map(p=>p.background?.duties)]);
     const previous=cache.get(node);
     if(previous?.key===key)return previous.data;
     const data=reader.analyze(node.body,cast(node),node.analysis,known);
+    // An explicitly assigned responsibility changes appraisal, never access to facts.
+    for(const v of data.people){
+      const duties=identity(people,v.name).background?.duties;
+      if(!duties?.length)continue;
+      const match=node.reaction?duties.includes(node.reaction)&&node.reaction:
+        !node.memory&&v.seen.map(reader.wording).find(key=>duties.includes(key));
+      if(!match)continue;
+      const pins=reader.view(node.analysis,v.name)?.pins;
+      const delta=[];
+      for(const [i,amount] of [[1,25],[3,5]]){
+        if(!v.estimate[i])continue;
+        const increment=Math.min(100-v.estimate[i],amount);
+        v.estimate[i]+=increment;
+        if(pins?.[i]!=null||!increment)continue;
+        v.values[i]=v.estimate[i];
+        delta.push(events[i]+'＋'+increment);
+      }
+      if(delta.length){
+        v.duty=match;
+        v.adjustment=delta.join('、');
+        v.reason+='・担当';
+      }
+    }
     cache.set(node,{key,data});
     return data;
   }
-  function visit(node,people=[],before=initial(people)){
+  function visit(node,people=[],before=initial(people),memory){
     const moods=Object.assign(Object.create(null),before);
     const e=node.incident;
     const changes=[];
     const reading=node.analysis?.enabled?analyze(node,people):null;
     if(reading)for(const v of reading.people){
-      const {name,aware,values,reason,hidden}=v;
+      const {name,values,hidden}=v;
+      const aware=v.aware&&(!memory||knowledge.responds(node,memory,name));
+      const reason=v.aware&&!aware?'新しい情報なし':v.reason;
       const p=identity(people,name);
       const prev=moods[name]||p.initial;
       const next=aware?model.step(p.traits,values,prev):prev;
@@ -1016,10 +1322,11 @@ const Affect = (() => {
       const p=identity(people,name);
       const view=e.views.find(v=>v.name===name);
       const prev=moods[name] || p.initial;
-      const aware=view?.aware!==false;
+      const aware=view?.aware!==false&&(!memory||knowledge.responds(node,memory,name));
+      const reason=view?.aware!==false&&!aware?'新しい情報なし':'';
       const next=aware?model.step(p.traits,view?.values||e.values,prev):prev;
       moods[name]=next;
-      changes.push({name,prev,next,aware,personal:!!view?.values});
+      changes.push({name,prev,next,aware,personal:!!view?.values,...(reason?{reason}:{})});
     }
     return {moods,changes,reading};
   }
@@ -1058,7 +1365,7 @@ const Affect = (() => {
       node.incident.views.push(v);
     }
   }
-  return {analyze,reader,traits,events,feelings,cast,person,roster,identity,validName,validPeople,validEvent,variable,
+  return {analyze,reader,knowledge,traits,events,feelings,cast,person,roster,identity,validName,validPeople,validEvent,variable,
     initial,visit,expose,read,write,zeros};
 })();
 if(typeof module!=='undefined')module.exports=Affect;
@@ -1067,6 +1374,9 @@ if(typeof module!=='undefined')module.exports=Affect;
 // The same chapter object drives the text editor, graph and reader. No script is evaluated.
 const Plot = (() => {
   const emotion = typeof module==='undefined' ? Affect : require('./affect.js');
+  const knowledge=emotion.knowledge;
+  // Keep provenance off the public integer map while carrying it across enter() calls.
+  const memoryKey=Symbol('memory');
   const kinds = ['会話', '行動', '選択', '条件', '抽選', '結末'];
   const idPattern = /^[a-zA-Z][a-zA-Z0-9_-]*$/;
   const variable = '[\\p{L}_][\\p{L}\\p{N}_]*';
@@ -1113,11 +1423,15 @@ const Plot = (() => {
   }
 
   // Keep per-visit state outside the node, including on branches that merge.
-  function enter(chapter, id, state, seed, {people=[],before,enumerate=false}={}) {
+  function enter(chapter, id, state, seed, {people=[],before,memory:previous=state?.[memoryKey],enumerate=false}={}) {
     const current = chapter.nodes.find(n=>n.id===id);
     if (!current) throw Error('接続先 ' + id + ' が見つかりません');
     const vars = apply(current.effects, state);
-    const {moods,changes,reading}=emotion.visit(current,people,before);
+    const reading=current.analysis?.enabled?emotion.analyze(current,people):null;
+    const memory=knowledge.visit(current,people,previous,reading);
+    knowledge.expose(vars,memory,previous);
+    Object.defineProperty(vars,memoryKey,{value:memory});
+    const {moods,changes}=emotion.visit(current,people,before,memory);
     emotion.expose(vars,moods);
     let options = current.exits.filter(e=>allowed(e.when, vars));
     if (current.kind === '結末') options = [];
@@ -1131,7 +1445,7 @@ const Plot = (() => {
         options = [options.find(e=>(cursor-=Number(e.weight))<0) || options.at(-1)];
       }
     }
-    return {current, vars, seed, options, moods, changes, reading};
+    return {current, vars, seed, options, moods, changes, reading, memory};
   }
 
   function interpolate(text,vars) {
@@ -1218,6 +1532,14 @@ const Plot = (() => {
         for(const v of n.incident.views)if(!active.includes(v.name))
           complain(n,v.name+' の視点は登場人物から外れているため反映されません',true,'feeling');
       }
+      if(n.reaction&&n.memory&&!n.memory.some(op=>op.key===n.reaction&&!['世界','忘却'].includes(op.kind)))
+        complain(n,'「'+n.reaction+'」を知る人がいないため感情が変化しません',true,'memory');
+      for(const op of n.memory||[]){
+        if(!op.who||op.kind==='忘却')continue;
+        const hidden=n.analysis?.enabled?emotion.reader.view(n.analysis,op.who)?.mode==='off':
+          n.incident?.views.some(v=>v.name===op.who&&!v.aware);
+        if(hidden)complain(n,op.who+' は「知らない」設定ですが「'+op.key+'」の記録があります。記憶は処理し、感情は保ちます',true,'memory');
+      }
       try { apply(n.effects); } catch(e) { complain(n,e.message); }
       if (n.kind==='結末' && n.exits.length) complain(n,'結末に接続があります。進める場合は種類を変更してください');
       if (n.kind!=='結末' && !n.exits.length) complain(n,'接続先がありません。ここで終える場合は「結末」に変更できます',true);
@@ -1303,7 +1625,7 @@ const Plot = (() => {
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
       if (n.cast) out.push('@人物 '+n.cast);
-      out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField));
+      out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField),...knowledge.write(n,escapeField));
       if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
       if (n.effects) out.push(...lines(n.effects).map(l=>'! '+l));
       for (const e of n.exits) {
@@ -1351,10 +1673,11 @@ const Plot = (() => {
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
       else if (l.startsWith('@場所 ')) n.place=l.slice(4);
       else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
+      else if (/^@(記憶|反応) /.test(l))knowledge.read(n,l,fields,fail);
       else if (/^@(解析|事実|認識) /.test(l))emotion.reader.read(n,l,fields,fail,emotion.validName);
       else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@解析・@事実・@認識・@事象・@視点・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -1383,6 +1706,7 @@ const Plot = (() => {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(!knowledge.validNode(n))reject();
         if(n.analysis!==undefined&&!emotion.reader.valid(n.analysis,emotion.validName))reject();
         if(n.incident!==undefined && !emotion.validEvent(n.incident))reject();
         ids.add(n.id);
@@ -1394,25 +1718,33 @@ const Plot = (() => {
     return p;
   }
 
-  return {kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
+  return {knowledge,kinds, pathsTo, node, edge, nextId, layout, parse, script, validate, inspect, apply, allowed, enter, generate, interpolate};
 })();
 if (typeof module!=='undefined') module.exports=Plot;
 
 'use strict';
 // Standalone adaptation of the public onsen prototype. The variables and lottery are editor examples.
 function example() {
-  // The original six chapters keep their authored event values and intentional pauses.
+  // Keep authored events and pauses for scenes outside the opening demonstration.
   const chapter = (title, source) => {
     const nodes=Plot.parse(source);
-    for(const n of nodes)delete n.analysis;
+    for(const n of nodes)if(!n.reaction)delete n.analysis;
     return {title,nodes};
   };
   return {
     format:'PlotNote/1', name:'湯けむり団地',
     init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
     characters:[
-      {name:'澪',traits:[55,40,92,70,90,55],initial:[0,0,0,0,0,0,0,0]},
-      {name:'管理人',traits:[68,27,78,45,86,78],initial:[0,0,0,0,0,0,0,0]},
+      {name:'澪',traits:[55,40,92,70,90,55],initial:[0,0,0,0,0,0,0,0],
+       background:{role:'ひなた湯の管理者・大家',duties:['女湯の断湯','男湯の断湯'],prior:[
+         {key:'面接の人違い',sign:1,note:'目の前の私に大家さんはまだかと聞かれた。今思い出してもおかしい。'},
+         {key:'水路の構造',sign:1,note:'裏山から来た水路が男湯と女湯に分かれる。'},
+         {key:'昨夜の異音',sign:1,note:'昨夜、裏山で大きな音がした。'}
+       ]}},
+      {name:'管理人',traits:[68,27,78,45,86,78],initial:[0,0,0,0,0,0,0,0],
+       background:{role:'赴任初日の管理人',duties:[],prior:[
+         {key:'面接の人違い',sign:1,note:'大家さん本人に、大家さんはまだですかと聞いてしまった。'}
+       ]}},
       {name:'巨人',traits:[25,92,30,42,28,67],initial:[0,0,0,0,0,0,0,0]},
       {name:'史郎',traits:[45,55,86,66,94,40],initial:[0,0,0,0,0,0,0,0]}
     ],
@@ -1422,6 +1754,12 @@ function example() {
 @人物 管理人、澪
 @事象 女湯の断湯を伝える | 5,15,0,30,0,0,0,0,20
 @視点 澪 | 知る | 10,30,0,65,0,0,0,25,55
+@解析 自動
+@記憶 世界 | 女湯の断湯 | 成立
+@記憶 世界 | 男湯の断湯 | 成立
+@記憶 確認 | 澪 | 女湯の断湯
+@記憶 伝達 | 澪 | 管理人 | 女湯の断湯
+@反応 女湯の断湯
 机の上で電話が鳴っている。
 管理人「はい、ひなた団地の管理人室です」
 澪「大家の三浦です。初日からごめんなさい。今、ひなた湯まで来てもらえますか？」
@@ -1435,6 +1773,10 @@ function example() {
 @場所 ひなた湯・玄関
 @人物 澪、管理人
 @事象 面接のことを笑い合う | 0,0,0,0,25,30,0,0,38
+@視点 管理人 | 知る | 0,0,0,0,10,0,0,18,38
+@記憶 想起 | 澪 | 面接の人違い
+@記憶 想起 | 管理人 | 面接の人違い
+@反応 面接の人違い
 澪「おはようございます。大家さんなら、もう来てますよ」
 管理人「……面接のときのこと、まだ覚えてるんですか」
 澪「だって、私に『大家さん、まだですか』って聞くんだもの」
@@ -1446,18 +1788,38 @@ function example() {
 @場所 ひなた湯・男湯
 @人物 管理人、澪
 @事象 男湯も止まっていた | 15,30,0,55,0,0,0,0,43
+@解析 自動
+@認識 澪 | 知らない
+@記憶 確認 | 管理人 | 男湯の断湯
+@反応 男湯の断湯
 空の湯船を回って奥の湯口をのぞく。一滴も出ていない。
 仕切りの向こうで、コン、コン。
 澪「管理人さーん。そっちはどうですか？」
-管理人「こっちも、一滴も出てません」
 ! 男湯断湯 = 1
--> n4 | 玄関で合流する | 女湯断湯 == 1 && 男湯断湯 == 1
+-> n4 | 仕切り越しに答える
 
-:: n4 結末 分かれ目の手前
+:: n4 会話 仕切り越しの報告
+@場所 ひなた湯・男湯と女湯
+@人物 管理人、澪
+@解析 自動
+@記憶 伝達 | 管理人 | 澪 | 男湯の断湯
+@反応 男湯の断湯
+管理人「こっちも、一滴も出てません」
+澪「男湯も？　……じゃあ、いったん表で」
+-> n5 | 玄関で合流する | 認識_澪_男湯の断湯 == 1 && 認識_澪_女湯の断湯 == 1
+
+:: n5 結末 分かれ目の手前
 @場所 ひなた湯・玄関
 @人物 澪、管理人
-@事象 水路の調査を決める | 0,15,0,0,12,45,20,0,45
+@事象 共通水路の異常を疑う | 5,38,0,15,0,0,0,0,0
+@視点 管理人 | 知る | 6,25,0,5,0,0,0,0,0
+@記憶 推論 | 澪 | 共通水路の異常 | 水路の構造、女湯の断湯、男湯の断湯
+@記憶 伝達 | 澪 | 管理人 | 共通水路の異常
+@記憶 想起 | 澪 | 昨夜の異音
+@記憶 伝達 | 澪 | 管理人 | 昨夜の異音
+@反応 共通水路の異常
 澪「両方が止まったなら、二つに分かれる手前ね。裏山の水路を見に行きましょう」
+澪「そういえば、ゆうべ裏山で大きな音がしたの。……ちょっと、主人に電話しますね。」
 澪は携帯電話を取り出した。
 澪「もしもし、あなた？　帰りに裏山に寄ってくれる？　うん。あのときと同じ音」
 @メモ 史郎が後から山に来る理由をここで置く。`),
@@ -1629,6 +1991,9 @@ function example() {
 @場所 ひなた湯・男湯
 @人物 管理人、澪
 @事象 湯船からタコが現れる | 35,30,30,0,20,35,0,0,55
+@記憶 世界 | 男湯の断湯 | 不成立
+@記憶 確認 | 管理人 | 男湯の断湯
+@記憶 伝達 | 管理人 | 澪 | 男湯の断湯
 管理人「お湯は戻ったんですけど……湯船にでっかいタコが。あれも、ご親戚で？」
 -> n2
 
@@ -1674,6 +2039,10 @@ function perceptionExample(){
 
 :: n3 会話 浴場の入口
 @人物 史郎、澪、管理人
+@記憶 世界 | 管理人が澪を攻撃した | 不成立
+@記憶 確認 | 澪 | 管理人が澪を攻撃した
+@記憶 伝達 | 澪 | 史郎 | 管理人が澪を攻撃した
+@記憶 伝達 | 澪 | 史郎 | 管理人が澪をかばった
 澪が浴場の戸を開けた。
 澪「あなた、違うの。この人の背中を見て」
 史郎は管理人が澪を助けたと知った。
@@ -2194,7 +2563,7 @@ function zoom(value,px=view.clientWidth/2,py=(view.clientHeight-55)/2) {
   camera.z=z;paint();
 }
 function selectNode(id,open=true){
-  if(s.id!==id&&tab!=='feeling')tab='content';
+  if(s.id!==id&&tab!=='feeling'&&tab!=='memory')tab='content';
   s.id=id; batch=null;
   if(open)showPanel=true;
   renderPanel();drawNodes();drawLinks();persist();reveal(selected());
@@ -2308,7 +2677,7 @@ function renderPanel(){
   };
   let html='<div class="panelTop"><strong>ノード編集</strong><small>#'+num(i)+'</small><div class="spacer"></div>'+
     btn('nodeMenu','more','','ノードの操作')+btn('hidePanel','close','','編集欄を閉じる')+'</div>'+
-    '<div class="tabs">'+[['content','内容'],['feeling','感情'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
+    '<div class="tabs">'+[['content','内容'],['feeling','感情'],['memory','記憶'],['logic','条件・処理'],['memo','メモ']].map(([k,name])=>
       btn('tab','',name,name,tab===k?'on':'','data-tab="'+k+'"')).join('')+'</div><div class="panelBody">';
   if(tab==='content'){
     html+='<div class="row topFields"><label class="field"><span>種類</span><div class="kind '+kindClass(n.kind)+'">'+
@@ -2320,6 +2689,8 @@ function renderPanel(){
       field('body','本文',n.body,'台詞やト書きを入力…',true,'class="bodyText"')+'<div id="bodyAnalysis">'+textStatus(n)+'</div>';
   }else if(tab==='feeling'){
     html+=analysisSwitch(n)+incidentEditor(n);
+  }else if(tab==='memory'){
+    html+=memoryPanel(n);
   }else if(logic){
     html+='<div class="row logic">'+icon('sliders')+'<strong>'+esc(shortTitle(n))+'</strong></div>'+
       '<p class="hint">'+info[n.kind]+'</p>'+field('effects','この場面に入ったとき',n.effects,'例　鍵 = 1\n　　信頼 += 1',true,'class="code"')+
@@ -2390,6 +2761,7 @@ function fileMenu(){
     ['export','download','プロジェクトを保存（JSON）'],['import','upload','プロジェクトを開く（JSON）'],
     ['renameProject','edit','プロジェクト名を変更'],['init','sliders','変数の初期値'],
     ['exportScript','file','この手順を保存（TXT）'],['importScript','upload','手順を新しいシナリオに読込'],
+    ['memoryDemo','book','第１話の記憶を試す'],
     ['perceptionExample','pulse','本文解析の作例「すれ違い」を１話追加'],
     ['newProject','plus','新しいプロジェクト'],['sample','book','湯けむり団地の例を開く']
   ]);
@@ -2454,6 +2826,12 @@ function syntax(){
 <pre>:: n4 抽選 物音
 -&gt; n2 | 近い | | 3
 -&gt; n3 | 遠い | | 1</pre>
+<h3>知識と記憶</h3>
+<pre>@記憶 世界 | 男湯の断湯 | 成立
+@記憶 確認 | 管理人 | 男湯の断湯
+@記憶 伝達 | 管理人 | 澪 | 男湯の断湯
+@反応 男湯の断湯</pre>
+<p>指定した順に記録します。世界_男湯の断湯 と 認識_澪_男湯の断湯 は別の変数です。肯定は 1、否定は -1、未知は 0。仮説_澪_共通水路の異常 は仮説の間だけ 1 になります。</p>
 <h3>変数と条件</h3>
 <p>開始時に初期値を設定し、各ノードで ! の行を上から実行してから接続を判定します。未設定は 0。整数の =、+=、-= が使えます。変数名は文字か _ で始めます。</p>
 <pre>! 鍵 = 1
@@ -2468,6 +2846,10 @@ function help(){
 <h3>手順を書く・試す</h3><p>「手順」で直接書いた変更は、反映または表示切替で図に戻ります。条件・処理タブで変数を設定し、「試し読み」で結果を確認します。「経路生成」で選択と抽選を自動で進めた１本の原稿を出力できます。作者メモは試し読みや生成原稿には出ません。</p>
 <h3>本文から事象を計算する</h3><p>登場人物を登録して、本文に「管理人が澪をかばった」と入力します。本文の下から「感情」を開くと、事実の候補と、各人物に見えたことを分けて確認できます。名前を選び、誤解や見落としを直してください。数値は項目ごとに固定できます。</p>
 <p>日本語の語句・助詞・役割を使った推定です。主語を省略した長文では誤る場合があります。「全員を比較」で根拠を確認できます。作例は「ファイル → 本文解析の作例」で追加できます。</p>
+<h3>誰が何を知っているか</h3>
+<p>「ファイル → 第１話の記憶を試す」で、断湯の確認から報告までを追えます。今の原稿は変わりません。</p>
+<p>「登場人物 → 役割・過去」で開始前の記憶を登録できます。各場面の「記憶」で、世界の事実、本人の確認、伝達、信念、推論、想起、忘却を指定します。記録を指定すると本文からの自動記録に優先します。感情の自動計算は併用できます。</p>
+<p>「記憶を比較」で、経路を切り替えて情報の出どころと分岐条件を確認できます。試し読みの「記憶」では通った道だけが表示されます。</p>
 <h3>人物の感情を動かす</h3><p>上の「登場人物」で性格と感情の初期値を登録します。カードの「感情 → 手入力」で登場人物を指定し、事象を選びます。共通の数値を使うか、人物別に数値を変えるか、まだ知らない人を指定できます。事象がない場面では感情を保持します。</p>
 <p>「経路別の感情」で今の話の先頭からの推移を比較できます。試し読みでは実際に選んだ道だけが「感情の履歴」に残ります。条件には 感情_澪_恐怖 &gt;= 60 のように書けます。値は創作用の目安です。</p>
 <h3>保存と復元</h3><p>自動保存先はこのブラウザの１プロジェクト分です。別の端末に移すとき、プロジェクトを替えるときは「ファイル」から JSON を保存してください。Ctrl + S で JSON 保存、Ctrl + K で全文検索。</p>
@@ -2496,7 +2878,7 @@ function step(i,id,vars,seed){
 function readView(){
   const {i,current:n,vars,options}=reader.stack.at(-1);
   const ended=n.kind==='結末',more=!!s.p.chapters[i+1];
-  const entries=Object.entries(vars).filter(([name])=>!name.startsWith('感情_'));
+  const entries=Object.entries(vars).filter(([name])=>!/^(?:感情|世界|認識|仮説)_/.test(name));
   const variables=entries.map(([k,v])=>'<span>'+esc(k)+' = '+v+'</span>').join('');
   const buttons=options.map((e,j)=>{
     const auto=['条件','抽選'].includes(n.kind);
@@ -2508,7 +2890,7 @@ function readView(){
     (reader.details?'<div class="runDebug"><div>'+(variables||'変数なし')+'</div><div class="row">抽選シード<input type="number" id="seed" aria-label="抽選シード" value="'+reader.seed+'">'+btn('seed','restart','再開','指定したシードで最初から')+'</div></div>':'')+
     '<div class="reading"><small>'+esc(s.p.chapters[i].title)+(n.place?'　/　'+esc(n.place):'')+'</small>'+
     '<h2>'+esc(shortTitle(n))+'</h2><div class="prose">'+esc(Plot.interpolate(n.body,vars))+'</div></div>'+
-    moodBadge(reader.stack.at(-1))+
+    '<div class="readState">'+moodBadge(reader.stack.at(-1))+btn('readMemory','book','記憶','この時点の記憶を確認','accent')+'</div>'+
     '<div id="readerError" class="warning"></div>'+buttons+
     (!options.length&&ended?'<p class="endText">このシナリオはここまでです</p>'+(more?btn('nextChapter','arrow','続けて読む　'+s.p.chapters[i+1].title,'次のシナリオへ','choice'):''):
       !options.length?'<p class="warning">進める接続がありません。接続先と条件を確認してください。</p>':'')+
@@ -2544,7 +2926,7 @@ function generateRun(seed,tryOther=false) {
       '<p class="hint">この話の先頭から初期値で開始。選択肢は等確率、抽選は重みに従います。同じシードで同じ経路を再現できます。</p>'+
       '<div class="row runTools">シード<input id="rollSeed" type="number" aria-label="生成シード" value="'+seed+'">'+
       btn('rerun','restart','生成')+btn('shuffle','dice','別の経路を試す','シードを変えて生成','outline')+'</div>'+
-      '<div class="route">'+route+'</div>'+btn('generatedTimeline','pulse','感情の履歴')+(error?'<p class="warning">'+esc(error)+'</p>':
+      '<div class="route">'+route+'</div>'+'<div class="row">'+btn('generatedTimeline','pulse','感情の履歴')+btn('generatedMemory','book','記憶')+'</div>'+(error?'<p class="warning">'+esc(error)+'</p>':
         tryOther&&previous===generated.route?'<p class="hint">今回試したシードでは経路が変わりませんでした。</p>':'')+
       '<div class="prose">'+esc(text)+'</div><div class="row end">'+btn('returnRead','left','試し読みに戻る')+
       '<div class="spacer"></div>'+btn('saveRun','download','本文を保存','生成した本文を TXT で保存','primary')+'</div>','reader generated');
@@ -2591,9 +2973,11 @@ function examplesMenu(type,label,list){
 
 let profileDraft, profileEdits, watched='', personalActor='', comparedActor='', inspectedVisit=0;
 function openProfiles(name,add=false){
+  const keepBackground=modal.open&&modal.classList.contains('profileDialog')&&!$('#backgroundForm').hidden;
   const roster=Affect.roster(s.p), n=selected();
   if(!modal.open || !modal.classList.contains('profileDialog'))profileEdits=new Map();
   else if(profileDraft.name){
+    if(!captureBackground()){$('[data-mood-menu=profile]').value=profileDraft.name;return;}
     const data=profileDraft, join=!!$('#addHere')?.checked;
     if(join||JSON.stringify(data)!==JSON.stringify(Affect.identity(profiles(),data.name)))
       profileEdits.set(data.name,{data,join});
@@ -2611,12 +2995,13 @@ function openProfiles(name,add=false){
   dialog(add?'登場人物を追加':'登場人物の設定',
     '<div class="row actorPick">'+(add?'':moodName(name))+picker+
     (add&&roster.length?btn('profiles','left','追加をやめる'):add?'':btn('newActor','plus','新規','新しい人物を追加','outline'))+'</div>'+
-    assign+'<div class="profileForm"><section><h3>性格</h3>'+examplesMenu('traitPreset','性格の例から選ぶ',personalityExamples)+
+    assign+backgroundEditor(p)+'<div class="profileForm"><section><h3>性格</h3>'+examplesMenu('traitPreset','性格の例から選ぶ',personalityExamples)+
     '<div id="traitList">'+sliderRows('traits',Affect.traits,p.traits)+'</div></section>'+
     '<section><h3>感情の初期値</h3>'+sliderRows('initial',Affect.feelings,p.initial)+'</section></div>'+
     '<div id="actorError" class="warning" role="alert"></div><div class="actorFooter row"><small>'+
     (profileEdits.size?'編集中の設定をまとめて保存します。<br>'+esc([...profileEdits.keys()].join('、')):'同じ名前の人物には全話で共通の設定が使われます。')+'</small>'+
     btn('saveProfile','check',profileEdits.size?'まとめて保存':add?'登録する':'設定を保存','人物の設定を保存','primary')+'</div>','profileDialog');
+  if(keepBackground)backgroundTab(true);
   if(add)$('#newActor').focus();
 }
 function saveProfile(){
@@ -2627,6 +3012,7 @@ function saveProfile(){
   if($('#newActor')&&Affect.roster(s.p).includes(name)){
     $('#actorError').textContent='同名の人物がいます。一覧から選んでください。';return;
   }
+  if(!captureBackground())return;
   record();
   profileDraft.name=name;
   profileEdits.set(name,{data:profileDraft,join:!!$('#addHere')?.checked});
@@ -2855,7 +3241,7 @@ function showTimeline(){
       '<div><i style="width:'+now+'%"></i><em style="left:'+old+'%"></em></div><small>'+old+' → <b>'+now+'</b></small></div>';
   }).join('');
   const perceived=frame.reading?.people.find(p=>p.name===name);
-  const cue=perceived?'本文解析・'+perceived.reason:!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
+  const cue=c?.reason==='新しい情報なし'?'新しい情報なし・感情を維持':perceived?'本文解析・'+perceived.reason:!c?'この人物の感情を維持':!c.aware?'本人はまだ知らないため、感情を維持':c.personal?'個別の視点で計算':'共通の事象で計算';
   dialog('感情の履歴',
     '<div class="row">'+btn('leaveTimeline','left',timelineOrigin==='run'?'経路生成に戻る':'試し読みに戻る','直前の画面に戻る','outline')+
     '<div class="spacer"></div>'+(name?actorMenu('timeline',all,name):'')+'</div>'+
@@ -2905,7 +3291,7 @@ function textStatus(n){
   if(auto){
     const result=Affect.analyze(n,profiles());
     label+='　'+(!n.body.trim()?'本文を入力':!result.people.length?'人物を指定':
-      result.people.some(p=>p.aware)?result.people.filter(p=>p.aware).length+'人に反映':'感情を維持');
+      result.people.some(p=>p.aware)?result.people.filter(p=>p.aware).length+(n.reaction?'人分の候補':'人に反映'):'感情を維持');
   }
   return '<button data-do="useText" class="textStatus" title="人物ごとの事象と認識を確認。手入力データは残ります">'+icon('pulse',15)+
     '<b>'+label+'</b><div class="spacer"></div>'+(!auto?'<small>手入力を保持</small>':'')+icon('right',14)+'</button>';
@@ -2927,7 +3313,7 @@ function objective(result,n){
 }
 function perceptionText(person){
   if(person.hidden)return 'この場面では直前の感情を保ちます。';
-  if(person.seen.length)return person.seen.map(factLabel).join(' ／ ');
+  if(person.seen.length)return person.seen.map(factLabel).join(' ／ ')+(person.duty?'　担当「'+person.duty+'」で'+person.adjustment:'');
   return person.fixed?'補正値で計算します。':'認識できる事象がないため、感情を保ちます。';
 }
 function axisList(n,person){
@@ -2947,6 +3333,7 @@ function analysisPanel(n){
   const p=result.people.find(p=>p.name===watched);
   const person=p?Perception.view(a,p.name):null;
   let html='<div class="incidentBox automatic">'+objective(result,n)+participantControls(n);
+  if(n.reaction)html+='<small>「'+esc(n.reaction)+'」の記憶に応じて適用します。実際の変化は「記憶を比較」で確認できます。</small>';
   if(!n.cast.trim()&&p)html+='<small>登録済みの人物を本文から推定中。「内容」の登場人物欄で変更できます。</small>';
   if(p){
     html+='<div class="row personMode"><select data-recognition aria-label="本人が認識した事象">'+
@@ -2973,6 +3360,7 @@ function analysisTable(){
     Affect.events.map(k=>'<th>'+k+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';
   const detail=people.map(p=>'<div class="personExplanation"><div class="row">'+moodName(p.name)+'<strong>'+esc(p.name)+'</strong>'+
     '<small>'+esc(p.reason)+'</small><div class="spacer"></div>'+btn('reviewPerson','edit','調整',p.name+' を調整','accent','data-name="'+esc(p.name)+'"')+'</div>'+
+    (p.duty?'<small>担当「'+esc(p.duty)+'」で'+esc(p.adjustment)+'</small>':'')+
     (p.evidence.length?p.evidence.map(({event:e,role,contribution})=>'<div class="evidence"><b>'+esc(factLabel(e))+'</b>　'+role+
       '<div>'+contribution.map((x,i)=>x?Affect.events[i]+' '+x:'').filter(Boolean).join('　')+'</div></div>').join(''):
       '<small>'+esc(perceptionText(p))+'</small>')+'</div>').join('');
@@ -3077,6 +3465,264 @@ document.addEventListener('focusout',e=>{
 });
 
 'use strict';
+// The same snapshots drive the inspector, the live reader and the generated path.
+function backgroundEditor(p){
+  const b=p.background||Knowledge.background('','','');
+  return '<div class="row backgroundTabs">'+btn('showTraits','','性格・感情','性格・感情','accent')+
+    btn('showBackground','','役割・過去')+'</div>'+
+    '<div id="backgroundForm" hidden>'+
+    '<label class="field"><span>立場・役割</span><input id="actorRole" value="'+esc(b.role)+'" placeholder="ひなた湯の管理者"></label>'+
+    '<label class="field"><span>責任を負う情報名（読点区切り）</span><input id="actorDuties" value="'+esc(b.duties.join('、'))+'" placeholder="女湯の断湯、男湯の断湯"></label>'+
+    '<small>反応のきっかけか自動記録の情報名に一致すると、元々強さのある項目に他者の危険＋25、喪失＋5を加えます。役割名は説明用です。</small>'+
+    '<label class="field"><span>物語が始まる前の記憶　１行に１件</span><textarea id="actorPrior" rows="5" placeholder="水路の構造 | 裏山から来た水路が二つに分かれる。">'+esc(Knowledge.priorText(b))+'</textarea></label>'+
+    '<small>情報名の後に「 | 」で本人の記憶を書けます。先頭に ! を付けるとその情報を否定して覚えます。</small></div>';
+}
+function backgroundTab(open){
+  $('#backgroundForm').hidden=!open;
+  $('.profileForm').hidden=open;
+  for(const el of $$('.backgroundTabs button'))el.classList.toggle('accent',(el.dataset.do==='showBackground')===open);
+}
+function captureBackground(){
+  try{
+    const b=Knowledge.background($('#actorRole').value,$('#actorDuties').value,$('#actorPrior').value);
+    if(b.role||b.duties.length||b.prior.length)profileDraft.background=b;
+    else delete profileDraft.background;
+    return true;
+  }catch(e){
+    backgroundTab(true);$('#actorError').textContent=e.message;$('#actorPrior').focus();return false;
+  }
+}
+const memorySign=v=>v>0?'成立':v<0?'不成立':'未設定';
+const memoryLabel=op=>op.kind==='世界'?'世界 · '+memorySign(op.sign):
+  op.kind==='伝達'?op.from+' → '+op.who:op.who+' · '+op.kind+(op.kind==='信念'?'（'+memorySign(op.sign)+'）':'');
+function knownTopics(){
+  const keys=new Set();
+  for(const p of profiles())if(p.background){
+    for(const x of p.background.prior)keys.add(x.key);
+    for(const k of p.background.duties)keys.add(k);
+  }
+  for(const ch of s.p.chapters)for(const n of ch.nodes){
+    if(n.reaction)keys.add(n.reaction);
+    for(const op of n.memory||[])keys.add(op.key);
+  }
+  const {routes}=previewPaths();
+  for(const r of routes)for(const key of Knowledge.topics(r.at(-1).memory))keys.add(key);
+  return '<datalist id="memoryTopics">'+[...keys].map(k=>option(k,k)).join('')+'</datalist>';
+}
+function memoryPanel(n){
+  const {routes,errors}=previewPaths(),frame=routes[0]?.at(-1);
+  const warnings=new Set([...errors,...routes.flatMap((r,i)=>r.at(-1).memory.warnings.map(w=>routes.length>1?'経路 '+(i+1)+'　'+w:w))]);
+  const manual=n.memory!==undefined;
+  const list=(n.memory||[]).map((op,i)=>{
+    const attr='data-i="'+i+'"';
+    return '<div class="row memoryOp">'+btn('editMemory','',memoryLabel(op)+'\n'+op.key,'編集　'+memoryLabel(op)+'　'+op.key,'',attr)+
+      btn('raiseMemory','','↑','１つ前へ移動','',attr+(i?'':' disabled'))+
+      btn('removeMemory','close','','この記録を外す','',attr)+'</div>';
+  }).join('');
+  const actor=frame?.memory.log.find(x=>x.who&&x.sign);
+  const rule=actor?Knowledge.variable('認識',actor.key,actor.who)+' == '+actor.sign:'認識_澪_男湯の断湯 == 1';
+  return '<div class="memoryPanel"><div class="row">'+btn('compareMemory','book','記憶を比較','経路別に記憶を比較','primary')+
+    btn('editBackground','user','役割・過去','人物の役割・過去を編集','accent')+'</div>'+
+    '<div class="row"><strong>この場面での記録</strong><div class="spacer"></div>'+btn('addMemory','plus','追加','記録を追加','outline')+'</div>'+
+    '<label class="field"><select id="memoryMode" aria-label="記録方法">'+option('auto','本文解析から自動で記録',manual?'manual':'auto')+
+    option('manual','指定した順に記録',manual?'manual':'auto')+'</select></label>'+
+    (manual?list||'<p class="hint">追加するまで記憶は変わりません。</p>':
+      '<p class="hint">'+(n.analysis?.enabled?'事実と人物の認識を自動で記録します。':'感情タブで本文解析を有効にすると自動で記録します。')+'追加すると指定した記録のみを使います。</p>')+
+    [...warnings].map(w=>'<small class="warning">'+esc(w)+'</small>').join('')+
+    '<div class="reactionBox"><span>感情が動くきっかけ</span>'+btn('editReaction','edit',n.reaction||'指定なし','反応のきっかけを設定','outline')+
+    '<small>'+(n.reaction?'この情報を新しく得た人、認識を改めた人、思い出した人だけ反応します。':'指定すると、同じ知らせの繰り返しで感情が二重に動くのを防げます。')+'</small></div>'+
+    '<small>分岐条件の例</small><code>'+esc(rule)+'</code></div>';
+}
+function updateMemory(n,fn){
+  record();fn(n);persist();refreshEvent();
+}
+let editingMemory;
+function editMemory(index){
+  editingMemory=index;
+  const op=selected().memory?.[index];
+  const kind=op?.kind||'世界';
+  dialog(op?'記録の編集':'記録を追加',
+    '<label class="field"><span>操作</span><select id="memoryKind">'+Object.keys(Knowledge.fields).map(k=>option(k,k,kind)).join('')+'</select></label>'+
+    '<div id="memoryFields"></div>'+knownTopics()+
+    '<div class="warning" role="alert" id="memoryError"></div><div class="row end">'+btn('close','','キャンセル')+
+    btn('saveMemory','check',op?'変更を保存':'追加','記録を保存','primary')+'</div>','memoryEdit');
+  drawMemoryFields(op);
+}
+function drawMemoryFields(op){
+  const kind=$('#memoryKind').value;
+  const all=[...new Set([...names(selected()),...Affect.roster(s.p),op?.from,op?.who].filter(Boolean))];
+  const values={from:all[0],who:all[kind==='伝達'?1:0],sign:'成立'};
+  if(op)Knowledge.fields[op.kind].forEach((f,i)=>values[f]=Knowledge.argsOf(op)[i]);
+  for(const el of $$('[data-memory-field]'))values[el.dataset.memoryField]=el.value;
+  if(values.who===values.from&&kind==='伝達')values.who=all.find(a=>a!==values.from);
+  const label={key:'情報名',sign:'状態',who:kind==='伝達'?'受け取る人':'人物',from:'伝える人',needs:'推論に必要な情報名（読点区切り）'};
+  $('#memoryFields').innerHTML='<p class="hint">'+Knowledge.help[kind]+'</p>'+Knowledge.fields[kind].map(f=>{
+    const attr=' data-memory-field="'+f+'"';
+    const items=f==='sign'?['成立','不成立']:['who','from'].includes(f)?all:null;
+    return '<label class="field"><span>'+label[f]+'</span>'+(items?
+      '<select'+attr+'>'+items.map(a=>option(a,a,values[f])).join('')+'</select>':
+      '<input'+attr+' value="'+esc(values[f])+'" '+(f==='key'?'list="memoryTopics" placeholder="例　男湯の断湯"':'placeholder="水路の構造、女湯の断湯、男湯の断湯"')+'>')+'</label>';
+  }).join('');
+  $('#memoryError').textContent=!all.length&&kind!=='世界'?'先に登場人物を登録してください。':'';
+}
+function saveMemory(){
+  try{
+    const op=Knowledge.parseOp($('#memoryKind').value,$$('[data-memory-field]').map(x=>x.value));
+    close();
+    updateMemory(selected(),n=>{
+      n.memory??=[];
+      if(editingMemory<0)n.memory.push(op);else n.memory[editingMemory]=op;
+    });
+  }catch(e){$('#memoryError').textContent=e.message;}
+}
+function editReaction(){
+  dialog('感情が動くきっかけ','<label class="field"><span>情報名（空欄で解除）</span>'+
+    '<input id="memoryReaction" list="memoryTopics" value="'+esc(selected().reaction)+'" placeholder="例　男湯の断湯"></label>'+knownTopics()+
+    '<p class="hint">この情報を新しく得た人、認識を改めた人、思い出した人に、その場面の事象を適用します。「知らない」設定の人には適用しません。</p>'+
+    '<div id="memoryError" class="warning" role="alert"></div><div class="row end">'+btn('close','','キャンセル')+btn('saveReaction','check','保存','保存','primary')+'</div>');
+}
+document.addEventListener('change',e=>{
+  if(e.target.id==='memoryKind')drawMemoryFields();
+  if(e.target.id==='memoryMode'){
+    const n=selected();
+    if(e.target.value==='manual')updateMemory(n,x=>x.memory=[]);
+    else if(!n.memory.length)updateMemory(n,x=>delete x.memory);
+    else{
+      e.target.value='manual';
+      confirmBox('自動記録に戻す','この場面で指定した記録を消し、本文解析から記憶を作ります。','自動に戻す',()=>{
+        close();updateMemory(n,x=>delete x.memory);
+      });
+    }
+  }
+  if(e.target.id==='memoryVisit'){memoryView.index=+e.target.value;renderMemory();}
+  if(e.target.id==='memoryRoute'){memoryView.route=+e.target.value;memoryView.index=memoryPath().length-1;renderMemory();}
+});
+
+let memoryView;
+const memoryPath=()=>memoryView.routes[memoryView.route];
+function openMemory(origin){
+  let routes,errors=[],truncated=false,people=profiles();
+  if(origin==='demo'){
+    const sample=example();people=sample.characters;
+    routes=[Plot.generate(sample.chapters[0],sample.init,1,200,people).frames];
+  }else if(origin==='read')routes=[reader.stack];
+  else if(origin==='run')routes=[generated.frames];
+  else ({routes,errors,truncated}=previewPaths());
+  if(!routes.length){
+    dialog('記憶を比較','<p class="warning">'+esc(errors[0]||'この話の先頭から到達できません。接続や前提となる情報を確認してください。')+'</p>');
+    return;
+  }
+  memoryView={origin,routes,route:0,index:origin==='demo'?0:routes[0].length-1,people,truncated,errors};
+  renderMemory();
+}
+function leaveMemory(){
+  if(memoryView.origin==='read')readView();
+  else if(memoryView.origin==='run')generateRun(generated.seed);
+  else close();
+}
+function memoryCell(m,name,key){
+  const item=Knowledge.stateOf(m,name,key);
+  if(!item)return '<td class="unknown">'+(name?'未知':'未設定')+'</td>';
+  const conflict=name&&m.world[key]&&m.world[key].sign!==item.sign;
+  const fresh=item.turn===m.turn&&item.changed;
+  const recalled=m.log.some(e=>e.key===key&&e.who===name&&e.kind==='想起');
+  const tag=!name?memorySign(item.sign):item.hypothesis?'仮説':item.sign<0?'否定':item.kind==='伝達'?'伝聞':item.kind;
+  const via=!name?'':item.kind==='伝達'?item.via+'から':item.sign<0?item.kind:item.hypothesis?'本人の推論':'';
+  return '<td class="'+(conflict?'conflict':fresh||recalled?'fresh':'')+'">'+esc(tag)+
+    (via?'<small>'+esc(via)+'</small>':'')+(conflict?'<small>事実と相違</small>':recalled?'<small>想起</small>':'')+'</td>';
+}
+function showRecord(r){
+  const desc=r.kind==='伝達'?r.via+' → '+r.who:(r.who?r.who+' が ':'')+r.kind;
+  const detail=r.kind==='推論'?'前提　'+r.via:r.kind==='想起'?r.via:r.kind==='伝達'&&r.hypothesis?'仮説として伝達':
+    r.kind==='忘却'?'':!r.sign?'':!r.who||r.sign<0?memorySign(r.sign):'';
+  return '<div class="mRecord"><b>'+esc(desc)+'</b><span>'+esc(r.key)+(detail?'<small>'+esc(detail)+'</small>':'')+'</span></div>';
+}
+function memoryHistory(path,keys,people){
+  return '<details class="mHistory"><summary>情報ごとの履歴と分岐条件</summary>'+keys.map(key=>{
+    const items=[];
+    for(const p of people)for(const prior of p.background?.prior||[])if(prior.key===key)
+      items.push('<li>開始前　'+esc(p.name)+' · '+(prior.sign<0?'否定':'肯定')+'　'+esc(prior.note)+'</li>');
+    path.forEach((frame,i)=>{
+      for(const r of frame.memory.log)if(r.key===key)items.push('<li>'+num(i)+'　'+esc(shortTitle(frame.current))+'　'+
+        esc(r.kind==='伝達'?r.via+' → '+r.who:(r.who||'')+' '+r.kind)+'　'+
+        (r.hypothesis?'仮説':r.sign<0?'否定':r.sign?'肯定':'忘却')+'</li>');
+    });
+    const m=path.at(-1).memory;
+    const conditions=[Knowledge.variable('世界',key)+' == '+(m.world[key]?.sign||0)];
+    for(const name of Object.keys(m.byName)){
+      const record=Knowledge.knows(m,name,key);
+      conditions.push(Knowledge.variable('認識',key,name)+' == '+(record?.sign||0));
+      if(record?.hypothesis)conditions.push(Knowledge.variable('仮説',key,name)+' == 1');
+    }
+    return '<details><summary>'+esc(key)+'</summary><ol>'+items.join('')+'</ol><pre>'+esc(conditions.join('\n'))+'</pre></details>';
+  }).join('')+'</details>';
+}
+function renderMemory(){
+  const {origin,routes,route,index,people,truncated,errors}=memoryView;
+  const path=memoryPath(),visited=path.slice(0,index+1),frame=path[index],m=frame.memory;
+  const actors=[...new Set([...visited.flatMap(f=>[...names(f.current),...f.changes.map(c=>c.name)]),
+    ...Object.keys(m.byName).filter(a=>Object.keys(m.byName[a]).length),...visited.flatMap(f=>f.memory.log.map(r=>r.who).filter(Boolean))])];
+  const keys=[...new Set([...Knowledge.topics(m),...visited.flatMap(f=>f.memory.log.map(r=>r.key))])];
+  const selector=routes.length<2?'':'<select aria-label="比較する経路" id="memoryRoute">'+routes.map((p,i)=>
+    option(i,'経路 '+(i+1)+'　'+p.map(f=>shortTitle(f.current)).join(' → '),route)).join('')+'</select>';
+  const tools='<div class="memoryTools">'+selector+'<div class="row">'+btn('memoryPrev','left','','前の場面','outline',index?'':'disabled')+
+    '<select id="memoryVisit" aria-label="記憶を見る場面">'+path.map((f,i)=>option(i,num(i)+'　'+shortTitle(f.current),index)).join('')+'</select>'+
+    btn('memoryNext','right','','次の場面','outline',index===path.length-1?'disabled':'')+'</div></div>';
+  const table=!keys.length?'<p class="hint">ここまでに記録された情報はありません。</p>':
+    '<div class="memoryScroll"><table class="memoryTable"><thead><tr><th>情報</th><th>世界</th>'+
+    actors.map(a=>'<th>'+esc(a)+'</th>').join('')+'</tr></thead><tbody>'+keys.map(key=>
+      '<tr><th>'+esc(key)+'</th>'+['',...actors].map(a=>memoryCell(m,a,key)).join('')+'</tr>').join('')+'</tbody></table></div>';
+  const reactions=frame.changes.map(c=>{
+    const p=Affect.identity(people,c.name);
+    const delta=c.next.map((v,i)=>Math.round(v)-Math.round(c.prev[i]));
+    const largest=delta.reduce((best,v,i)=>Math.abs(v)>Math.abs(delta[best])?i:best,0);
+    const axis=frame.reading?.people.some(v=>v.seen.some(e=>e.kind==='trouble'))||
+      m.log.some(e=>e.who===c.name&&e.hypothesis)&&delta[2]?2:largest;
+    const duty=frame.reading?.people.find(v=>v.name===c.name)?.adjustment;
+    const change=!delta.some(Boolean)&&axis!==2?'変化なし':Affect.feelings[axis]+' '+Math.round(c.prev[axis])+' → '+Math.round(c.next[axis]);
+    return '<div><b>'+esc(c.name)+'</b>　'+change+
+      '<small>'+esc([p.background?.role,!c.aware?c.reason||'知らない':duty?'担当　'+duty:c.automatic?'本文解析':'手入力'].filter(Boolean).join(' · '))+'</small></div>';
+  }).join('');
+  const notes=[...errors,...m.warnings,...(truncated?['探索上限のため経路の一部を表示しています。']:[])];
+  const exit=origin==='read'||origin==='run'?btn('leaveMemory','left',origin==='read'?'試し読みに戻る':'生成結果に戻る'):'';
+  dialog(origin==='demo'?'澪からの電話　記憶の作例':'人物別の記憶',tools+
+    '<div class="memoryContent">'+(origin==='demo'?'<p class="memBody">'+esc(frame.current.body)+'</p>':'')+
+    notes.map(w=>'<p class="warning">'+esc(w)+'</p>').join('')+
+    '<div class="mReactions">'+reactions+'</div>'+table+'<small>色付きの欄はこの場面で変化・想起した情報です。仮説は未確定です。</small>'+
+    '<h3>この場面の記録</h3>'+(m.log.map(showRecord).join('')||'<small>記憶の更新はありません。</small>')+
+    (keys.length?memoryHistory(visited,keys,people):'')+'</div>'+exit,'memoryDisplay');
+}
+function memoryAction(key,el){
+  const i=+el?.dataset.i;
+  switch(key){
+    case 'editBackground':openProfiles(names(selected())[0]);backgroundTab(true);break;
+    case 'showBackground':case 'showTraits':backgroundTab(key==='showBackground');break;
+    case 'memoryDemo':openMemory('demo');break;
+    case 'compareMemory':openMemory('edit');break;
+    case 'readMemory':openMemory('read');break;
+    case 'generatedMemory':openMemory('run');break;
+    case 'leaveMemory':leaveMemory();break;
+    case 'memoryNext':case 'memoryPrev':
+      memoryView.index+=key==='memoryNext'?1:-1;
+      renderMemory();break;
+    case 'editMemory':case 'addMemory':editMemory(key==='addMemory'?-1:i);break;
+    case 'removeMemory':updateMemory(selected(),n=>n.memory.splice(i,1));break;
+    case 'raiseMemory':updateMemory(selected(),n=>n.memory.splice(i-1,0,n.memory.splice(i,1)[0]));break;
+    case 'saveMemory':saveMemory();break;
+    case 'editReaction':editReaction();break;
+    case 'saveReaction':{
+      const reaction=$('#memoryReaction').value.trim();
+      if(reaction&&!Knowledge.validNode({reaction})){
+        $('#memoryError').textContent='情報名を１件だけ入力してください。';break;
+      }
+      close();updateMemory(selected(),n=>{if(reaction)n.reaction=reaction;else delete n.reaction;});break;
+    }
+    default:return false;
+  }
+  return true;
+}
+
+'use strict';
 const emptyChapter=title=>({title,nodes:[Plot.node('n1')]});
 function exportText(filename,content,json=false){
   const blob=new Blob([content],{type:json?'application/json':'text/plain;charset=utf-8'});
@@ -3149,7 +3795,7 @@ function chapterMenu(){
 function action(key,el){
   const i=Number(el?.dataset.i), id=el?.dataset.id;
   // Keep an unparseable manuscript in the editor until repaired or explicitly discarded.
-  const allowDraft=['help','syntax','close','sidebar','revert','confirm','exportScript','append','undo','redo','files','script','apply'];
+  const allowDraft=['help','syntax','memoryDemo','close','sidebar','revert','confirm','exportScript','append','undo','redo','files','script','apply'];
   if(!allowDraft.includes(key)&&!applyScript()) {if(modal.open)close();return;}
   const n=selected(), ch=chapter(), nodes=ch.nodes;
   switch(key){
@@ -3157,7 +3803,7 @@ function action(key,el){
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
       break;
-    case 'close':if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
+    case 'close':if(modal.open&&modal.classList.contains('memoryDisplay'))leaveMemory();else if($('[data-do=leaveTimeline]',modal)&&modal.open)emotionAction('leaveTimeline');else close();break;
     case 'confirm':onConfirm();break;
     case 'files':fileMenu();break;
     case 'help':help();break;
@@ -3295,7 +3941,7 @@ function action(key,el){
       break;
     }
     case 'back':if(reader.stack.length>1)reader.stack.pop();readView();break;
-    default:emotionAction(key,el);break;
+    default:if(!memoryAction(key,el))emotionAction(key,el);break;
     case 'editRead':{
       const a=reader.stack.at(-1);close();openChapter(a.i,a.current.id);selectNode(a.current.id);break;
     }
@@ -3313,6 +3959,9 @@ document.addEventListener('input',e=>{
 document.addEventListener('keydown',e=>{
   if(e.isComposing)return;
   if(modal.open) {
+    if(e.key==='Escape'&&modal.classList.contains('memoryDisplay')){
+      e.preventDefault();leaveMemory();return;
+    }
     if(e.key==='Escape' && modal.classList.contains('emotionDialog') && $('[data-do=leaveTimeline]')){
       e.preventDefault();emotionAction('leaveTimeline');return;
     }
