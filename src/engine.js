@@ -252,10 +252,15 @@ const Plot = (() => {
     ['顔絵','立ち絵','背景','BGM','SE','確認先'].includes(v.type)&&typeof v.name==='string'&&
     !/[\r\n]/.test(v.name)&&['設定済み','素材あり・未設定','使わない','未制作'].includes(v.status)&&
     (v.status==='設定済み')===!!v.name.trim());
+  const validChecks=list=>Array.isArray(list)&&list.every(c=>c&&Number.isSafeInteger(c.line)&&c.line>=0&&
+    [c.who,c.fact,c.text,c.reason].every(t=>typeof t==='string'&&!/[\r\n]/.test(t))&&
+    c.who.trim()&&c.fact.trim()&&c.text.trim()&&[-1,1].includes(c.sign)&&typeof c.after==='boolean'&&
+    ['通常','推測','嘘','誤認'].includes(c.intent)&&(c.intent==='通常'||!!c.reason.trim()));
   function script(nodes) {
     return nodes.map(n=>{
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
+      if(n.checks)out.push('@照合 '+JSON.stringify(n.checks));
       if(n.assets)out.push('@素材 '+JSON.stringify(n.assets));
       if (n.cast) out.push('@人物 '+n.cast);
       out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField),...knowledge.write(n,escapeField));
@@ -304,6 +309,10 @@ const Plot = (() => {
         if (args[0] && !idPattern.test(args[0])) fail('行き先は半角英字で始まる ID です');
         n.exits.push(edge(...args));
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
+      else if(l.startsWith('@照合 ')){
+        try{n.checks=JSON.parse(l.slice(4))}catch{fail('照合のJSONを確認してください')}
+        if(!validChecks(n.checks))fail('照合の形式と例外の理由を確認してください');
+      }
       else if(l.startsWith('@素材 ')){
         try{n.assets=JSON.parse(l.slice(4))}catch{fail('素材のJSONを確認してください')}
         if(!validAssets(n.assets))fail('素材の形式を確認してください');
@@ -314,7 +323,7 @@ const Plot = (() => {
       else if (/^@(解析|事実|認識) /.test(l))emotion.reader.read(n,l,fields,fail,emotion.validName);
       else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @素材・@場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @照合・@素材・@場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -345,6 +354,7 @@ const Plot = (() => {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(n.checks!==undefined&&!validChecks(n.checks))reject();
         if(n.assets!==undefined&&!validAssets(n.assets))reject();
         if(!knowledge.validNode(n))reject();
         if(n.analysis!==undefined&&!emotion.reader.valid(n.analysis,emotion.validName))reject();

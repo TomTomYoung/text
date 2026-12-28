@@ -77,6 +77,7 @@ function action(key,el){
   switch(key){
     case 'ledger': openLedger();break;
     case 'plans': openPlans();break;
+    case 'audit': openAudit();break;
     case 'sidebar':
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');

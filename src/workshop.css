@@ -27,3 +27,6 @@ dialog.workshop{width:min(920px,96vw)}
 .workshop .planList button{display:grid;white-space:normal;gap:5px;text-align:left;justify-content:start;overflow-wrap:anywhere;line-height:1.55;height:auto}
 .workshop .planList [aria-pressed=true]{background:#ede7ff;border-color:var(--violet);color:#48309c}
 @media(max-width:620px){.workshop .planList,.workshop .planForm{grid-template-columns:1fr}}
+.workshop select{display:block;width:100%;max-width:100%}
+.workshop .summary,.workshop #sentence,.workshop .dialogBody>label{min-width:0;overflow-wrap:anywhere;white-space:normal}
+.workshop #sentence{font:inherit;margin:0}
