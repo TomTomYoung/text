@@ -76,6 +76,7 @@ function action(key,el){
   const n=selected(), ch=chapter(), nodes=ch.nodes;
   switch(key){
     case 'ledger': openLedger();break;
+    case 'plans': openPlans();break;
     case 'sidebar':
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
