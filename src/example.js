@@ -7,7 +7,7 @@ function example() {
     for(const n of nodes)if(!n.reaction)delete n.analysis;
     return {title,nodes};
   };
-  return {
+  const project={
     format:'PlotNote/1', name:'湯けむり団地',
     init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
     characters:[
@@ -297,6 +297,17 @@ function example() {
       {title:'次のエピソード案',body:'発表会の入場券は二枚。\n\n鈴が誰と誰に座ってほしかったのか。最後の家族写真で、二つの席をどう見せるか。'}
     ]
   };
+  const phone=project.chapters[0];
+  phone.storyId='mio-phone';
+  phone.nodes[0].assets=Plot.parse(':: temp 会話\n@素材 '+JSON.stringify([
+    {type:'顔絵',name:'assets/faces.webp',status:'設定済み'},
+    {type:'立ち絵',name:'',status:'使わない'},
+    {type:'背景',name:'assets/office.webp',status:'設定済み'},
+    {type:'BGM',name:'',status:'使わない'},
+    {type:'SE',name:'js/landline.js',status:'設定済み'},
+    {type:'確認先',name:'https://tomtomyoung.github.io/onsen/?events=mio',status:'設定済み'}
+  ]))[0].assets;
+  return project;
 }
 
 // A separate example that can be added to a manuscript without replacing it.

@@ -1,0 +1,23 @@
+#workTools{display:flex;flex-wrap:wrap;margin:6px 14px;gap:3px}
+#workTools button{padding:7px 6px;color:#eeeaff;background:#ffffff13;flex:auto;font-size:13px}
+dialog.workshop{width:min(920px,96vw)}
+.workshop .row{flex-wrap:wrap}
+.workshop .row>*{min-width:0}
+.workshop .row select{width:auto;max-width:100%;flex:1}
+.workshop .summary{padding:12px 16px;background:#f5f3ff;border-radius:10px;display:grid;gap:5px}
+.workshop .summary pre{white-space:pre-wrap;font:inherit;margin:0;max-height:17vh;overflow:auto}
+.workshop .asset{display:grid;grid-template-columns:70px 130px minmax(90px,1fr) auto;align-items:center;gap:8px}
+.workshop .asset input{width:100%}
+.workshop a{color:var(--violet)}
+.workshop .hits{display:grid;gap:6px}
+.workshop .hits button{justify-content:flex-start;text-align:left;white-space:normal}
+.workshop .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.workshop .inline>*{flex:1;min-width:110px;max-width:100%}
+.workshop .hint{color:#5c5775;font-size:13px}
+.workshop .notice{color:#a54520}
+@media(max-width:620px){
+ .workshop .asset{grid-template-columns:56px 1fr auto}
+ .asset input{grid-column:1/-1;grid-row:2}
+ .workshop .row select{flex-basis:100%}
+ .workshop button,.workshop select{min-height:38px}
+}

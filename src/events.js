@@ -75,6 +75,7 @@ function action(key,el){
   if(!allowDraft.includes(key)&&!applyScript()) {if(modal.open)close();return;}
   const n=selected(), ch=chapter(), nodes=ch.nodes;
   switch(key){
+    case 'ledger': openLedger();break;
     case 'sidebar':
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
@@ -117,7 +118,7 @@ function action(key,el){
     case 'renameNote':ask('メモ名','名前',note().title,v=>{record();note().title=v;render();persist();});break;
     case 'copyChapter':{
       close();record();
-      const copy=structuredClone(ch);copy.title+=' のコピー';
+      const copy=structuredClone(ch);delete copy.storyId;copy.title+=' のコピー';
       s.p.chapters.splice(s.ci+1,0,copy);openChapter(s.ci+1);break;
     }
     case 'earlier':case 'later':{

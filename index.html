@@ -579,6 +579,30 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
 @media(max-width:410px){
  .readState .moodBadge .badgeName .portrait,.readState .accent .icon{display:none}
 }
+
+#workTools{display:flex;flex-wrap:wrap;margin:6px 14px;gap:3px}
+#workTools button{padding:7px 6px;color:#eeeaff;background:#ffffff13;flex:auto;font-size:13px}
+dialog.workshop{width:min(920px,96vw)}
+.workshop .row{flex-wrap:wrap}
+.workshop .row>*{min-width:0}
+.workshop .row select{width:auto;max-width:100%;flex:1}
+.workshop .summary{padding:12px 16px;background:#f5f3ff;border-radius:10px;display:grid;gap:5px}
+.workshop .summary pre{white-space:pre-wrap;font:inherit;margin:0;max-height:17vh;overflow:auto}
+.workshop .asset{display:grid;grid-template-columns:70px 130px minmax(90px,1fr) auto;align-items:center;gap:8px}
+.workshop .asset input{width:100%}
+.workshop a{color:var(--violet)}
+.workshop .hits{display:grid;gap:6px}
+.workshop .hits button{justify-content:flex-start;text-align:left;white-space:normal}
+.workshop .inline{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.workshop .inline>*{flex:1;min-width:110px;max-width:100%}
+.workshop .hint{color:#5c5775;font-size:13px}
+.workshop .notice{color:#a54520}
+@media(max-width:620px){
+ .workshop .asset{grid-template-columns:56px 1fr auto}
+ .asset input{grid-column:1/-1;grid-row:2}
+ .workshop .row select{flex-basis:100%}
+ .workshop button,.workshop select{min-height:38px}
+}
 </style>
 </head>
 <body>
@@ -586,6 +610,7 @@ pre,.runDebug{margin:0;background:#f4f4fa;border-radius:9px;line-height:1.7;font
   <aside id="sidebar">
     <div class="brand"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7a4 4 0 0 1 4-4h12a9 9 0 1 1 0 18h-7l-9 8z" fill="#9d87ff"/><path d="M11 22v-6c0-4 3-5 8-5" fill="none" stroke="white" stroke-width="2.3"/><circle cx="11" cy="20" r="2.6" fill="white"/><circle cx="20" cy="11" r="3.2" fill="white"/></svg>PlotNote<button data-do="sidebar" aria-label="一覧を閉じる" title="一覧を閉じる" data-icon="panel"></button></div>
     <button class="search" data-do="search"><span data-icon="search"></span>検索<kbd>Ctrl K</kbd></button>
+    <div id="workTools"><button data-do="ledger">素材台帳</button></div>
     <nav id="nav"></nav>
     <canvas id="dusk" width="132" height="129" aria-hidden="true"></canvas>
     <footer><button data-do="files" data-icon="folder">ファイル</button><button data-do="help" data-icon="help">使い方</button></footer>
@@ -1620,10 +1645,15 @@ const Plot = (() => {
     return result.map(t=>t.trim());
   }
   const reserved = /^(?:\\|::|->|@|!)/;
+  const validAssets=a=>Array.isArray(a)&&a.length<=100&&a.every(v=>v&&
+    ['顔絵','立ち絵','背景','BGM','SE','確認先'].includes(v.type)&&typeof v.name==='string'&&
+    !/[\r\n]/.test(v.name)&&['設定済み','素材あり・未設定','使わない','未制作'].includes(v.status)&&
+    (v.status==='設定済み')===!!v.name.trim());
   function script(nodes) {
     return nodes.map(n=>{
       const out = [':: '+n.id+' '+n.kind+' '+n.title];
       if (n.place) out.push('@場所 '+n.place);
+      if(n.assets)out.push('@素材 '+JSON.stringify(n.assets));
       if (n.cast) out.push('@人物 '+n.cast);
       out.push(...emotion.write(n.incident,escapeField),...emotion.reader.write(n,escapeField),...knowledge.write(n,escapeField));
       if (n.body) out.push(...lines(n.body).map(l=>reserved.test(l)?'\\'+l:l));
@@ -1671,13 +1701,17 @@ const Plot = (() => {
         if (args[0] && !idPattern.test(args[0])) fail('行き先は半角英字で始まる ID です');
         n.exits.push(edge(...args));
       } else if (l.startsWith('!')) effects.push(l.slice(1).replace(/^ /,''));
+      else if(l.startsWith('@素材 ')){
+        try{n.assets=JSON.parse(l.slice(4))}catch{fail('素材のJSONを確認してください')}
+        if(!validAssets(n.assets))fail('素材の形式を確認してください');
+      }
       else if (l.startsWith('@場所 ')) n.place=l.slice(4);
       else if (l.startsWith('@人物 ')) n.cast=l.slice(4);
       else if (/^@(記憶|反応) /.test(l))knowledge.read(n,l,fields,fail);
       else if (/^@(解析|事実|認識) /.test(l))emotion.reader.read(n,l,fields,fail,emotion.validName);
       else if (l.startsWith('@事象 ') || l.startsWith('@視点 ')) emotion.read(n,l,fields,fail);
       else if (l.startsWith('@メモ ')) memo.push(l.slice(4));
-      else if (l.startsWith('@')) fail('使える項目は @場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
+      else if (l.startsWith('@')) fail('使える項目は @素材・@場所・@人物・@解析・@事実・@認識・@事象・@視点・@記憶・@反応・@メモ です。本文の先頭では \\@ と書きます');
       else body.push(l.startsWith('\\')?l.slice(1):l);
     });
     flush();
@@ -1699,13 +1733,16 @@ const Plot = (() => {
     if (!p || p.format!=='PlotNote/1' || !single(p.name) || !string(p.init) || !Array.isArray(p.chapters) ||
         !p.chapters.length || !Array.isArray(p.notes)) reject();
     if(p.characters!==undefined && !emotion.validPeople(p.characters))reject();
+    const stories=new Set();
     for (const ch of p.chapters) {
+      if(ch?.storyId!==undefined){if(!single(ch.storyId)||!ch.storyId||stories.has(ch.storyId))reject();stories.add(ch.storyId);}
       if (!ch || !single(ch.title) || !Array.isArray(ch.nodes) || !ch.nodes.length) reject();
       const ids=new Set();
       for (const n of ch.nodes) {
         if (!n || !kinds.includes(n.kind) || !single(n.id) || !idPattern.test(n.id) || ids.has(n.id) ||
           ![n.title,n.cast,n.place].every(single) || ![n.body,n.effects,n.memo].every(string) ||
           ![n.x,n.y].every(Number.isFinite) || !Array.isArray(n.exits)) reject();
+        if(n.assets!==undefined&&!validAssets(n.assets))reject();
         if(!knowledge.validNode(n))reject();
         if(n.analysis!==undefined&&!emotion.reader.valid(n.analysis,emotion.validName))reject();
         if(n.incident!==undefined && !emotion.validEvent(n.incident))reject();
@@ -1731,7 +1768,7 @@ function example() {
     for(const n of nodes)if(!n.reaction)delete n.analysis;
     return {title,nodes};
   };
-  return {
+  const project={
     format:'PlotNote/1', name:'湯けむり団地',
     init:'革手袋 = 0\n栓 = 0\n巨人加入 = 0',
     characters:[
@@ -2021,6 +2058,17 @@ function example() {
       {title:'次のエピソード案',body:'発表会の入場券は二枚。\n\n鈴が誰と誰に座ってほしかったのか。最後の家族写真で、二つの席をどう見せるか。'}
     ]
   };
+  const phone=project.chapters[0];
+  phone.storyId='mio-phone';
+  phone.nodes[0].assets=Plot.parse(':: temp 会話\n@素材 '+JSON.stringify([
+    {type:'顔絵',name:'assets/faces.webp',status:'設定済み'},
+    {type:'立ち絵',name:'',status:'使わない'},
+    {type:'背景',name:'assets/office.webp',status:'設定済み'},
+    {type:'BGM',name:'',status:'使わない'},
+    {type:'SE',name:'js/landline.js',status:'設定済み'},
+    {type:'確認先',name:'https://tomtomyoung.github.io/onsen/?events=mio',status:'設定済み'}
+  ]))[0].assets;
+  return project;
 }
 
 // A separate example that can be added to a manuscript without replacing it.
@@ -3723,6 +3771,96 @@ function memoryAction(key,el){
 }
 
 'use strict';
+const assetTypes=['顔絵','立ち絵','背景','BGM','SE','確認先'];
+const assetStates=['未制作','使わない','素材あり・未設定','設定済み'];
+function sceneRows(){
+  return s.p.chapters.flatMap((ch,i)=>ch.nodes.map((node,k)=>({ch,node,i,k,title:num(i)+' '+shortTitle(ch)+' ／ '+num(k)+' '+shortTitle(node)})));
+}
+function sceneId(ch){
+  return ch.storyId ||= 'ch-'+(globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random().toString(36).slice(2));
+}
+function assetsOf(node){
+  const rows=structuredClone(node.assets||[]);
+  for(const type of assetTypes)if(!rows.some(a=>a.type===type))rows.push({type,name:'',status:'未制作'});
+  return rows;
+}
+function assetUses(name){
+  return name?sceneRows().filter(r=>r.node.assets?.some(a=>a.name===name&&a.status==='設定済み')):[];
+}
+function openLedger(node=selected()){
+  const scenes=sceneRows(),at=scenes.findIndex(t=>t.node===node),{ch,i,title}=scenes[at];
+  if(!ch.storyId){record();sceneId(ch);persist()}
+  const rows=assetsOf(node);
+  const paths=[...new Set(scenes.flatMap(r=>(r.node.assets||[]).map(a=>a.name).filter(Boolean)))];
+  dialog('素材台帳',`<div class="row"><select id="ls" aria-label="話と場面">${scenes.map((r,j)=>option(j,r.title,at)).join('')}</select>
+    <button class="outline" id="jump">本文を編集</button><button class="outline" id="ledgerFile">全場面を保存</button></div>
+    <div class="summary"><small>${esc(ch.storyId+' / '+node.id)}　${esc(node.place)}</small><strong>${esc(node.cast||'登場人物なし')}</strong><pre>${esc(node.body||'本文は空です')}</pre></div>
+    <div class="hint">参照するファイル名・パスを登録します。名前の変更はこの場面だけに反映します。使用先から全場面を一括変更できます。</div>
+    <datalist id="known">${paths.map(p=>option(p,p,null)).join('')}</datalist>
+    <div id="slots" class="hits"></div>
+    <div class="row"><button id="extra" class="outline">＋ 素材を追加</button><button id="missing" class="outline">未制作・未設定を探す</button>
+    <span id="ledgerState" role="status" class="hint"></span></div><div id="uses" class="hits"></div>`,'workshop');
+  const save=()=>{
+    record('ledger:'+ch.storyId+':'+node.id);
+    node.assets=structuredClone(rows);persist();
+    $('#ledgerState').textContent=writeConflict||storageError?'自動保存不可。JSONで保存してください':'作品に記録しました';
+  };
+  $('#ls').onchange=e=>openLedger(scenes[e.target.value].node);
+  $('#jump').onclick=()=>{close();openChapter(i,node.id);selectNode(node.id)};
+  $('#ledgerFile').onclick=()=>{
+    if(s.p.chapters.some(c=>!c.storyId)){record();s.p.chapters.forEach(sceneId);persist()}
+    const data=scenes.map(r=>({chapter:r.ch.storyId,scene:r.node.id,title:r.title,cast:r.node.cast,body:r.node.body,assets:assetsOf(r.node)}));
+    exportText(s.p.name+'-素材台帳.json',JSON.stringify(data,null,2),true)
+  };
+  function matches(list,label){
+    $('#uses').innerHTML='<strong>'+esc(label)+'　'+list.length+'場面</strong>'+list.map((r,k)=>'<button class="outline" data-hit="'+k+'">'+esc(r.title)+'</button>').join('');
+    $$('[data-hit]',modal).forEach((b,k)=>b.onclick=()=>openLedger(list[k].node));
+    $('#uses').scrollIntoView({block:'nearest'});
+  }
+  function usage(a){
+    const list=assetUses(a.name);
+    matches(list,a.name||'登録名を入力してください');
+    if(!list.length)return;
+    $('#uses').insertAdjacentHTML('beforeend','<div class="inline"><input id="newPath" placeholder="差し替えるファイル名" aria-label="差し替え先"><button id="substitute" class="primary">この一覧だけ差し替え</button></div>');
+    $('#substitute').onclick=()=>{
+      const val=$('#newPath').value.trim(),old=a.name;
+      if(!val||val===old)return toast('別のファイル名を入力してください');
+      record();
+      for(const r of list)for(const slot of r.node.assets)if(slot.name===old&&slot.status==='設定済み')slot.name=val;
+      persist();openLedger(node);matches(list,'差し替えた場面');
+    };
+    if(a.type==='確認先'&&/^https:\/\//i.test(a.name)){
+      const link=document.createElement('a');link.href=a.name;link.target='_blank';link.rel='noopener noreferrer';link.textContent='ゲームで確認';$('#uses').prepend(link);
+    }
+    $('#uses').scrollIntoView({block:'nearest'});
+  }
+  function slots(){
+    $('#slots').innerHTML=rows.map((a,j)=>`<div class="asset">
+      ${j<6&&rows.findIndex(b=>b.type===a.type)===j?'<b>'+esc(a.type)+'</b>':'<select aria-label="種類">'+assetTypes.map(t=>option(t,t,a.type)).join('')+'</select>'}
+      <select class="state" aria-label="${esc(a.type)}の状態">${assetStates.map(v=>option(v,v,a.status)).join('')}</select>
+      <input aria-label="${esc(a.type)}のファイル名" placeholder="ファイル名またはパス" list="known" value="${esc(a.name)}">
+      <div class="row"><button class="outline use">使用先</button>${rows.filter(b=>b.type===a.type).length>1?'<button class="danger remove">削除</button>':''}</div></div>`).join('');
+    $$('.asset',modal).forEach((el,j)=>{
+      const a=rows[j],input=$('input',el),state=$('.state',el);
+      const changed=()=>{state.value=a.status;$('#uses').replaceChildren();save()};
+      input.oninput=()=>{a.name=input.value.trim();a.status=a.name?'設定済み':'未制作';changed()};
+      state.onchange=()=>{
+        if(state.value==='設定済み'&&!a.name){state.value=a.status;input.focus();return toast('ファイル名を入れてください')}
+        a.status=state.value;if(a.status!=='設定済み'){input.value='';a.name=''}changed();
+      };
+      $('.use',el).onclick=()=>usage(a);
+      const type=$('select:not(.state)',el);
+      if(type)type.onchange=()=>{a.type=type.value;changed();slots()};
+      const del=$('.remove',el);
+      if(del)del.onclick=()=>{rows.splice(j,1);changed();slots()};
+    });
+  }
+  $('#extra').onclick=()=>{if(rows.length>=100)return toast('1場面100件までです');rows.push({type:'SE',name:'',status:'未制作'});save();slots();$$('.asset input',modal).at(-1).focus()};
+  $('#missing').onclick=()=>matches(scenes.filter(r=>assetsOf(r.node).some(a=>['未制作','素材あり・未設定'].includes(a.status))),'不足のある場面');
+  slots();
+}
+
+'use strict';
 const emptyChapter=title=>({title,nodes:[Plot.node('n1')]});
 function exportText(filename,content,json=false){
   const blob=new Blob([content],{type:json?'application/json':'text/plain;charset=utf-8'});
@@ -3799,6 +3937,7 @@ function action(key,el){
   if(!allowDraft.includes(key)&&!applyScript()) {if(modal.open)close();return;}
   const n=selected(), ch=chapter(), nodes=ch.nodes;
   switch(key){
+    case 'ledger': openLedger();break;
     case 'sidebar':
       if(small())stage.classList.toggle('openNav');
       else stage.classList.toggle('noNav');
@@ -3841,7 +3980,7 @@ function action(key,el){
     case 'renameNote':ask('メモ名','名前',note().title,v=>{record();note().title=v;render();persist();});break;
     case 'copyChapter':{
       close();record();
-      const copy=structuredClone(ch);copy.title+=' のコピー';
+      const copy=structuredClone(ch);delete copy.storyId;copy.title+=' のコピー';
       s.p.chapters.splice(s.ci+1,0,copy);openChapter(s.ci+1);break;
     }
     case 'earlier':case 'later':{
